@@ -432,12 +432,13 @@
   <div class="config-card">
     <div class="config-inputs">
       <label for="syncSecretInput">Sync Secret Key:</label>
-      <input type="password" id="syncSecretInput" placeholder="Enter SYNC_SECRET..." value="sarthak-portfolio-sync-key">
+      <input type="password" id="syncSecretInput" placeholder="Enter your private SYNC_SECRET..." autocomplete="off">
     </div>
     <div class="status-indicator">
       <span class="status-dot"></span>
       <span id="engineStatus">Ready</span>
     </div>
+    <button type="button" class="btn" id="lockSessionBtn" style="padding: 6px 12px; font-size: 11px;">🔒 Lock</button>
   </div>
 
   <div id="alertBox" class="alert"></div>
@@ -567,7 +568,7 @@
         2. HTTP Headers
       </h4>
       <pre><code>Content-Type: application/json
-x-sync-secret: <span class="secret-display">sarthak-portfolio-sync-key</span></code></pre>
+x-sync-secret: <span class="secret-display">&lt;YOUR_SYNC_SECRET&gt;</span></code></pre>
 
       <h4 style="font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; color: var(--copper); margin: 18px 0 8px;">
         3. Sample JSON Body
@@ -587,9 +588,9 @@ x-sync-secret: <span class="secret-display">sarthak-portfolio-sync-key</span></c
       <h4 style="font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; color: var(--copper); margin: 18px 0 8px;">
         4. Test with cURL in Terminal
       </h4>
-      <pre><code id="curlExample">curl -X POST "http://localhost:3000/api/sync-linkedin" \
+      <pre><code id="curlExample">curl -X POST "https://sarthak-choudhary.vercel.app/api/sync-linkedin" \
   -H "Content-Type: application/json" \
-  -H "x-sync-secret: sarthak-portfolio-sync-key" \
+  -H "x-sync-secret: &lt;YOUR_SYNC_SECRET&gt;" \
   -d '{"title":"Test Sync via Webhook","description":"Verifying live sync automation","url":"https://linkedin.com"}'</code></pre>
     </div>
   </div>
@@ -633,14 +634,30 @@ x-sync-secret: <span class="secret-display">sarthak-portfolio-sync-key</span></c
   // Dynamic copyright year
   const syncYr = document.getElementById('syncCopyrightYear');
   if (syncYr) syncYr.textContent = new Date().getFullYear();
-  // Auth secret handling
+  // Auth secret handling (Scoped to session storage for security)
   const secretInput = document.getElementById('syncSecretInput');
-  const savedSecret = localStorage.getItem('sarthak_sync_secret');
+  const lockBtn = document.getElementById('lockSessionBtn');
+  const savedSecret = sessionStorage.getItem('sarthak_sync_secret');
   if (savedSecret) secretInput.value = savedSecret;
-  secretInput.addEventListener('change', () => {
-    localStorage.setItem('sarthak_sync_secret', secretInput.value.trim());
+
+  secretInput.addEventListener('input', () => {
+    const val = secretInput.value.trim();
+    if (val) {
+      sessionStorage.setItem('sarthak_sync_secret', val);
+    } else {
+      sessionStorage.removeItem('sarthak_sync_secret');
+    }
     updateCurlCode();
   });
+
+  if (lockBtn) {
+    lockBtn.addEventListener('click', () => {
+      sessionStorage.removeItem('sarthak_sync_secret');
+      secretInput.value = '';
+      updateCurlCode();
+      alert('Session locked. Sync secret cleared from memory.');
+    });
+  }
 
   // Theme Sync
   const themeToggleBtn = document.getElementById('themeToggleBtn');
@@ -791,7 +808,7 @@ x-sync-secret: <span class="secret-display">sarthak-portfolio-sync-key</span></c
   }
 
   function updateCurlCode() {
-    const s = secretInput.value.trim() || 'sarthak-portfolio-sync-key';
+    const s = secretInput.value.trim() || '<YOUR_SYNC_SECRET>';
     const host = window.location.origin;
     document.querySelectorAll('.secret-display').forEach(el => el.textContent = s);
     document.getElementById('curlExample').textContent = `curl -X POST "${host}/api/sync-linkedin" \\
