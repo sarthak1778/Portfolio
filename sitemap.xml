@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://sarthak-choudhary.vercel.app/</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-10-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -11,11 +11,5 @@
       <image:title>Sarthak Choudhary Portfolio - Electrical and Electronics Engineering</image:title>
       <image:caption>Sarthak Choudhary - Electrical &amp; Electronics Engineering, Embedded Systems, IoT, PMSM Control, and AI</image:caption>
     </image:image>
-  </url>
-  <url>
-    <loc>https://sarthak-choudhary.vercel.app/sync</loc>
-    <lastmod>2026-09-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
 </urlset>

@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /sync
+Disallow: /sync.html
 
 Sitemap: https://sarthak-choudhary.vercel.app/sitemap.xml
