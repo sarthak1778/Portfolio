@@ -24,7 +24,7 @@ const PROFILE_DATA = {
     instagramUrl: "https://www.instagram.com/sarthakchoudhary_21/",
     instagramHandle: "@sarthakchoudhary_21",
     livePortfolioUrl: "https://sarthak-choudhary.vercel.app/",
-    avatarUrl: "https://avatars.githubusercontent.com/u/87663705?v=4",
+    avatarUrl: "/apple-touch-icon.png",
     resumeObjective: "Electrical & Electronics Engineering undergraduate at Sir M Visvesvaraya Institute of Technology (8.39 CGPA) specializing in embedded firmware, IoT architectures, motor control simulations, and technical software. Demonstrated experience building working physical prototypes (ESP8266/Arduino), neural network adaptive motor simulations (MATLAB/Simulink), and production web applications. Active Google Student Ambassador 2026 (GID: 4918) experienced in AI-accelerated engineering workflows."
   },
 
@@ -81,7 +81,7 @@ const PROFILE_DATA = {
       title: "AI & Machine Learning",
       icon: "sparkles",
       technologies: ["ANN", "Machine Learning", "MFCC Audio", "LLM Integration", "Prompt Engineering"],
-      summary: "Neural network adaptive algorithms, feature extraction pipelines, intelligent document querying, and generative AI tool advocacy as a Google Gemini Campus Ambassador."
+      summary: "Neural network adaptive algorithms, feature extraction pipelines, intelligent document querying, and generative AI tool advocacy as a Google Student Ambassador 2026 (focusing on Google Gemini developer workflows)."
     },
     {
       id: "software",
@@ -405,9 +405,9 @@ const PROFILE_DATA = {
   },
 
   achievementsSummary: [
-    "Graduating B.E. in Electrical & Electronics Engineering with 8.39 CGPA at Sir M Visvesvaraya Institute of Technology.",
-    "Selected Google Gemini Campus Ambassador leading on-campus developer workshops on AI toolchains and modern workflows.",
-    "Coordinated event logistics and crowd movement for 1,200+ delegates at Aero India 2025 and college cultural conventions.",
+    "Graduating B.E. in Electrical & Electronics Engineering with 8.39 CGPA at Sir M Visvesvaraya Institute of Technology (Expected 2027).",
+    "Selected Google Student Ambassador 2026 leading on-campus developer workshops on AI toolchains (including Google Gemini) and modern workflows.",
+    "Coordinated ground operations and delegate logistics at Aero India 2025 and college cultural conventions.",
     "Active technical team member of Team Electrimo, contributing to electric mobility and powertrain subsystem development."
   ],
 
@@ -425,15 +425,15 @@ const PROFILE_DATA = {
       technologies: ["MATLAB", "Simulink", "PMSM", "PID Controller", "Artificial Neural Networks", "PWM Generation", "Three-Phase Inverter", "Power Electronics"],
       hardware: "Three-Phase Voltage Source Inverter (VSI) Model, Permanent Magnet Synchronous Motor (Surface Mounted), Optical Rotor Speed/Position Encoder Feedback Model",
       software: "MATLAB R2024, Simulink Simscape Electrical, Deep Learning Toolbox, Optimization Toolbox",
-      architectureFlow: "Reference Speed (ω_ref) → Error Junction → Hybrid ANN-PID Controller → Space-Vector/Sinusoidal PWM Generator → 3-Phase Inverter Bridge → PMSM Dynamic Model → Speed/Position Feedback Loop",
+      architectureFlow: "Reference Speed (ω_ref) → Error Junction → Hybrid ANN-PID Controller → Space Vector PWM (SVPWM) Generator → 3-Phase Inverter Bridge → PMSM Dynamic Model → Speed/Position Feedback Loop",
       objectives: [
         "Develop high-fidelity mathematical d-q axis differential state-space models of the PMSM drive.",
         "Synthesize a feed-forward backpropagation neural network to predict optimal PID gains under load variations.",
-        "Implement sinusoidal pulse width modulation (SPWM) for switching control of the 3-phase inverter bridge.",
+        "Implement Space Vector Pulse Width Modulation (SVPWM) for efficient switching control of the 3-phase inverter bridge.",
         "Conduct comparative transient response benchmarks against standard Zeigler-Nichols tuned PID controllers."
       ],
       methodology: "Formulated the mathematical voltage equations in the rotor synchronous d-q reference frame. Trained a multi-layer neural network with simulated disturbance data to map instantaneous speed error (e) and error derivative (de/dt) to dynamic Kp, Ki, Kd parameter offsets.",
-      implementation: "Created modular sub-systems in Simulink: 1) Field-Oriented Reference Frame Converter, 2) Hybrid ANN Gain Adjustment block, 3) Anti-windup PID controller, 4) SPWM Carrier Generator, 5) 6-switch IGBT Inverter, 6) Mechanical load perturbation injection block.",
+      implementation: "Created modular sub-systems in Simulink: 1) Field-Oriented Reference Frame Converter, 2) Hybrid ANN Gain Adjustment block, 3) Anti-windup PID controller, 4) SVPWM Modulator Generator, 5) 6-switch IGBT Inverter, 6) Mechanical load perturbation injection block.",
       challenges: [
         "Mitigating integral windup during rapid motor acceleration phases.",
         "Ensuring neural network inference convergence within high-frequency switching simulation steps.",
@@ -705,7 +705,7 @@ const PROFILE_DATA = {
     summary: "Simulating adaptive artificial neural network controllers to dynamically adjust PID gains under sudden mechanical load perturbations in permanent magnet synchronous motor drives.",
     currentWorkPackages: [
       { name: "ANN Controller Weight Training", status: "Active", progress: "80%" },
-      { name: "SPWM Inverter Switching Gate Integration", status: "In Progress", progress: "65%" },
+      { name: "SVPWM Inverter Switching Gate Integration", status: "In Progress", progress: "65%" },
       { name: "PMSM Non-Linear Dynamic Modeling", status: "Validated", progress: "95%" },
       { name: "Comparative Fixed-PID Benchmark Analysis", status: "Benchmarking", progress: "70%" },
       { name: "Dynamic Torque Disturbance Injection Testing", status: "In Progress", progress: "60%" }
@@ -715,14 +715,14 @@ const PROFILE_DATA = {
 
   experience: [
     {
-      id: "exp-gemini",
-      role: "Google Gemini Campus Ambassador",
+      id: "exp-google-gsa",
+      role: "Google Student Ambassador 2026",
       organization: "Google",
-      period: "2024 – 2025",
-      location: "Bengaluru, India",
+      period: "May 2026 – Present · 1 yr",
+      location: "Bengaluru, Karnataka, India",
       type: "Technical Leadership & AI Advocacy",
       badge: "LEADERSHIP",
-      description: "Selected campus technical representative leading developer enablement initiatives for Google Gemini and generative AI tools.",
+      description: "Selected campus technical ambassador leading developer enablement initiatives, AI toolchain adoption, and Google Gemini developer workflows.",
       highlights: [
         "Organized hands-on student workshops demonstrating modern AI workflows, prompt engineering, and developer tooling.",
         "Created digital instructional content encouraging peer adoption of AI-accelerated programming practices.",
@@ -731,18 +731,48 @@ const PROFILE_DATA = {
       url: "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/experience/"
     },
     {
+      id: "exp-kreo",
+      role: "Campus Ambassador",
+      organization: "Kreo",
+      period: "Apr 2026 – Present · 1 yr 1 mo",
+      location: "Bengaluru, Karnataka, India · Remote",
+      type: "Brand Ambassadorship & Community Engagement",
+      badge: "OUTREACH",
+      description: "Representing Kreo across campus communities to drive gaming and creator peripheral awareness and tech engagement.",
+      highlights: [
+        "Coordinated student community outreach and product trial sessions for gaming and developer gear.",
+        "Gathered user feedback on hardware ergonomics and communicated feature requests directly to product teams."
+      ],
+      url: "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/experience/"
+    },
+    {
       id: "exp-susamskriti",
-      role: "Sponsorship Lead Coordinator",
-      organization: "Susamskriti Cultural Club",
-      period: "2024 – 2025",
+      role: "Lead Coordinator",
+      organization: "Susamskriti_mvit",
+      period: "Jan 2025 – Present · 1 yr 4 mos",
       location: "Sir MVIT, Bengaluru",
       type: "Student Organization Leadership",
       badge: "OPERATIONS",
-      description: "Headed corporate sponsorship outreach, brand partnerships, and commercial agreements for premier college festivals and cultural conventions.",
+      description: "Heading corporate sponsorship outreach, brand partnerships, and operational logistics for major campus festivals and cultural conventions.",
       highlights: [
         "Negotiated sponsorship partnerships with external brands to fund college festival operations.",
-        "Coordinated event execution and student logistics across events engaging over 1,200 participants.",
+        "Coordinated event execution, stage timelines, and delegate logistics across large-scale campus events.",
         "Managed cross-functional student teams overseeing hospitality, publicity, and stage coordination."
+      ],
+      url: "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/experience/"
+    },
+    {
+      id: "exp-quillz",
+      role: "Administrative Assistant",
+      organization: "MVIT Quillz - The Literary Club",
+      period: "Aug 2024 – Present · 1 yr 9 mos",
+      location: "Sir MVIT, Bengaluru",
+      type: "Administrative & Literary Coordination",
+      badge: "ADMINISTRATION",
+      description: "Managing administrative records, communication schedules, and debate competition logistics for the college literary society.",
+      highlights: [
+        "Coordinated inter-college literary debates, writing workshops, and documentation records.",
+        "Handled official correspondence, club member rosters, and activity schedules."
       ],
       url: "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/experience/"
     },
@@ -754,7 +784,7 @@ const PROFILE_DATA = {
       location: "Sir MVIT, Bengaluru",
       type: "Electric Mobility Engineering",
       badge: "ENGINEERING",
-      description: "Contributed to electrical and powertrain activities within the college electric kart racing and EV development team.",
+      description: "Contributing to electrical and powertrain activities within the college electric kart racing and EV development team.",
       highlights: [
         "Involved in electrical sub-system assessments, battery monitoring considerations, and motor drive discussions.",
         "Collaborated with interdisciplinary engineering students on vehicle safety interlocks and wiring harness layout.",
@@ -766,32 +796,17 @@ const PROFILE_DATA = {
       id: "exp-aero-india",
       role: "Operations Volunteer",
       organization: "Aero India 2025",
-      period: "2025",
+      period: "Feb 2025",
       location: "Yelahanka Air Force Station, Bengaluru",
       type: "International Aerospace Operations",
       badge: "SCALE OPERATIONS",
       description: "Selected volunteer coordinating ground operations and delegate logistics at Asia's premier aerospace exposition.",
       highlights: [
-        "Assisted in crowd management, delegate routing, and logistics for over 1,200 attendees and international visitors.",
+        "Assisted in crowd management, delegate routing, and logistics for international visitors.",
         "Maintained calm, reliable protocol adherence in a high-security, mission-critical international aviation environment.",
         "Recognized by event coordinators for dependability and swift problem resolution under pressure."
       ],
       url: "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/volunteering/"
-    },
-    {
-      id: "exp-o3-events",
-      role: "Event Volunteer & Coordinator",
-      organization: "O3 Events Management Company",
-      period: "2024",
-      location: "Bengaluru, India",
-      type: "Event Management & Production",
-      badge: "COORDINATION",
-      description: "Supported the ground coordination and logistical execution of large-scale corporate and educational events.",
-      highlights: [
-        "Managed audio-visual setup checklists, vendor coordination, and stage timeline schedules.",
-        "Resolved on-site operational bottlenecks swiftly to maintain seamless delegate flow."
-      ],
-      url: "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/experience/"
     }
   ],
 
@@ -803,16 +818,16 @@ const PROFILE_DATA = {
       icon: "academic"
     },
     {
-      metric: "1,200+",
-      label: "Event Participants",
-      detail: "Coordinated at Aero India 2025 & College Conventions",
-      icon: "users"
+      metric: "Google GSA",
+      label: "Google Student Ambassador 2026",
+      detail: "Selected Technical Advocate (Google Gemini & AI Focus)",
+      icon: "sparkles"
     },
     {
-      metric: "Google Gemini",
-      label: "Campus Ambassador",
-      detail: "Selected Technical Advocate & Student Workshop Leader",
-      icon: "sparkles"
+      metric: "Feb 2025",
+      label: "Aero India Operations",
+      detail: "Volunteer Operations & Delegate Logistics Coordination",
+      icon: "users"
     },
     {
       metric: "Team Electrimo",
@@ -827,7 +842,7 @@ const PROFILE_DATA = {
       level: "Bachelor of Engineering (B.E.) — Electrical & Electronics Engineering",
       institution: "Sir M Visvesvaraya Institute of Technology, Bengaluru",
       score: "8.39 CGPA",
-      year: "2023 – Pursuing",
+      year: "2023 – 2027 (Expected Graduation)",
       details: "Comprehensive coursework in Control Systems, Power Electronics, Microcontrollers & Embedded Systems, Signals & Systems, Electrical Machinery, Power Transmission, and Circuit Analysis. Active hands-on hardware laboratory experimentation."
     },
     {
