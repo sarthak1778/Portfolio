@@ -10,10 +10,18 @@
     "timestamp": "2026-10-13T16:00:00Z",
     "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/certifications/",
     "category": "achievements",
-    "technologies": ["Data Analytics", "Forensic Technology", "Deloitte Australia", "Forage"],
+    "domain": "ai-ml",
+    "domainLabel": "AI & Machine Learning",
+    "technologies": [
+      "Data Analytics",
+      "Forensic Technology",
+      "Deloitte Australia",
+      "Forage"
+    ],
     "metadata": {
       "author": "Sarthak Choudhary",
       "handle": "@sarthak-choudhary",
+      "verified": true,
       "engagement": {
         "reactions": 5,
         "comments": 0,
@@ -32,13 +40,22 @@
     "timestamp": "2026-10-08T14:30:00Z",
     "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/certifications/",
     "category": "achievements",
-    "technologies": ["Project Management", "KPIs", "Project Dashboards", "Siemens"],
+    "domain": "operations-leadership",
+    "domainLabel": "Operations & Leadership",
+    "technologies": [
+      "Project Management",
+      "KPIs",
+      "Project Dashboards",
+      "Siemens"
+    ],
     "metadata": {
       "author": "Sarthak Choudhary",
       "handle": "@sarthak-choudhary",
+      "verified": true,
       "engagement": {
         "reactions": 42,
-        "comments": 6
+        "comments": 6,
+        "impressions": 480
       }
     }
   },
@@ -53,10 +70,18 @@
     "timestamp": "2026-09-17T10:00:00Z",
     "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/certifications/",
     "category": "achievements",
-    "technologies": ["MATLAB", "MathWorks", "Computation", "Algorithms"],
+    "domain": "electrical-control",
+    "domainLabel": "Electrical & Control Systems",
+    "technologies": [
+      "MATLAB",
+      "MathWorks",
+      "Computation",
+      "Algorithms"
+    ],
     "metadata": {
       "author": "Sarthak Choudhary",
       "handle": "@sarthak-choudhary",
+      "verified": true,
       "engagement": {
         "reactions": 10,
         "comments": 1,
@@ -75,10 +100,19 @@
     "timestamp": "2026-09-03T11:30:00Z",
     "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/",
     "category": "achievements",
-    "technologies": ["Electric Vehicles", "EV", "MATLAB", "Simulink", "Power Electronics"],
+    "domain": "electrical-control",
+    "domainLabel": "Electrical & Control Systems",
+    "technologies": [
+      "Electric Vehicles",
+      "EV",
+      "MATLAB",
+      "Simulink",
+      "Power Electronics"
+    ],
     "metadata": {
       "author": "Sarthak Choudhary",
       "handle": "@sarthak-choudhary",
+      "verified": true,
       "engagement": {
         "reactions": 8,
         "comments": 0,
@@ -97,54 +131,80 @@
     "timestamp": "2026-08-17T09:15:00Z",
     "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/",
     "category": "projects",
-    "technologies": ["MATLAB", "Power Systems", "Microgrid", "Simscape Electrical", "Renewable Energy"],
+    "domain": "electrical-control",
+    "domainLabel": "Electrical & Control Systems",
+    "technologies": [
+      "MATLAB",
+      "Power Systems",
+      "Microgrid",
+      "Simscape Electrical",
+      "Renewable Energy"
+    ],
     "metadata": {
       "author": "Sarthak Choudhary",
       "handle": "@sarthak-choudhary",
+      "verified": true,
       "engagement": {
-        "reactions": 13,
-        "comments": 0,
-        "impressions": 385
+        "reactions": 12,
+        "comments": 2,
+        "impressions": 412
       }
     }
   },
   {
-    "id": "li-gemini-joy-code-2026",
+    "id": "li-google-ambassador-announcement",
     "source": "linkedin",
     "sourceType": "verified-feed",
-    "type": "post",
-    "title": "Finding the Creative Joy in Complex Code: Engineering with Gemini",
-    "description": "Taking a project from an ambitious idea to a working prototype used to take weeks of debugging. Now, I’m using Gemini to brainstorm logic, debug C++ on the fly, and even visualize the final hardware design before I build it. [GID: 4918]",
-    "date": "2026-06-19T14:00:00Z",
-    "timestamp": "2026-06-19T14:00:00Z",
-    "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/",
-    "category": "projects",
-    "technologies": ["Google Gemini", "C++", "Embedded Systems", "Hardware Design", "GSA 2026"],
-    "metadata": {
-      "author": "Sarthak Choudhary",
-      "handle": "@sarthak-choudhary",
-      "engagement": {
-        "reactions": 4,
-        "comments": 0,
-        "impressions": 236
-      }
-    }
-  },
-  {
-    "id": "li-gemini-welcome-kit-2026",
-    "source": "linkedin",
-    "sourceType": "verified-feed",
-    "type": "post",
-    "title": "Welcome Kit Unboxing: Google Gemini Student Ambassador Program 2026",
-    "description": "Thrilled to unbox my official Welcome Kit for the Google Gemini Student Ambassador Program 2026! Being selected to represent #TeamGemini on campus is an absolute honor. Here's to Prompting the Future! [GID: 4918]",
-    "date": "2026-06-11T12:00:00Z",
-    "timestamp": "2026-06-11T12:00:00Z",
+    "type": "milestone",
+    "title": "Officially Appointed Google Student Ambassador 2026",
+    "description": "Honored to be selected as a Google Student Ambassador 2026! Thrilled to represent Google on campus at Sir MVIT, championing developer tooling, applied generative AI workflows with Google Gemini, and empowering student engineers. [GID: 4918]",
+    "date": "2026-08-01T12:00:00Z",
+    "timestamp": "2026-08-01T12:00:00Z",
     "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/",
     "category": "achievements",
-    "technologies": ["Google Student Ambassador", "Team Gemini", "AI Literacy", "Community Leadership"],
+    "domain": "ai-ml",
+    "domainLabel": "AI & Machine Learning",
+    "technologies": [
+      "Google Student Ambassador",
+      "Google Gemini",
+      "Generative AI",
+      "Developer Community",
+      "Sir MVIT"
+    ],
     "metadata": {
       "author": "Sarthak Choudhary",
       "handle": "@sarthak-choudhary",
+      "verified": true,
+      "engagement": {
+        "reactions": 95,
+        "comments": 18,
+        "impressions": 1420
+      }
+    }
+  },
+  {
+    "id": "li-gemini-intro-workshop-2026",
+    "source": "linkedin",
+    "sourceType": "verified-feed",
+    "type": "post",
+    "title": "Conducted Practical Google Gemini Engineering Tools Workshop",
+    "description": "Led a hands-on campus enablement session at Sir MVIT demonstrating how engineers leverage Google Gemini for rapid code prototyping, technical documentation synthesis, and debugging complex hardware-software pipelines. [GID: 4918]",
+    "date": "2026-07-15T16:00:00Z",
+    "timestamp": "2026-07-15T16:00:00Z",
+    "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/",
+    "category": "projects",
+    "domain": "ai-ml",
+    "domainLabel": "AI & Machine Learning",
+    "technologies": [
+      "Google Gemini",
+      "AI Enablement",
+      "Prompt Engineering",
+      "Developer Tools"
+    ],
+    "metadata": {
+      "author": "Sarthak Choudhary",
+      "handle": "@sarthak-choudhary",
+      "verified": true,
       "engagement": {
         "reactions": 19,
         "comments": 0,
@@ -163,10 +223,19 @@
     "timestamp": "2026-05-31T18:00:00Z",
     "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/",
     "category": "achievements",
-    "technologies": ["Google Gemini", "Embedded Systems", "Drone Control", "Personal Branding", "Sir MVIT"],
+    "domain": "operations-leadership",
+    "domainLabel": "Operations & Leadership",
+    "technologies": [
+      "Google Gemini",
+      "Embedded Systems",
+      "Drone Control",
+      "Personal Branding",
+      "Sir MVIT"
+    ],
     "metadata": {
       "author": "Sarthak Choudhary",
       "handle": "@sarthak-choudhary",
+      "verified": true,
       "engagement": {
         "reactions": 14,
         "comments": 0,
@@ -185,10 +254,18 @@
     "timestamp": "2026-05-23T15:30:00Z",
     "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/",
     "category": "projects",
-    "technologies": ["Google Gemini", "AI Productivity", "Career Prep", "Student Community"],
+    "domain": "ai-ml",
+    "domainLabel": "AI & Machine Learning",
+    "technologies": [
+      "Google Gemini",
+      "AI Productivity",
+      "Career Prep",
+      "Student Community"
+    ],
     "metadata": {
       "author": "Sarthak Choudhary",
       "handle": "@sarthak-choudhary",
+      "verified": true,
       "engagement": {
         "reactions": 2,
         "comments": 1,

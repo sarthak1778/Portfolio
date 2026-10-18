@@ -10,7 +10,14 @@
     "image": "Certificate/DATA Analytics JOb simulation.png",
     "category": "Technical & AI/ML",
     "categoryFilter": "technical",
-    "skills": ["Data Analysis", "Forensic Technology", "Analytics", "Problem Solving"],
+    "domain": "ai-ml",
+    "domainLabel": "AI & Machine Learning",
+    "skills": [
+      "Data Analysis",
+      "Forensic Technology",
+      "Analytics",
+      "Problem Solving"
+    ],
     "source": "Deloitte Australia / Forage",
     "verified": true,
     "description": "Completed practical job simulation authorized by Deloitte Australia on Forage (October 2026). Hands-on tasks in practical data analysis, investigation, and forensic technology."
@@ -26,7 +33,14 @@
     "image": "Certificate/Project manager job simulation.png",
     "category": "Workshops & Leadership",
     "categoryFilter": "workshops",
-    "skills": ["Project Management", "Key Performance Indicators (KPIs)", "Project Dashboards", "Operational Leadership"],
+    "domain": "operations-leadership",
+    "domainLabel": "Operations & Leadership",
+    "skills": [
+      "Project Management",
+      "Key Performance Indicators (KPIs)",
+      "Project Dashboards",
+      "Operational Leadership"
+    ],
     "source": "Siemens / Forage",
     "verified": true,
     "description": "Completed practical job simulation authorized by Siemens on Forage (October 2026). Practical tasks in developing key performance indicators (KPIs) and managing project dashboards."
@@ -40,9 +54,16 @@
     "credentialUrl": "Certificate/matlab onramp.png",
     "credentialId": "MATHWORKS-MATLAB-ONRAMP",
     "image": "Certificate/matlab onramp.png",
-    "category": "Technical & AI/ML",
+    "category": "Technical & Engineering",
     "categoryFilter": "technical",
-    "skills": ["MATLAB", "Computational Programming", "Matrix Operations", "Data Visualization"],
+    "domain": "electrical-control",
+    "domainLabel": "Electrical & Control Systems",
+    "skills": [
+      "MATLAB",
+      "Computational Programming",
+      "Matrix Operations",
+      "Data Visualization"
+    ],
     "source": "MathWorks / Training Services",
     "verified": true,
     "description": "Official course completion certificate by MathWorks Training Services (17 September 2026) for successfully completing 100% of the self-paced MATLAB Onramp training course."
@@ -58,7 +79,15 @@
     "image": "Certificate/IMG_20261013_021959_1.jpg",
     "category": "Technical & Engineering",
     "categoryFilter": "technical",
-    "skills": ["MATLAB", "Simulink", "Electric Vehicles", "Powertrain Modeling", "Motor Dynamics"],
+    "domain": "electrical-control",
+    "domainLabel": "Electrical & Control Systems",
+    "skills": [
+      "MATLAB",
+      "Simulink",
+      "Electric Vehicles",
+      "Powertrain Modeling",
+      "Motor Dynamics"
+    ],
     "source": "Sir MVIT / Dept of EEE",
     "verified": true,
     "description": "5-Day Skill Development Program on Electric Vehicle simulation, dynamic motor torque analysis, powertrain kinematics, and battery pack behavior organized by the Department of Electrical & Electronics Engineering."
@@ -74,7 +103,16 @@
     "image": "Certificate/power system onramp.png",
     "category": "Technical & Engineering",
     "categoryFilter": "technical",
-    "skills": ["MATLAB", "Simscape Electrical", "Microgrid Simulation", "Power Systems", "Droop Control", "MPPT"],
+    "domain": "electrical-control",
+    "domainLabel": "Electrical & Control Systems",
+    "skills": [
+      "MATLAB",
+      "Simscape Electrical",
+      "Microgrid Simulation",
+      "Power Systems",
+      "Droop Control",
+      "MPPT"
+    ],
     "source": "MathWorks / Training Services",
     "verified": true,
     "description": "Official course completion certificate by MathWorks Training Services (17 August 2026) for completing 100% of the Power Systems Simulation Onramp self-paced course in Simscape Electrical."
@@ -90,7 +128,14 @@
     "image": "Certificate/Screenshot_2026_1012_150523.png",
     "category": "Technical & AI/ML",
     "categoryFilter": "technical",
-    "skills": ["Data Analytics", "SQL", "Data Cleaning", "Data Visualization"],
+    "domain": "ai-ml",
+    "domainLabel": "AI & Machine Learning",
+    "skills": [
+      "Data Analytics",
+      "SQL",
+      "Data Cleaning",
+      "Data Visualization"
+    ],
     "source": "Coursera / DeepLearning.AI",
     "verified": true,
     "description": "Official course certificate authorized by DeepLearning.AI and offered through Coursera. Practical training in exploratory data analysis, relational SQL querying, spreadsheet modeling, and analytical reporting."
@@ -106,7 +151,15 @@
     "image": "Certificate/Screenshot_2026_1012_150552.png",
     "category": "International Event Operations",
     "categoryFilter": "operations",
-    "skills": ["International Event Logistics", "Operations", "Hospitality", "Media Coordination", "Teamwork"],
+    "domain": "operations-leadership",
+    "domainLabel": "Operations & Leadership",
+    "skills": [
+      "International Event Logistics",
+      "Operations",
+      "Hospitality",
+      "Media Coordination",
+      "Teamwork"
+    ],
     "source": "FIDE / KSCA / Govt of Karnataka",
     "verified": true,
     "description": "Certificate of Appreciation for active contribution as a volunteer/intern in conducting the 2nd Namma Bengaluru International Grandmasters Open Chess Tournament 2025 at Koramangala Indoor Stadium across logistics, hospitality, registration, and coordination."
@@ -122,7 +175,14 @@
     "image": "Certificate/IMG_20261013_022041_1.jpg",
     "category": "Technical Leadership & Events",
     "categoryFilter": "operations",
-    "skills": ["Technical Fest Organization", "Renewable Energy", "Event Operations", "Coordination"],
+    "domain": "operations-leadership",
+    "domainLabel": "Operations & Leadership",
+    "skills": [
+      "Technical Fest Organization",
+      "Renewable Energy",
+      "Event Operations",
+      "Coordination"
+    ],
     "source": "Sir MVIT / KREDL",
     "verified": true,
     "description": "Awarded for exceptional effort as a Volunteer in organizing the National-level Technical fest ELECTROGREEEN'23, supported by Karnataka Renewable Energy Development Ltd (KREDL), CoreEL Technologies, and Bizom."
@@ -138,7 +198,14 @@
     "image": "Certificate/IMG_20261013_022100_1.jpg",
     "category": "Operations & Leadership",
     "categoryFilter": "operations",
-    "skills": ["Inter-Collegiate Operations", "Crowd Coordination", "Logistics", "Event Management"],
+    "domain": "operations-leadership",
+    "domainLabel": "Operations & Leadership",
+    "skills": [
+      "Inter-Collegiate Operations",
+      "Crowd Coordination",
+      "Logistics",
+      "Event Management"
+    ],
     "source": "Sir MVIT",
     "verified": true,
     "description": "Certificate of Appreciation for dedication and teamwork as a volunteer during Kalanjali-2023, the Annual Inter-Collegiate Cultural Fest organized by Sir MVIT and powered by Kalakaustubha."
@@ -154,7 +221,14 @@
     "image": "Certificate/IMG_20261013_021923_1.jpg",
     "category": "Workshops & Leadership",
     "categoryFilter": "workshops",
-    "skills": ["Personality Development", "Ethical Leadership", "Team Dynamics", "Cultural Values"],
+    "domain": "operations-leadership",
+    "domainLabel": "Operations & Leadership",
+    "skills": [
+      "Personality Development",
+      "Ethical Leadership",
+      "Team Dynamics",
+      "Cultural Values"
+    ],
     "source": "Disha Bharat",
     "verified": true,
     "description": "Participated in the 1-Day Personality Development Program on 'Know your Self, Know your Country and Know your Culture' conducted by Disha Bharat focusing on self-leadership and personal growth."
@@ -170,7 +244,14 @@
     "image": "Certificate/IMG_20261013_022312_1.jpg",
     "category": "Executive Leadership",
     "categoryFilter": "workshops",
-    "skills": ["Corporate Sponsorship", "Brand Pitching", "Budget Planning", "Vendor Relations"],
+    "domain": "operations-leadership",
+    "domainLabel": "Operations & Leadership",
+    "skills": [
+      "Corporate Sponsorship",
+      "Brand Pitching",
+      "Budget Planning",
+      "Vendor Relations"
+    ],
     "source": "Sir MVIT / Susamskriti",
     "verified": true,
     "description": "Accredited Sponsorship Lead for Verve 2026 / Susamskriti, leading corporate outreach, brand negotiations, partner onboarding, and event financial sponsorships."
@@ -186,7 +267,14 @@
     "image": "",
     "category": "Technical & AI/ML",
     "categoryFilter": "technical",
-    "skills": ["Google Gemini", "Generative AI", "Prompt Engineering", "LLM Integration"],
+    "domain": "ai-ml",
+    "domainLabel": "AI & Machine Learning",
+    "skills": [
+      "Google Gemini",
+      "Generative AI",
+      "Prompt Engineering",
+      "LLM Integration"
+    ],
     "source": "Google / LinkedIn",
     "verified": true,
     "description": "Appointed campus technical lead by Google for AI developer literacy, organizing hands-on engineering workshops on Gemini tools and prompt workflows."

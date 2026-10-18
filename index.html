@@ -4747,6 +4747,173 @@
         display: none;
       }
     }
+  
+    /* Highlights 3-Card Grid */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 960px) {
+      .highlights-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+      position: relative;
+    }
+    .highlight-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--copper);
+      box-shadow: var(--shadow-md);
+    }
+    .highlight-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+    .highlight-badge-copper {
+      background: var(--copper-soft);
+      color: var(--copper);
+      border: 1px solid var(--copper-line);
+    }
+    .highlight-badge-teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+    }
+    .highlight-badge-blue {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+    }
+    .highlight-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+    .highlight-sub {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin: 0 0 14px;
+    }
+    .highlight-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--text-faint);
+    }
+    .highlight-link {
+      color: var(--copper);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .highlight-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Activity Toolbar */
+    .activity-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    .activity-freshness {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+    }
+    .activity-freshness-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--teal);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--teal);
+      animation: pulseGlow 2s infinite ease-in-out;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.6; }
+    }
+    .activity-actions-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .activity-filter-pill {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .activity-filter-pill:hover,
+    .activity-filter-pill.active {
+      background: var(--surface-2);
+      color: var(--copper);
+      border-color: var(--copper);
+    }
+    .btn-refresh-feed {
+      background: var(--surface-2);
+      border: 1px solid var(--border-bright);
+      color: var(--text);
+      font-size: 11.5px;
+      font-family: var(--font-mono);
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+    .btn-refresh-feed:hover {
+      border-color: var(--copper);
+      color: var(--copper);
+    }
   </style>
 </head>
 
@@ -4858,7 +5025,7 @@
           <span class="nav-group-title">CORE PROFILE</span>
         </div>
         <a href="#hero" class="nav-link">Home</a>
-        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#activity" class="nav-link">Live Activity</a>
         <a href="#about" class="nav-link">About</a>
         <a href="#skills" class="nav-link">Skills</a>
 
@@ -4874,7 +5041,7 @@
         <!-- Group 03: Career & Updates -->
         <div class="nav-group-header">
           <span class="nav-group-tag">// 03</span>
-          <span class="nav-group-title">CAREER &amp; RECOGNITION</span>
+          <span class="nav-group-title">CAREER</span>
         </div>
         <a href="#experience" class="nav-link">Experience</a>
         <a href="#certificates" class="nav-link">Certificates</a>
@@ -5113,6 +5280,7 @@
     </section>
 
     <!-- 01.5 Quick Overview / At a Glance Section -->
+
     <section class="section-pad wrap" id="overview">
       <div class="section-head">
         <div class="section-eyebrow">00 // Overview</div>
@@ -5335,9 +5503,166 @@
     </section>
 
     <!-- 02. About / Professional Summary Section -->
+
+    <!-- 01 // Live Activity & Telemetry Section -->
+    <section class="section-pad wrap" id="activity">
+      <div class="section-head">
+        <div class="section-eyebrow">01 // Live Activity &amp; Telemetry</div>
+        <h2 class="section-title">Live Engineering Activity &amp; Telemetry</h2>
+        <p class="section-desc">
+          Real-time synchronized telemetry across active GitHub code commits and verified LinkedIn engineering milestones.
+        </p>
+      </div>
+
+      <!-- Highlights 3-Card Grid -->
+      <div class="highlights-grid" id="highlightsGrid">
+        <!-- Card 1: Currently Building -->
+        <article class="highlight-card" id="hlCurrentlyBuilding">
+          <div>
+            <span class="highlight-badge highlight-badge-copper">
+              <span class="activity-freshness-dot" style="background: var(--copper); box-shadow: 0 0 6px var(--copper);"></span>
+              CURRENTLY BUILDING
+            </span>
+            <h3 class="highlight-title" id="hlBuildTitle">Portfolio (v2.0)</h3>
+            <p class="highlight-sub" id="hlBuildDesc">Self-updating personal developer profile with automated GitHub telemetry &amp; LinkedIn sync.</p>
+          </div>
+          <div class="highlight-meta">
+            <span id="hlBuildMeta">★ 0 stars • main branch</span>
+            <a href="https://github.com/sarthak1778/Portfolio" target="_blank" rel="noopener noreferrer" class="highlight-link" id="hlBuildLink">
+              GitHub Repo ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 2: Latest GitHub Build -->
+        <article class="highlight-card" id="hlLatestGithub">
+          <div>
+            <span class="highlight-badge highlight-badge-teal">
+              <span class="activity-freshness-dot"></span>
+              LATEST GITHUB BUILD
+            </span>
+            <h3 class="highlight-title" id="hlCommitTitle">sarthak1778 / Portfolio</h3>
+            <p class="highlight-sub" id="hlCommitDesc">feat(seo): pre-render static HTML for crawlers, disallow sync routes, and unify SEO metadata</p>
+          </div>
+          <div class="highlight-meta">
+            <span id="hlCommitMeta">JavaScript • Commit</span>
+            <a href="https://github.com/sarthak1778/Portfolio/commits" target="_blank" rel="noopener noreferrer" class="highlight-link" id="hlCommitLink">
+              View Commits ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 3: Latest LinkedIn Update -->
+        <article class="highlight-card" id="hlLatestLinkedin">
+          <div>
+            <span class="highlight-badge highlight-badge-blue">
+              <span class="activity-freshness-dot" style="background: var(--blue); box-shadow: 0 0 6px var(--blue);"></span>
+              LATEST LINKEDIN UPDATE
+            </span>
+            <h3 class="highlight-title" id="hlLiTitle">Deloitte Data Analytics Certification</h3>
+            <p class="highlight-sub" id="hlLiDesc">Completed practical job simulation authorized by Deloitte Australia on Forage with tasks in forensic data analysis.</p>
+          </div>
+          <div class="highlight-meta">
+            <span id="hlLiMeta">👍 5 reactions • Oct 2026</span>
+            <a href="https://www.linkedin.com/in/sarthak-choudhary-455098293/details/certifications/" target="_blank" rel="noopener noreferrer" class="highlight-link" id="hlLiLink">
+              Read on LinkedIn ↗
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Live Toolbar with Freshness & Filters -->
+      <div class="activity-toolbar">
+        <div class="activity-freshness">
+          <span class="activity-freshness-dot"></span>
+          <span id="activityFreshnessText">Live telemetry synced just now</span>
+        </div>
+        <div class="activity-actions-bar">
+          <div class="activity-filter-pills" id="activityFilterPills" role="tablist">
+            <button type="button" class="activity-filter-pill active" data-filter="all">ALL</button>
+            <button type="button" class="activity-filter-pill" data-filter="linkedin">LINKEDIN</button>
+            <button type="button" class="activity-filter-pill" data-filter="github">GITHUB</button>
+            <button type="button" class="activity-filter-pill" data-filter="projects">PROJECTS</button>
+            <button type="button" class="activity-filter-pill" data-filter="achievements">ACHIEVEMENTS</button>
+          </div>
+          <button type="button" class="btn-refresh-feed" id="feedRefreshBtn" title="Revalidate live cache">
+            <span id="refreshIcon">↻</span> Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Feed Cards -->
+      <div class="linkedin-cards" id="linkedinCards">
+        <article class="li-card">
+          <div class="li-card-top">
+            <span class="badge badge-blue">From LinkedIn</span>
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-faint);">Oct 2026</span>
+          </div>
+          <h3 class="li-title">Completed Deloitte Data Analytics Job Simulation</h3>
+          <p class="li-desc">Completed practical job simulation authorized by Deloitte via Forage. Solved real-world tasks in data analysis, data forensics, and structured analytics.</p>
+          <div class="tech-pill-list" style="margin-bottom: 14px;">
+            <span class="tech-pill">Data Analytics</span>
+            <span class="tech-pill">Forensic Technology</span>
+            <span class="tech-pill">Deloitte</span>
+            <span class="tech-pill">Forage</span>
+          </div>
+          <div class="li-footer">
+            <span style="color: var(--text-faint);">@sarthak-choudhary</span>
+            <a href="https://www.linkedin.com/in/sarthak-choudhary-455098293/details/certifications/" target="_blank"
+              rel="noopener noreferrer" style="color: var(--copper); font-weight: 600;">View on LinkedIn ↗</a>
+          </div>
+        </article>
+        <article class="li-card">
+          <div class="li-card-top">
+            <span class="badge badge-blue">From LinkedIn</span>
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-faint);">Oct 2026</span>
+          </div>
+          <h3 class="li-title">Completed Siemens Project Manager Job Simulation</h3>
+          <p class="li-desc">Completed project management job simulation authorized by Siemens via Forage. Hands-on experience developing key performance indicators (KPIs) and managing project dashboards.</p>
+          <div class="tech-pill-list" style="margin-bottom: 14px;">
+            <span class="tech-pill">Project Management</span>
+            <span class="tech-pill">KPIs</span>
+            <span class="tech-pill">Project Dashboards</span>
+            <span class="tech-pill">Siemens</span>
+          </div>
+          <div class="li-footer">
+            <span style="color: var(--text-faint);">@sarthak-choudhary</span>
+            <a href="https://www.linkedin.com/in/sarthak-choudhary-455098293/details/certifications/" target="_blank"
+              rel="noopener noreferrer" style="color: var(--copper); font-weight: 600;">View on LinkedIn ↗</a>
+          </div>
+        </article>
+        <article class="li-card">
+          <div class="li-card-top">
+            <span class="badge badge-blue">From LinkedIn</span>
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-faint);">Aug 2026</span>
+          </div>
+          <h3 class="li-title">Selected as Google Student Ambassador 2026</h3>
+          <p class="li-desc">Selected Google Student Ambassador on campus. Organizing hands-on technical workshops covering modern AI workflows, prompt engineering with Google Gemini, and developer tooling for engineering students. [GID: 4918]</p>
+          <div class="tech-pill-list" style="margin-bottom: 14px;">
+            <span class="tech-pill">Google Student Ambassador</span>
+            <span class="tech-pill">Google Gemini</span>
+            <span class="tech-pill">Generative AI</span>
+            <span class="tech-pill">Developer Community</span>
+          </div>
+          <div class="li-footer">
+            <span style="color: var(--text-faint);">@sarthak-choudhary</span>
+            <a href="https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/" target="_blank"
+              rel="noopener noreferrer" style="color: var(--copper); font-weight: 600;">View on LinkedIn ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <div style="text-align: center; margin-top: 28px;">
+        <a href="https://www.linkedin.com/in/sarthak-choudhary-455098293/" target="_blank" rel="noopener noreferrer"
+          class="btn btn-secondary">
+          View Full LinkedIn Profile @sarthak-choudhary ↗
+        </a>
+      </div>
+    </section>
+
     <section class="section-pad wrap" id="about">
       <div class="section-head">
-        <div class="section-eyebrow">01 // Profile</div>
+        <div class="section-eyebrow">02 // About Sarthak</div>
         <h2 class="section-title">About Me</h2>
         <p class="section-desc">
           Electrical &amp; Electronics Engineering undergraduate specializing in embedded firmware, dynamic control
@@ -5512,9 +5837,10 @@
     </section>
 
     <!-- 03. Technical Focus Section -->
+
     <section class="section-pad wrap" id="skills">
       <div class="section-head">
-        <div class="section-eyebrow">02 // Skills</div>
+        <div class="section-eyebrow">03 // Technical Skills Map</div>
         <h2 class="section-title">Technical Focus &amp; Stack</h2>
         <p class="section-desc">
           Structured competencies directly linked to validated projects and working physical prototypes.
@@ -5796,9 +6122,10 @@
     </section>
 
     <!-- 04. Featured Projects Section -->
+
     <section class="section-pad wrap" id="projects">
       <div class="section-head">
-        <div class="section-eyebrow">03 // Projects</div>
+        <div class="section-eyebrow">04 // Featured Engineering Projects</div>
         <h2 class="section-title">Featured Engineering Projects</h2>
         <p class="section-desc">
           Hardware prototypes, motor control simulations, signal processing pipelines, and production software.
@@ -6125,9 +6452,10 @@
 
 
     <!-- 04. GitHub Activity & Repositories Section -->
+
     <section class="section-pad wrap" id="github">
       <div class="section-head">
-        <div class="section-eyebrow">04 // Repositories</div>
+        <div class="section-eyebrow">05 // Repositories</div>
         <h2 class="section-title">GitHub Activity &amp; Repositories</h2>
         <p class="section-desc">
           Public codebases, commit activity, and repository metrics from GitHub.
@@ -6187,128 +6515,44 @@
     </section>
 
     <!-- LinkedIn Activity Section -->
-    <section class="section-pad wrap" id="activity">
+
+    <section class="section-pad wrap" id="certificates">
+      <div id="certifications" style="position: absolute; margin-top: -80px;"></div>
       <div class="section-head">
-        <div class="section-eyebrow">Activity // Professional Updates</div>
-        <h2 class="section-title">LinkedIn Activity &amp; Updates</h2>
+        <div class="section-eyebrow">06 // Verified Credentials</div>
+        <h2 class="section-title">Verified Certificates &amp; Credentials</h2>
         <p class="section-desc">
-          Verified professional achievements, technical advocacy, and event operations from LinkedIn.
+          Official engineering certifications, skill development programs, national events leadership, and verified credentials with authentic documentation.
         </p>
       </div>
 
-      <div class="linkedin-cards" id="linkedinCards">
-        <article class="li-card">
-          <div class="li-card-top">
-            <span class="badge badge-blue">From LinkedIn</span>
-            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-faint);">Oct 2026</span>
-          </div>
-          <h3 class="li-title">Completed Deloitte Data Analytics Job Simulation</h3>
-          <p class="li-desc">Completed practical job simulation authorized by Deloitte via Forage. Solved real-world tasks in data analysis, data forensics, and structured analytics.</p>
-          <div class="tech-pill-list" style="margin-bottom: 14px;">
-            <span class="tech-pill">Data Analytics</span>
-            <span class="tech-pill">Forensic Technology</span>
-            <span class="tech-pill">Deloitte</span>
-            <span class="tech-pill">Forage</span>
-          </div>
-          <div class="li-footer">
-            <span style="color: var(--text-faint);">@sarthak-choudhary</span>
-            <a href="https://www.linkedin.com/in/sarthak-choudhary-455098293/details/certifications/" target="_blank"
-              rel="noopener noreferrer" style="color: var(--copper); font-weight: 600;">View on LinkedIn ↗</a>
-          </div>
-        </article>
-        <article class="li-card">
-          <div class="li-card-top">
-            <span class="badge badge-blue">From LinkedIn</span>
-            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-faint);">Oct 2026</span>
-          </div>
-          <h3 class="li-title">Completed Siemens Project Manager Job Simulation</h3>
-          <p class="li-desc">Completed project management job simulation authorized by Siemens via Forage. Hands-on experience developing key performance indicators (KPIs) and managing project dashboards.</p>
-          <div class="tech-pill-list" style="margin-bottom: 14px;">
-            <span class="tech-pill">Project Management</span>
-            <span class="tech-pill">KPIs</span>
-            <span class="tech-pill">Project Dashboards</span>
-            <span class="tech-pill">Siemens</span>
-          </div>
-          <div class="li-footer">
-            <span style="color: var(--text-faint);">@sarthak-choudhary</span>
-            <a href="https://www.linkedin.com/in/sarthak-choudhary-455098293/details/certifications/" target="_blank"
-              rel="noopener noreferrer" style="color: var(--copper); font-weight: 600;">View on LinkedIn ↗</a>
-          </div>
-        </article>
-        <article class="li-card">
-          <div class="li-card-top">
-            <span class="badge badge-blue">From LinkedIn</span>
-            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-faint);">Aug 2026</span>
-          </div>
-          <h3 class="li-title">Selected as Google Student Ambassador 2026</h3>
-          <p class="li-desc">Selected Google Student Ambassador on campus. Organizing hands-on technical workshops covering
-            modern AI workflows, prompt engineering with Google Gemini, and developer tooling for engineering students.</p>
-          <div class="tech-pill-list" style="margin-bottom: 14px;">
-            <span class="tech-pill">Google Student Ambassador</span>
-            <span class="tech-pill">Google Gemini</span>
-            <span class="tech-pill">Generative AI</span>
-            <span class="tech-pill">Developer Community</span>
-          </div>
-          <div class="li-footer">
-            <span style="color: var(--text-faint);">@sarthak-choudhary</span>
-            <a href="https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/" target="_blank"
-              rel="noopener noreferrer" style="color: var(--copper); font-weight: 600;">View on LinkedIn ↗</a>
-          </div>
-        </article>
-        <article class="li-card">
-          <div class="li-card-top">
-            <span class="badge badge-blue">From LinkedIn</span>
-            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-faint);">Feb 2025</span>
-          </div>
-          <h3 class="li-title">Operations &amp; Logistics Coordination at Aero India 2025</h3>
-          <p class="li-desc">Volunteered at Aero India 2025, managing event logistics, delegate routing, and
-            ground coordination at Asia's premier aerospace exposition.<!-- TODO(confirm): 1,200 attendees --></p>
-          <div class="tech-pill-list" style="margin-bottom: 14px;">
-            <span class="tech-pill">Event Logistics</span>
-            <span class="tech-pill">Leadership</span>
-            <span class="tech-pill">Aero India 2025</span>
-          </div>
-          <div class="li-footer">
-            <span style="color: var(--text-faint);">@sarthak-choudhary</span>
-            <a href="https://www.linkedin.com/in/sarthak-choudhary-455098293/details/volunteering/" target="_blank"
-              rel="noopener noreferrer" style="color: var(--copper); font-weight: 600;">View on LinkedIn ↗</a>
-          </div>
-        </article>
-        <article class="li-card">
-          <div class="li-card-top">
-            <span class="badge badge-blue">From LinkedIn</span>
-            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-faint);">May 2026</span>
-          </div>
-          <h3 class="li-title">Smart Plant Monitoring System Prototype Completed</h3>
-          <p class="li-desc">Completed physical prototyping of our automated IoT plant monitoring &amp; irrigation unit
-            using Arduino Uno, ESP8266 Wi-Fi module, and ThingSpeak cloud telemetry.</p>
-          <div class="tech-pill-list" style="margin-bottom: 14px;">
-            <span class="tech-pill">IoT</span>
-            <span class="tech-pill">Arduino Uno</span>
-            <span class="tech-pill">ESP8266</span>
-            <span class="tech-pill">ThingSpeak</span>
-            <span class="tech-pill">Sensors</span>
-          </div>
-          <div class="li-footer">
-            <span style="color: var(--text-faint);">@sarthak-choudhary</span>
-            <a href="https://www.linkedin.com/in/sarthak-choudhary-455098293/details/projects/" target="_blank"
-              rel="noopener noreferrer" style="color: var(--copper); font-weight: 600;">View on LinkedIn ↗</a>
-          </div>
-        </article>
+      <!-- Certificate Filter Pills -->
+      <div class="cert-filter-bar" id="certFilterBar" role="tablist" aria-label="Certificate Categories">
+        <button type="button" class="cert-filter-pill active" data-filter="all" role="tab" aria-selected="true">
+          All Credentials <span class="cert-count-pill" id="certCountAll">12</span>
+        </button>
+        <button type="button" class="cert-filter-pill" data-filter="technical" role="tab" aria-selected="false">
+          Technical &amp; AI/ML <span class="cert-count-pill" id="certCountTech">6</span>
+        </button>
+        <button type="button" class="cert-filter-pill" data-filter="operations" role="tab" aria-selected="false">
+          Event Operations &amp; Management <span class="cert-count-pill" id="certCountOps">3</span>
+        </button>
+        <button type="button" class="cert-filter-pill" data-filter="workshops" role="tab" aria-selected="false">
+          Leadership &amp; Workshops <span class="cert-count-pill" id="certCountWork">3</span>
+        </button>
       </div>
 
-      <div style="text-align: center; margin-top: 28px;">
-        <a href="https://www.linkedin.com/in/sarthak-choudhary-455098293/" target="_blank" rel="noopener noreferrer"
-          class="btn btn-secondary">
-          View LinkedIn Profile @sarthak-choudhary ↗
-        </a>
+      <!-- Certificates Grid -->
+      <div class="certs-grid" id="certsGrid">
+        <!-- Rendered dynamically from PROFILE_DATA.certifications with photos -->
       </div>
     </section>
 
-    <!-- 05. Experience & Leadership Section -->
+    <!-- 07 // Achievements & Honors Section -->
+
     <section class="section-pad wrap" id="experience">
       <div class="section-head">
-        <div class="section-eyebrow">05 // Experience</div>
+        <div class="section-eyebrow">07 // Experience &amp; Leadership</div>
         <h2 class="section-title">Experience &amp; Leadership</h2>
         <p class="section-desc">
           Technical advocacy, campus event operations coordination, and student engineering involvement.
@@ -6417,9 +6661,10 @@
     </section>
 
     <!-- Education Section -->
+
     <section class="section-pad wrap" id="education">
       <div class="section-head">
-        <div class="section-eyebrow">Academics // Education Foundations</div>
+        <div class="section-eyebrow">08 // Academic Foundations</div>
         <h2 class="section-title">Education &amp; Foundations</h2>
         <p class="section-desc">
           Rigorous engineering coursework, laboratory distinction, and foundational scientific preparation.
@@ -6462,43 +6707,11 @@
     </section>
 
     <!-- 06 // Verified Certificates & Credentials Section -->
-    <section class="section-pad wrap" id="certificates">
-      <div id="certifications" style="position: absolute; margin-top: -80px;"></div>
-      <div class="section-head">
-        <div class="section-eyebrow">06 // Credentials</div>
-        <h2 class="section-title">Verified Certificates &amp; Credentials</h2>
-        <p class="section-desc">
-          Official engineering certifications, skill development programs, national events leadership, and verified credentials with authentic documentation.
-        </p>
-      </div>
 
-      <!-- Certificate Filter Pills -->
-      <div class="cert-filter-bar" id="certFilterBar" role="tablist" aria-label="Certificate Categories">
-        <button type="button" class="cert-filter-pill active" data-filter="all" role="tab" aria-selected="true">
-          All Credentials <span class="cert-count-pill" id="certCountAll">12</span>
-        </button>
-        <button type="button" class="cert-filter-pill" data-filter="technical" role="tab" aria-selected="false">
-          Technical &amp; AI/ML <span class="cert-count-pill" id="certCountTech">6</span>
-        </button>
-        <button type="button" class="cert-filter-pill" data-filter="operations" role="tab" aria-selected="false">
-          Event Operations &amp; Management <span class="cert-count-pill" id="certCountOps">3</span>
-        </button>
-        <button type="button" class="cert-filter-pill" data-filter="workshops" role="tab" aria-selected="false">
-          Leadership &amp; Workshops <span class="cert-count-pill" id="certCountWork">3</span>
-        </button>
-      </div>
-
-      <!-- Certificates Grid -->
-      <div class="certs-grid" id="certsGrid">
-        <!-- Rendered dynamically from PROFILE_DATA.certifications with photos -->
-      </div>
-    </section>
-
-    <!-- 07 // Achievements & Honors Section -->
     <section class="section-pad wrap" id="recognition">
       <div id="achievements" style="position: absolute; margin-top: -80px;"></div>
       <div class="section-head">
-        <div class="section-eyebrow">07 // Recognition</div>
+        <div class="section-eyebrow">09 // Recognition &amp; Honors</div>
         <h2 class="section-title">Key Achievements &amp; Honors</h2>
         <p class="section-desc">
           Academic performance milestones, leadership roles, and competitive recognitions.
@@ -6511,9 +6724,10 @@
     </section>
 
     <!-- Creative Work & Photography Section -->
+
     <section class="section-pad wrap" id="creative-photography">
       <div class="section-head">
-        <div class="section-eyebrow">08 // Photography</div>
+        <div class="section-eyebrow">10 // Visual Storytelling</div>
         <h2 class="section-title">Nature &amp; Macro Photography</h2>
         <p class="section-desc">
           Personal photography focused on nature, macro details, and visual composition.
@@ -6585,9 +6799,10 @@
     </section>
 
     <!-- Currently Building Section -->
+
     <section class="section-pad wrap" id="currently-building">
       <div class="section-head">
-        <div class="section-eyebrow">Active Lab Work // In Progress</div>
+        <div class="section-eyebrow">11 // In-Progress Lab Work</div>
         <h2 class="section-title">Currently Building</h2>
         <p class="section-desc">
           Transparent, active engineering initiatives under active development in the laboratory and simulation
@@ -6601,9 +6816,10 @@
     </section>
 
     <!-- 08. Work With Me Section -->
+
     <section class="section-pad wrap" id="work-with-me">
       <div class="section-head">
-        <div class="section-eyebrow">08 // Opportunities</div>
+        <div class="section-eyebrow">12 // Collaboration</div>
         <h2 class="section-title">Work With Me</h2>
         <p class="section-desc">
           Available for engineering internships, technical roles, and hands-on hardware/software development.
@@ -6676,9 +6892,10 @@
     </section>
 
     <!-- 08b. Frequently Asked Questions (FAQ) Section -->
+
     <section class="section-pad wrap" id="faq">
       <div style="text-align: center; max-width: 680px; margin: 0 auto 36px;">
-        <div class="section-eyebrow" style="margin-bottom: 8px;">08b // FAQ</div>
+        <div class="section-eyebrow" style="margin-bottom: 8px;">13 // Frequently Asked Questions</div>
         <h2 style="font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 700; margin: 0 0 10px; color: var(--text);">
           Frequently Asked Questions
         </h2>
@@ -6763,9 +6980,10 @@
     </section>
 
     <!-- 09. Contact Section -->
+
     <section class="section-pad wrap" id="contact">
       <div class="contact-card">
-        <div class="section-eyebrow" style="margin-bottom: 8px;">09 // Connect</div>
+        <div class="section-eyebrow" style="margin-bottom: 8px;">14 // Get in Touch</div>
         <h2
           style="font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 700; margin: 0 0 10px; color: var(--text);">
           Let's Build Something
@@ -8107,6 +8325,55 @@
       });
     }
 
+    
+    // Live Activity Toolbar Listeners
+    let currentLiveActivities = [];
+    const refreshBtn = document.getElementById('feedRefreshBtn');
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', async () => {
+        refreshBtn.disabled = true;
+        const icon = document.getElementById('refreshIcon');
+        if (icon) icon.style.animation = 'spin 1s infinite linear';
+        try {
+          const res = await fetch('/api/activity?refresh=true');
+          if (res.ok) {
+            const data = await res.json();
+            const freshEl = document.getElementById('activityFreshnessText');
+            if (freshEl) freshEl.textContent = 'Refreshed on-demand just now';
+            if (typeof fetchLiveTelemetry === 'function') fetchLiveTelemetry();
+          }
+        } catch (e) {
+          console.warn('Refresh error:', e);
+        } finally {
+          setTimeout(() => {
+            refreshBtn.disabled = false;
+            if (icon) icon.style.animation = '';
+          }, 600);
+        }
+      });
+    }
+
+    document.querySelectorAll('.activity-filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.activity-filter-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const filter = pill.getAttribute('data-filter');
+        const cards = document.querySelectorAll('#linkedinCards .li-card');
+        cards.forEach(card => {
+          if (filter === 'all') {
+            card.style.display = '';
+          } else {
+            const text = (card.textContent || '').toLowerCase();
+            if (filter === 'linkedin' && text.includes('linkedin')) card.style.display = '';
+            else if (filter === 'github' && text.includes('github')) card.style.display = '';
+            else if (filter === 'projects' && (text.includes('prototype') || text.includes('simulation') || text.includes('project'))) card.style.display = '';
+            else if (filter === 'achievements' && (text.includes('certification') || text.includes('ambassador') || text.includes('award') || text.includes('honor'))) card.style.display = '';
+            else card.style.display = 'none';
+          }
+        });
+      });
+    });
+
     // Filter Buttons Listener
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -8325,6 +8592,50 @@
               </div>
             </a>
           `).join('');
+        }
+
+        
+        // 5. Highlights Grid update
+        if (data.highlights) {
+          if (data.highlights.currentlyBuilding) {
+            const cb = data.highlights.currentlyBuilding;
+            const t = document.getElementById('hlBuildTitle');
+            const d = document.getElementById('hlBuildDesc');
+            const m = document.getElementById('hlBuildMeta');
+            const l = document.getElementById('hlBuildLink');
+            if (t && cb.title) t.textContent = cb.title;
+            if (d && cb.description) d.textContent = cb.description;
+            if (m && cb.metadata) m.textContent = cb.metadata;
+            if (l && cb.url) l.href = cb.url;
+          }
+          if (data.highlights.latestGithubBuild) {
+            const gh = data.highlights.latestGithubBuild;
+            const t = document.getElementById('hlCommitTitle');
+            const d = document.getElementById('hlCommitDesc');
+            const m = document.getElementById('hlCommitMeta');
+            const l = document.getElementById('hlCommitLink');
+            if (t && gh.title) t.textContent = gh.title;
+            if (d && gh.description) d.textContent = gh.description;
+            if (m && gh.metadata) m.textContent = gh.metadata;
+            if (l && gh.url) l.href = gh.url;
+          }
+          if (data.highlights.latestLinkedinUpdate) {
+            const li = data.highlights.latestLinkedinUpdate;
+            const t = document.getElementById('hlLiTitle');
+            const d = document.getElementById('hlLiDesc');
+            const m = document.getElementById('hlLiMeta');
+            const l = document.getElementById('hlLiLink');
+            if (t && li.title) t.textContent = li.title;
+            if (d && li.description) d.textContent = li.description;
+            if (m && li.metadata) m.textContent = li.metadata;
+            if (l && li.url) l.href = li.url;
+          }
+        }
+
+        // Freshness Text
+        const freshEl = document.getElementById('activityFreshnessText');
+        if (freshEl) {
+          freshEl.textContent = 'Live telemetry synced ' + (data.meta?.cached ? 'via cache' : 'just now');
         }
 
         // 4. LinkedIn Activity Cards
