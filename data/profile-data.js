@@ -99,7 +99,7 @@ const PROFILE_DATA = {
       "technologies": [
         "ThingSpeak API",
         "Wi-Fi Telemetry",
-        "MQTT/HTTP",
+        "HTTP/REST API",
         "Cloud Dashboards"
       ],
       "summary": "End-to-end sensor networks linking physical environmental sensing directly to cloud telemetry dashboards with automated threshold alerts and closed-loop actuation."
@@ -147,38 +147,43 @@ const PROFILE_DATA = {
     }
   ],
   "technicalSkills": {
-    "languages": {
-      "category": "Languages",
+    "electrical": {
+      "category": "Electrical & Control Engineering",
       "skills": [
         {
-          "name": "C++",
-          "project": "Smart Plant Monitoring",
-          "link": "#smart-plant-monitoring"
+          "name": "Power Electronics",
+          "project": "PMSM Inverter Stages",
+          "link": "#hybrid-ann-pid-pmsm"
         },
         {
-          "name": "Python",
-          "project": "Voice Emotion Recognition",
-          "link": "#voice-emotion-recognition"
+          "name": "PMSM Motor Drives",
+          "project": "PMSM Speed Control",
+          "link": "#hybrid-ann-pid-pmsm"
         },
         {
-          "name": "Java",
-          "project": "Object-Oriented Systems",
-          "link": "#skills"
+          "name": "PWM / SVPWM Generation",
+          "project": "Inverter Gating Signals",
+          "link": "#hybrid-ann-pid-pmsm"
         },
         {
-          "name": "JavaScript",
-          "project": "Prakash Jewellers Website",
-          "link": "#prakash-jewellers"
+          "name": "Control Systems",
+          "project": "Transfer Function Modeling",
+          "link": "#hybrid-ann-pid-pmsm"
         },
         {
-          "name": "SQL",
-          "project": "Coursera Data Analytics",
-          "link": "#certifications"
+          "name": "PID Tuning",
+          "project": "Dynamic Closed-Loop",
+          "link": "#hybrid-ann-pid-pmsm"
+        },
+        {
+          "name": "ANN-Based Control",
+          "project": "Adaptive Neural PID",
+          "link": "#hybrid-ann-pid-pmsm"
         }
       ]
     },
     "embedded": {
-      "category": "Embedded & Hardware",
+      "category": "Embedded Systems & IoT",
       "skills": [
         {
           "name": "Arduino Uno",
@@ -222,71 +227,41 @@ const PROFILE_DATA = {
         }
       ]
     },
-    "electrical": {
-      "category": "Electrical & Control",
+    "languages": {
+      "category": "Programming & Software",
       "skills": [
         {
-          "name": "Power Electronics",
-          "project": "PMSM Inverter Stages",
-          "link": "#hybrid-ann-pid-pmsm"
-        },
-        {
-          "name": "PMSM Motor Drives",
-          "project": "PMSM Speed Control",
-          "link": "#hybrid-ann-pid-pmsm"
-        },
-        {
-          "name": "PWM Generation",
-          "project": "Inverter Gating Signals",
-          "link": "#hybrid-ann-pid-pmsm"
-        },
-        {
-          "name": "Control Systems",
-          "project": "Transfer Function Modeling",
-          "link": "#hybrid-ann-pid-pmsm"
-        },
-        {
-          "name": "PID Tuning",
-          "project": "Dynamic Closed-Loop",
-          "link": "#hybrid-ann-pid-pmsm"
-        },
-        {
-          "name": "ANN-Based Control",
-          "project": "Adaptive Neural PID",
-          "link": "#hybrid-ann-pid-pmsm"
-        }
-      ]
-    },
-    "simulation": {
-      "category": "Simulation & Tools",
-      "skills": [
-        {
-          "name": "MATLAB",
-          "project": "Mathematical Modeling",
-          "link": "#hybrid-ann-pid-pmsm"
-        },
-        {
-          "name": "Simulink",
-          "project": "Drive System Architecture",
-          "link": "#hybrid-ann-pid-pmsm"
-        },
-        {
-          "name": "Arduino IDE",
-          "project": "Firmware Compilation",
+          "name": "C++ (Embedded)",
+          "project": "Smart Plant Monitoring",
           "link": "#smart-plant-monitoring"
         },
         {
-          "name": "Git & GitHub",
-          "project": "Version Control & Telemetry",
-          "link": "#github"
+          "name": "Python",
+          "project": "Voice Emotion Recognition",
+          "link": "#voice-emotion-recognition"
+        },
+        {
+          "name": "Java",
+          "project": "Object-Oriented Systems",
+          "link": "#skills"
+        },
+        {
+          "name": "JavaScript & HTML5/CSS3",
+          "project": "Prakash Jewellers Portal",
+          "link": "#prakash-jewellers"
+        },
+        {
+          "name": "SQL",
+          "project": "Coursera Data Analytics",
+          "link": "#certifications"
         }
       ]
     },
     "ai": {
-      "category": "AI & Machine Learning",
+      "category": "AI & Intelligent Systems",
       "skills": [
         {
-          "name": "Machine Learning",
+          "name": "Machine Learning (Scikit-Learn)",
           "project": "Voice Emotion Recognition",
           "link": "#voice-emotion-recognition"
         },
@@ -303,62 +278,42 @@ const PROFILE_DATA = {
         {
           "name": "LLM Integration",
           "project": "DocMind-AI",
-          "link": "#docmind-ai"
+          "link": "#github"
         },
         {
-          "name": "Prompt Engineering",
-          "project": "Google Gemini Ambassador",
+          "name": "Google Gemini & Prompting",
+          "project": "Google Student Ambassador",
           "link": "#experience"
         }
       ]
     },
-    "web": {
-      "category": "Web & Supporting Stack",
+    "simulation": {
+      "category": "Simulation & Engineering Tools",
       "skills": [
         {
-          "name": "HTML5 & CSS3",
-          "project": "Prakash Jewellers",
+          "name": "MATLAB",
+          "project": "Mathematical Modeling",
+          "link": "#hybrid-ann-pid-pmsm"
+        },
+        {
+          "name": "Simulink & Simscape",
+          "project": "Drive System Architecture",
+          "link": "#hybrid-ann-pid-pmsm"
+        },
+        {
+          "name": "Arduino IDE",
+          "project": "Firmware Compilation",
+          "link": "#smart-plant-monitoring"
+        },
+        {
+          "name": "Git & GitHub",
+          "project": "Version Control & Repositories",
+          "link": "#github"
+        },
+        {
+          "name": "Vercel Edge Deployment",
+          "project": "Prakash Jewellers & Portfolio",
           "link": "#prakash-jewellers"
-        },
-        {
-          "name": "JavaScript (Vanilla)",
-          "project": "Interactive Portfolios",
-          "link": "#prakash-jewellers"
-        },
-        {
-          "name": "Vercel",
-          "project": "Edge Serverless Deployment",
-          "link": "#prakash-jewellers"
-        }
-      ]
-    },
-    "creative": {
-      "category": "Creative & Visual Media",
-      "skills": [
-        {
-          "name": "Nature Photography",
-          "project": "_nature_156 Portfolio",
-          "link": "https://www.instagram.com/_nature_156/"
-        },
-        {
-          "name": "Visual Storytelling",
-          "project": "Creative Media",
-          "link": "#creative-photography"
-        },
-        {
-          "name": "Digital Content Creation",
-          "project": "AI Enablement",
-          "link": "#creative-photography"
-        },
-        {
-          "name": "AI Video Editing",
-          "project": "Multimedia Workflows",
-          "link": "#creative-photography"
-        },
-        {
-          "name": "AI-Assisted Content Creation",
-          "project": "Google Gemini Ambassador",
-          "link": "#experience"
         }
       ]
     }
@@ -691,6 +646,7 @@ const PROFILE_DATA = {
       "status": "COMPLETED PROJECT",
       "scope": "Control Systems Simulation & Modeling",
       "cardSummary": "Simulated a self-tuning motor controller that holds speed steady when the load suddenly changes.",
+      "overview": "Final-year B.E. Electrical & Electronics Engineering capstone completed in MATLAB/Simulink. Models a Permanent Magnet Synchronous Motor (PMSM) drive using Field-Oriented Control (FOC) and a feed-forward Artificial Neural Network that adapts PID gains online to hold rotor speed steady under sudden load torque disturbances.",
       "problem": "Permanent Magnet Synchronous Motors (PMSM) subjected to abrupt load torque disturbances exhibit severe overshoot, sluggish dynamic settling times, and steady-state errors when governed solely by conventional fixed-gain PID controllers.",
       "solution": "Engineered and simulated a hybrid Artificial Neural Network (ANN) adaptive PID control architecture in MATLAB/Simulink. The ANN dynamically estimates non-linear system perturbations and adjusts proportional and integral gains in real time.",
       "technologies": [
@@ -710,10 +666,11 @@ const PROFILE_DATA = {
         "Develop high-fidelity mathematical d-q axis differential state-space models of the PMSM drive.",
         "Synthesize a feed-forward backpropagation neural network to predict optimal PID gains under load variations.",
         "Implement Space Vector Pulse Width Modulation (SVPWM) for efficient switching control of the 3-phase inverter bridge.",
-        "Conduct comparative transient response benchmarks against standard Zeigler-Nichols tuned PID controllers."
+        "Conduct comparative transient response benchmarks against standard Ziegler-Nichols tuned PID controllers."
       ],
       "methodology": "Formulated the mathematical voltage equations in the rotor synchronous d-q reference frame. Trained a multi-layer neural network with simulated disturbance data to map instantaneous speed error (e) and error derivative (de/dt) to dynamic Kp, Ki, Kd parameter offsets.",
       "implementation": "Created modular sub-systems in Simulink: 1) Field-Oriented Reference Frame Converter, 2) Hybrid ANN Gain Adjustment block, 3) Anti-windup PID controller, 4) SVPWM Modulator Generator, 5) 6-switch IGBT Inverter, 6) Mechanical load perturbation injection block.",
+      "individualContribution": "Designed the Simulink closed-loop PMSM drive model, configured the d-q axis FOC and SVPWM switching stages, developed and trained the ANN gain-adaptation block, ran step-load transient simulations, and compiled the final project report.",
       "challenges": [
         "Mitigating integral windup during rapid motor acceleration phases.",
         "Ensuring neural network inference convergence within high-frequency switching simulation steps.",
@@ -725,6 +682,7 @@ const PROFILE_DATA = {
         "Tuned low-pass filter constants on speed feedback channels to reject inverter switching harmonics."
       ],
       "results": "Completed final-year major project simulation (report submitted): rotor speed rose smoothly to the reference and settled fast with minimal overshoot and no sustained oscillation; electromagnetic torque peaked around 80 N-m at start-up, dropped to about 35 N-m during acceleration, then held steady with small ripples from inverter switching.",
+      "limitations": "Validated exclusively in MATLAB/Simulink with idealized switch and sensor feedback models; real-time microcontroller execution latency, thermal parameter drift, and physical dynamometer hardware-in-the-loop testing remain outside the completed scope.",
       "learnings": "Deepened practical understanding of d-q axis transformations (Park/Clarke), inverter commutation constraints, and the intersection of machine learning heuristics with classical control theory.",
       "futureRoadmap": "Deploy the trained ANN controller weights onto an embedded DSP (TI C2000 or STM32F4) for hardware-in-the-loop (HIL) dynamometer motor drive validation.",
       "keyResult": "Completed final-year major project simulation (report submitted): rotor speed rose smoothly to the reference and settled fast with minimal overshoot and no sustained oscillation; electromagnetic torque peaked around 80 N-m at start-up, dropped to about 35 N-m during acceleration, then held steady with small ripples from inverter switching.",
@@ -746,6 +704,7 @@ const PROFILE_DATA = {
       "status": "COMPLETED PROTOTYPE",
       "scope": "IoT Sensing, Automation & Telemetry",
       "cardSummary": "Waters plants automatically when the soil dries and streams live moisture data to a cloud dashboard.",
+      "overview": "Completed physical IoT hardware prototype integrating Arduino Uno, ESP8266 Wi-Fi connectivity, capacitive soil moisture and DHT11 environmental sensors, and an isolated relay pump stage for closed-loop irrigation and live ThingSpeak cloud logging.",
       "problem": "Traditional micro-farming and indoor plant setups suffer from irregular manual watering schedules, leading to over-saturation root rot or moisture depletion during ambient heat spikes.",
       "solution": "Engineered an autonomous IoT irrigation controller combining Arduino Uno, ESP8266 Wi-Fi transceiver, capacitive soil moisture probes, DHT11 temp/humidity sensors, and a relay-driven submersible water pump with live cloud dashboarding.",
       "technologies": [
@@ -760,15 +719,16 @@ const PROFILE_DATA = {
         "Embedded C++"
       ],
       "hardware": "Arduino Uno R3 (ATMega328P), ESP8266-01 Wi-Fi Module, Capacitive Soil Moisture Sensor v1.2, DHT11 Ambient Sensor, 5V Optocoupler Relay, 12V Mini Submersible Pump, 16x2 LCD",
-      "software": "Arduino IDE, Embedded C++, ThingSpeak IoT Analytics REST API, AT Command Interface",
-      "architectureFlow": "Sensors (Soil Moisture + DHT11 + LDR) → Arduino ADC & GPIO → Local Decision Thresholds → Relay Pump Actuation + ESP8266 Serial Bridge → ThingSpeak Cloud REST API → Web Monitoring Dashboard",
+      "software": "Arduino IDE, Embedded C++, ThingSpeak IoT Analytics HTTP REST API, AT Command Interface",
+      "architectureFlow": "Sensors (Soil Moisture + DHT11 + LDR) → Arduino ADC & GPIO → Local Decision Thresholds → Relay Pump Actuation + ESP8266 Serial Bridge → ThingSpeak Cloud HTTP REST API → Web Monitoring Dashboard",
       "objectives": [
         "Automate precision water dispensing triggered exclusively when volumetric soil moisture drops below calibrated thresholds.",
         "Eliminate physical sensor corrosion through capacitive analog sensing rather than resistive conduction.",
-        "Establish an un-tethered Wi-Fi telemetry bridge broadcasting environmental readings to cloud analytics every 60 seconds."
+        "Establish an un-tethered Wi-Fi telemetry bridge broadcasting environmental readings to cloud analytics via HTTP."
       ],
       "methodology": "Calibrated analog sensor voltages against dry soil and saturated soil baselines. Designed hysteresis control logic in firmware to prevent pump oscillation around threshold boundaries.",
       "implementation": "Wired an optocoupled relay channel with flyback diode protection to isolate electrical inductive spikes from the DC pump motor. Implemented serial communication between Arduino and ESP8266 with auto-reconnect fallback.",
+      "individualContribution": "Designed sensor-to-relay wiring isolation, wrote the Arduino C++ acquisition and hysteresis control firmware, integrated ESP8266 HTTP REST uploads to ThingSpeak, and tested end-to-end bench operation.",
       "challenges": [
         "Inductive kickback noise from the water pump resetting the microcontroller.",
         "Wi-Fi transmission latency and packet loss on intermittent networks.",
@@ -777,11 +737,12 @@ const PROFILE_DATA = {
       "solutions": [
         "Isolated microcontroller and actuator power domains using an external 12V supply and optocoupled relay circuitry with a flyback diode.",
         "Added local rolling average filtering (10-sample window) to stabilize analog moisture readings.",
-        "Implemented non-blocking HTTP transmission loops with local EEPROM caching if Wi-Fi disconnected."
+        "Implemented non-blocking HTTP transmission loops with reconnect recovery if Wi-Fi disconnected."
       ],
-      "results": "Operational physical prototype operating autonomously with continuous telemetry streamed to ThingSpeak. Automated closed-loop watering successfully prevented soil drying with zero manual intervention.",
+      "results": "Operational physical prototype operating autonomously with continuous telemetry streamed to ThingSpeak via HTTP REST calls. Automated closed-loop watering prevented soil drying without manual intervention.",
+      "limitations": "Built on breadboard/prototype wiring using mains-derived DC power and an ESP8266 AT serial bridge rather than a custom PCB or low-power battery deep-sleep architecture.",
       "learnings": "Hands-on experience in power distribution isolation, analog sensor calibration, asynchronous IoT communication, and firmware state-machine design.",
-      "futureRoadmap": "Transition from ESP8266 AT bridge to a unified ESP32 SoC with low-power deep sleep cycles and solar battery charging.",
+      "futureRoadmap": "Transition from ESP8266 AT bridge to a unified ESP32 SoC on a custom enclosure PCB with low-power deep sleep cycles and solar battery charging.",
       "keyResult": "Automated closed-loop watering with live soil moisture telemetry streamed continuously to cloud dashboards.",
       "githubUrl": "https://github.com/sarthak1778",
       "liveUrl": null,
@@ -801,6 +762,7 @@ const PROFILE_DATA = {
       "status": "COMPLETED PROTOTYPE",
       "scope": "Spatial Sensing & Hardware Actuation",
       "cardSummary": "Sweeps a sensor across 180 degrees to map obstacles and shows distances live on an LCD.",
+      "overview": "Completed Arduino-based 180-degree spatial scanning rig mounting an HC-SR04 ultrasonic transceiver atop an SG90 servo motor, displaying live angle and obstacle distance telemetry on a 16x2 I2C LCD with IR remote mode switching.",
       "problem": "Low-cost obstacle detection in robotic navigation often relies on static line-of-sight sensors that leave critical blind spots and cannot map spatial coordinates across angular fields.",
       "solution": "Developed an active ultrasonic radar scanning station that sweeps an HC-SR04 sensor across 180° using an SG90 micro-servo, calculating object distance and polar coordinates with live readout on a 16x2 I2C LCD and TSOP382 IR remote control.",
       "technologies": [
@@ -814,14 +776,15 @@ const PROFILE_DATA = {
       ],
       "hardware": "Arduino Uno, HC-SR04 Ultrasonic Transceiver, SG90 180° Servo Motor, TSOP382 IR Receiver Module, 16x2 Liquid Crystal Display with PCF8574 I2C Backpack, Piezo Buzzer",
       "software": "Arduino IDE, Embedded C++, Servo.h, LiquidCrystal_I2C.h, IRremote.h",
-      "architectureFlow": "SG90 Servo (Step Scan 0°-180°) → HC-SR04 (Trigger Pulse / Echo Time Measurement) → Arduino Distance Computation ($d = t \\times v / 2$) → Threat Distance Evaluation → I2C LCD Display & Buzzer Alert + IR Remote Mode Control",
+      "architectureFlow": "SG90 Servo (Step Scan 0°-180°) → HC-SR04 (Trigger Pulse / Echo Time Measurement) → Arduino Distance Computation → Threat Distance Evaluation → I2C LCD Display & Buzzer Alert + IR Remote Mode Control",
       "objectives": [
         "Synthesize a panoramic 180-degree sweep detecting obstacles within a 2cm – 200cm operational radius.",
         "Implement precision time-of-flight distance calculation compensating for ambient sound velocity.",
         "Provide real-time angular coordinate and range visual telemetry on an LCD screen with remote interactive configuration."
       ],
       "methodology": "Calculated distance from high-resolution microsecond echo pulse intervals. Programmed stepwise servo incremental rotation (1° per step) synchronized with ultrasonic ping intervals to minimize mechanical vibration noise.",
-      "implementation": "Constructed rigid acrylic sensor bracket mounting the ultrasonic sensor atop the servo horn. Programmed multi-mode operation: Continuous Auto-Sweep, Sector Lock, and Manual IR remote aiming.",
+      "implementation": "Constructed a rigid bracket mounting the ultrasonic sensor atop the servo horn. Programmed multi-mode operation: Continuous Auto-Sweep, Sector Lock, and Manual IR remote aiming.",
+      "individualContribution": "Assembled the servo-sensor pan rig and I2C display bus, wrote the synchronized sweep, ultrasonic timeout, and IR decoding firmware in Embedded C++, and tested angular range accuracy on bench targets.",
       "challenges": [
         "Mechanical sweep inertia causing sensor false echoes off adjacent reflective boundaries.",
         "Blocking pulseIn() calls restricting LCD update responsiveness and IR decoding.",
@@ -832,10 +795,11 @@ const PROFILE_DATA = {
         "Configured timeout bounds on ultrasonic echo monitoring to prevent firmware hanging when ping was lost.",
         "Implemented dead-zone filtering rejecting echoes beyond 180cm to optimize scan sweep frequency."
       ],
-      "results": "Functional radar scanning unit detecting obstacles across 180 degrees with ±1cm accuracy within 1 meter range, updating real-time coordinate coordinates on the LCD.",
+      "results": "Functional radar scanning unit detecting obstacles across 180 degrees with ±1 cm accuracy within 1 meter range, updating real-time angle and distance readouts on the I2C LCD.",
+      "limitations": "Detection accuracy drops on soft, sound-absorbing surfaces or steep incidence angles typical of 40 kHz air-coupled ultrasonic transducers, and output relies on local character LCD without a PC polar scope plot.",
       "learnings": "Mastered hardware PWM timing, time-of-flight sensor physics, I2C protocol optimization, and multi-sensor synchronization on limited 8-bit microcontrollers.",
-      "futureRoadmap": "Interface serial stream to a desktop Processing.js or Python visualization dashboard rendering radar blips on an authentic PPI polar scope.",
-      "keyResult": "Active 180° spatial radar station mapping obstacles with millimeter resolution and real-time I2C telemetry.",
+      "futureRoadmap": "Interface serial stream to a desktop Processing or Python visualization dashboard rendering radar blips on a PPI polar scope.",
+      "keyResult": "Active 180° spatial radar station mapping obstacles with ±1 cm range accuracy and real-time I2C LCD telemetry.",
       "githubUrl": "https://github.com/sarthak1778",
       "liveUrl": null,
       "featured": true,
@@ -854,8 +818,9 @@ const PROFILE_DATA = {
       "status": "COMPLETED BUILD",
       "scope": "Thermal Sensing & Automated Relay Switching",
       "cardSummary": "Runs a fan only as fast as the temperature needs, with a live OLED readout.",
+      "overview": "Completed closed-loop thermal controller pairing an Arduino microcontroller, ambient temperature sensor, optocoupled relay stage, and SSD1306 I2C OLED display to automate cooling thresholds without relay chatter.",
       "problem": "Electronic enclosures, power supplies, and living spaces waste significant electrical energy when cooling fans run continuously at full capacity regardless of internal thermal conditions.",
-      "solution": "Constructed an automated thermal management unit utilizing a temperature sensor, Arduino controller, optocoupled relay channel, and SSD1306 OLED display that dynamically activates fan stages based on programmed temperature trip points.",
+      "solution": "Constructed an automated thermal management unit utilizing a temperature sensor, Arduino controller, optocoupled relay channel, and SSD1306 OLED display that triggers cooling stages with hysteresis based on temperature trip points.",
       "technologies": [
         "Arduino",
         "Temperature Sensor",
@@ -866,23 +831,25 @@ const PROFILE_DATA = {
       ],
       "hardware": "Arduino Nano / Uno, LM35 / DHT11 Temperature Sensor, 5V Single Channel Relay Module, 128x64 0.96-inch I2C OLED Display, 12V DC Brushless Fan, LM7805 Voltage Regulator",
       "software": "Arduino IDE, Embedded C++, Adafruit SSD1306 / GFX Libraries",
-      "architectureFlow": "Thermal Sensor → Analog/Digital Readout → Temperature Conversion → Threshold Comparison → Relay Actuation / Fan Trigger → Real-Time OLED Graphical Telemetry",
+      "architectureFlow": "Thermal Sensor → Analog/Digital Readout → Temperature Conversion → Hysteresis Threshold Comparison → Relay Actuation / Fan Trigger → Real-Time OLED Graphical Telemetry",
       "objectives": [
         "Maintain component temperature strictly below critical thermal thresholds automatically.",
         "Provide an informative graphical interface displaying live ambient temperature and fan state.",
         "Minimize energy consumption and mechanical wear by cycling cooling actuation only when necessary."
       ],
-      "methodology": "Implemented hysteresis threshold bands (e.g., ON at ≥ 32°C, OFF at ≤ 28°C) in firmware to eliminate relay contact chatter and extend switching lifespan.",
-      "implementation": "Integrated an OLED display showing an animated temperature gauge, instantaneous °C readout, and ON/OFF status. Packaged the circuit on prototype board with isolated thermal sensing leads.",
+      "methodology": "Implemented hysteresis threshold bands (e.g., ON at >= 32°C, OFF at <= 28°C) in firmware to eliminate relay contact chatter and extend switching lifespan.",
+      "implementation": "Integrated an OLED display showing temperature status, instantaneous °C readout, and ON/OFF state. Built on prototype board with isolated thermal sensing leads.",
+      "individualContribution": "Integrated the sensor, LM7805 regulator, optocoupled relay driver, and I2C OLED screen; authored the C++ hysteresis state machine and optimized partial OLED screen redraws.",
       "challenges": [
         "Relay cycling repeatedly around the exact trip threshold due to ambient temperature noise.",
         "OLED I2C display rendering overhead slowing down thermal sampling rate."
       ],
       "solutions": [
         "Programmed a 4°C hysteresis band and software debouncing interval.",
-        "Refactored OLED redraw routines to update only changed character glyphs rather than clearing the full display buffer every cycle."
+        "Refactored OLED redraw routines to update only changed values rather than clearing the full display buffer every cycle."
       ],
-      "results": "Autonomous thermal management unit providing reliable closed-loop cooling actuation, verified through thermal heat gun testing with zero relay hunting.",
+      "results": "Autonomous thermal management unit providing reliable closed-loop cooling actuation, verified through controlled heat-source bench testing with zero relay hunting.",
+      "limitations": "Uses discrete binary relay switching (ON/OFF with hysteresis) rather than continuous multi-step MOSFET/4-wire PWM speed modulation.",
       "learnings": "Understanding thermal equilibrium dynamics, relay protection circuits, hysteresis design, and lightweight I2C graphics rendering on microcontrollers.",
       "futureRoadmap": "Upgrade from binary on/off relay switching to variable-speed 4-wire PWM fan control for acoustic noise reduction.",
       "keyResult": "Automated hysteresis thermal cooling system with real-time OLED graphical monitoring.",
@@ -904,6 +871,7 @@ const PROFILE_DATA = {
       "status": "COMPLETED PROJECT",
       "scope": "Digital Signal Processing & Machine Learning",
       "cardSummary": "Classifies the emotion in a voice recording from its audio features.",
+      "overview": "Completed Python audio signal-processing and supervised ML classification pipeline extracting Mel-Frequency Cepstral Coefficients (MFCC) and spectral statistics from recorded speech to classify speaker emotion states.",
       "problem": "Human speech contains rich emotional nuances that traditional text-based NLP systems fail to detect, limiting human-computer interaction and customer sentiment analytics.",
       "solution": "Developed a voice emotion classification pipeline in Python that extracts Mel-Frequency Cepstral Coefficients (MFCC), Chroma, and Spectral Contrast from human audio samples to classify emotions using trained machine learning models.",
       "technologies": [
@@ -915,16 +883,17 @@ const PROFILE_DATA = {
         "Pandas",
         "Audio Signal Processing"
       ],
-      "hardware": "High-Fidelity Audio Capture Interface, GPU Acceleration for feature batch processing",
+      "hardware": "Standard workstation / laptop audio capture and Python batch processing environment",
       "software": "Python 3.10, Librosa Audio Library, Scikit-Learn, Matplotlib, SoundFile",
       "architectureFlow": "Raw Audio Input (.wav) → Audio Normalization & Silence Trimming → Fast Fourier Transform (FFT) & Mel Filter Bank → MFCC Feature Matrix Extraction → Trained Classifier (ML Model) → Predicted Emotion Class",
       "objectives": [
         "Process raw speech waveforms to extract informative acoustic frequency-domain features.",
         "Train classification models to categorize speech into discrete emotion states (Calm, Happy, Angry, Sad).",
-        "Construct a modular Python inference pipeline processing new microphone recordings in seconds."
+        "Construct a modular Python inference pipeline processing new audio recordings cleanly."
       ],
       "methodology": "Leveraged Mel-scale filter banks modeled after human auditory perception. Generated 40 MFCC coefficients per frame along with temporal mean and variance statistics.",
-      "implementation": "Trained and evaluated Support Vector Machine (SVM) and Multi-Layer Perceptron (MLP) classifiers on benchmark datasets (RAVDESS/TESS). Implemented confusion matrix validation and classification reporting.",
+      "implementation": "Trained and evaluated Support Vector Machine (SVM) and Multi-Layer Perceptron (MLP) classifiers on benchmark speech datasets (RAVDESS/TESS). Implemented confusion matrix validation and classification reporting.",
+      "individualContribution": "Built the Librosa pre-processing and 40-band MFCC feature extraction pipeline, configured Z-score feature scaling, trained/evaluated Scikit-Learn SVM and MLP classifiers, and analyzed confusion matrices.",
       "challenges": [
         "Background acoustic noise distorting frequency envelope representations.",
         "Speaker gender and pitch variations creating high intra-class variance.",
@@ -935,7 +904,8 @@ const PROFILE_DATA = {
         "Standardized and scaled acoustic feature matrices using Z-score normalization.",
         "Selected optimal top 40 MFCC coefficients and applied L2 regularization."
       ],
-      "results": "Trained classification model capable of distinguishing positive, neutral, and distressed speech emotions with reproducible validation metrics.",
+      "results": "Trained classification pipeline capable of distinguishing positive, neutral, and distressed speech emotions across hold-out dataset splits with reproducible evaluation reports.",
+      "limitations": "Trained and evaluated on acted clean-studio speech corpora (RAVDESS/TESS) rather than noisy real-world far-field microphone streams.",
       "learnings": "Hands-on experience in discrete Fourier transforms, Mel-scale auditory modeling, feature engineering for 1D signals, and machine learning model validation.",
       "futureRoadmap": "Port the feature extraction and model inference to an edge device (Raspberry Pi) for real-time robotic interaction.",
       "keyResult": "End-to-end speech signal processing pipeline converting raw audio waveforms into classified emotion states.",
@@ -957,6 +927,7 @@ const PROFILE_DATA = {
       "status": "PRODUCTION",
       "scope": "Full-Stack Frontend & Deployment",
       "cardSummary": "Live mobile-first website for a family jewellery business, with direct WhatsApp inquiries.",
+      "overview": "Live commercial web storefront engineered and deployed for a family jewellery business on Vercel Edge Network, prioritizing responsive product browsing, fast mobile asset loading, and direct WhatsApp/phone customer inquiries.",
       "problem": "A traditional family jewellery enterprise required a clean, modern digital presence to showcase precious gold and diamond collections, drive local discovery, and provide a direct consumer inquiry channel.",
       "solution": "Designed and deployed a responsive, mobile-first commercial web platform with fast image delivery, intuitive collection browsing, and direct WhatsApp/telephone inquiry conversion routing.",
       "technologies": [
@@ -971,12 +942,13 @@ const PROFILE_DATA = {
       "software": "Vanilla JavaScript (Zero-overhead), Modern CSS Custom Properties, Git",
       "architectureFlow": "Edge Delivery Network (Vercel CDN) → Mobile-First Responsive Layout → Dynamic Collection Filter → Direct WhatsApp Routing & Call Conversion",
       "objectives": [
-        "Achieve sub-second first contentful paint (FCP) on mobile cellular connections.",
+        "Achieve fast first contentful paint on mobile cellular connections without heavy JS framework overhead.",
         "Provide zero-maintenance commercial digital showcase with zero operational hosting fees.",
         "Enable frictionless one-tap customer consultation via WhatsApp click-to-chat integration."
       ],
       "methodology": "Engineered with vanilla web technologies to eliminate bulky client framework runtimes, optimizing assets for mobile viewport rendering.",
-      "implementation": "Configured automated CI/CD deployment on Vercel with HTTPS SSL certificates and SEO-optimized OpenGraph tags.",
+      "implementation": "Configured automated CI/CD deployment on Vercel with HTTPS SSL certificates and OpenGraph metadata tags.",
+      "individualContribution": "Handled client requirements gathering, responsive UI layout, vanilla JS collection filtering, asset optimization, WhatsApp inquiry routing, and production Vercel deployment.",
       "challenges": [
         "Balancing high-resolution jewellery photography with fast mobile cellular loading times.",
         "Ensuring smooth touch-friendly gallery browsing across diverse smartphone screens."
@@ -985,10 +957,11 @@ const PROFILE_DATA = {
         "Compressed and formatted imagery with lazy loading attributes.",
         "Built responsive CSS touch card layouts with elastic scroll snapping."
       ],
-      "results": "Successfully launched to live production on Vercel with near-instant load times, active customer conversion, and zero maintenance overhead.",
+      "results": "Successfully launched to live production on Vercel (prakashjewellers.vercel.app) with fast static CDN delivery, direct WhatsApp inquiry conversion, and zero maintenance overhead.",
+      "limitations": "Static storefront without automated live bullion feed pricing or online payment checkout (inquiries intentionally route via WhatsApp and direct store phone).",
       "learnings": "Production deployment experience, client requirements elicitation, performance budgeting, and commercial web delivery.",
       "futureRoadmap": "Integrate live bullion market rate API ticker for automatic daily precious metal price updates.",
-      "keyResult": "Live production commercial platform delivering high-converting mobile experiences with sub-second response times.",
+      "keyResult": "Live production commercial storefront deployed on Vercel Edge CDN with mobile-first catalogue browsing and direct WhatsApp inquiries.",
       "liveUrl": "https://prakashjewellers.vercel.app/",
       "githubUrl": "https://github.com/sarthak1778",
       "featured": true,
@@ -1020,7 +993,7 @@ const PROFILE_DATA = {
       "id": "exp-kreo",
       "role": "Campus Ambassador",
       "organization": "Kreo",
-      "period": "Apr 2026 – Present · 1 yr 1 mo",
+      "period": "Apr 2026 – Present",
       "location": "Bengaluru, Karnataka, India · Remote",
       "type": "Brand Ambassadorship & Community Engagement",
       "badge": "OUTREACH",
@@ -1035,7 +1008,7 @@ const PROFILE_DATA = {
       "id": "exp-susamskriti",
       "role": "Lead Coordinator",
       "organization": "Susamskriti_mvit",
-      "period": "Jan 2025 – Present · 1 yr 4 mos",
+      "period": "Jan 2025 – Present",
       "location": "Sir MVIT, Bengaluru",
       "type": "Student Organization Leadership",
       "badge": "OPERATIONS",
@@ -1051,7 +1024,7 @@ const PROFILE_DATA = {
       "id": "exp-quillz",
       "role": "Administrative Assistant",
       "organization": "MVIT Quillz - The Literary Club",
-      "period": "Aug 2024 – Present · 1 yr 9 mos",
+      "period": "Aug 2024 – Present",
       "location": "Sir MVIT, Bengaluru",
       "type": "Administrative & Literary Coordination",
       "badge": "ADMINISTRATION",
@@ -1093,6 +1066,21 @@ const PROFILE_DATA = {
         "Recognized by event coordinators for dependability and swift problem resolution under pressure."
       ],
       "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/volunteering/"
+    },
+    {
+      "id": "exp-chess-grandmasters-2025",
+      "role": "Tournament Operations Volunteer",
+      "organization": "2nd Namma Bengaluru International Grandmasters Open Chess Tournament 2025",
+      "period": "10–18 Apr 2025",
+      "location": "Koramangala Indoor Stadium, Bengaluru",
+      "type": "International Sports Operations (AICF / KSCA / Govt. of Karnataka)",
+      "badge": "INTERNATIONAL EVENT",
+      "description": "Contributed as an accredited volunteer/intern supporting international tournament operations organized under FIDE, AICF, SAI, and KSCA.",
+      "highlights": [
+        "Supported logistics, participant registration, hospitality, media, and on-ground coordination across the 9-day international tournament.",
+        "Accredited via official Certificate of Appreciation (AICF Event Code: 395652/KA/2025 · KSCA Event Code: KSCA/G078/2425)."
+      ],
+      "url": "Certificate/Screenshot_2026_1012_150552.png"
     }
   ],
   "achievements": [

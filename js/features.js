@@ -75,11 +75,18 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
   }
 
   // =========================================================================
-  // 03. DARK MODE INITIALIZATION
+  // 03. THEME INITIALIZATION (EDITORIAL LIGHT DEFAULT)
   // =========================================================================
   function initDarkMode() {
-    document.documentElement.setAttribute('data-theme', 'dark');
-    document.documentElement.style.colorScheme = 'dark';
+    let preferred = 'light';
+    try {
+      const stored = localStorage.getItem('sarthak_portfolio_theme');
+      if (stored === 'light' || stored === 'dark') {
+        preferred = stored;
+      }
+    } catch (e) { }
+    document.documentElement.setAttribute('data-theme', preferred);
+    document.documentElement.style.colorScheme = preferred;
   }
 
   // =========================================================================
@@ -174,18 +181,18 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
 
       // 1. Page Sections
       const sections = [
-        { title: 'Home / Hero', desc: 'Introduction, engineering discipline, Google Ambassador badge', target: '#hero', type: 'sections' },
-        { title: 'Overview & Highlights', desc: 'Core engineering summary, latest builds, key credentials', target: '#overview', type: 'sections' },
+        { title: '01 / Introduction', desc: 'Profile summary, positioning statement, academic record, Google Student Ambassador 2026', target: '#hero', type: 'sections' },
+        { title: 'Overview & Highlights', desc: 'At a glance engineering highlights, core capstone summary, credentials', target: '#overview', type: 'sections' },
         { title: 'About Sarthak', desc: 'Embedded firmware, IoT hardware, MATLAB/Simulink, and engineering background', target: '#about', type: 'sections' },
-        { title: 'Technical Skills Matrix', desc: 'Embedded C, MATLAB/Simulink, IoT firmware, Python, Power Electronics', target: '#skills', type: 'skills' },
-        { title: 'Engineering Projects', desc: 'PMSM Hybrid ANN-PID control, IoT Smart Irrigation, ESP8266 prototypes', target: '#projects', type: 'projects' },
+        { title: '03 / Technical Capabilities', desc: 'Grouped electrical/control, embedded/IoT, software, AI/ML competencies & evidence table', target: '#skills', type: 'skills' },
+        { title: '02 / Selected Engineering Work', desc: 'PMSM Hybrid ANN-PID capstone, IoT Smart Irrigation, Radar, Smart Fan, Voice ML, Commercial Web', target: '#projects', type: 'projects' },
         { title: 'Repositories & Code', desc: 'GitHub active repositories, source code commits, hardware schemas', target: '#github', type: 'projects' },
-        { title: 'Experience & Leadership', desc: 'Google Student Ambassador 2026, EEE Department responsibilities', target: '#experience', type: 'experience' },
-        { title: 'Certificates & Credentials', desc: 'Google, MATLAB, Siemens, IoT credentials and full verification links', target: '#certificates', type: 'certificates' },
-        { title: 'Creative Nature Photography', desc: 'Nature visual storytelling, photographic works @_nature_156', target: '#creative-photography', type: 'sections' },
-        { title: 'Frequently Asked Questions (FAQ)', desc: 'Interviews, hiring availability, PMSM simulations, embedded hardware', target: '#faq', type: 'sections' },
-        { title: 'Work With Me / Collaboration', desc: 'Engineering internships, embedded IoT prototyping, motor control consulting', target: '#work-with-me', type: 'sections' },
-        { title: 'Direct Contact & Inquiries', desc: 'Send structured inquiry, call +91 93416 64156, direct email', target: '#contact', type: 'sections' }
+        { title: '04 / Experience & Leadership', desc: 'Google Student Ambassador 2026, Kreo, Susamskriti, Quillz, Team Electrimo, Aero India', target: '#experience', type: 'experience' },
+        { title: '05 / Education & Credentials', desc: 'Sir MVIT 8.11 CGPA, MathWorks, Coursera, DeepLearning.AI, Postman certificates', target: '#certificates', type: 'certificates' },
+        { title: '06 / Beyond Engineering', desc: 'Nature and macro photography portfolio (@_nature_156) and creative storytelling', target: '#creative-photography', type: 'sections' },
+        { title: 'Frequently Asked Questions', desc: 'Internships, 2027 graduating batch availability, PMSM simulations, embedded hardware', target: '#faq', type: 'sections' },
+        { title: 'Collaboration & Roles', desc: 'Engineering internships, embedded IoT prototyping, motor control consulting', target: '#work-with-me', type: 'sections' },
+        { title: '07 / Contact & Inquiries', desc: 'Send structured inquiry via Formspree, call +91 93416 64156, direct email', target: '#contact', type: 'sections' }
       ];
       items.push(...sections);
 
@@ -225,6 +232,16 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
                 });
               });
             }
+          });
+        }
+        if (Array.isArray(pd.experience)) {
+          pd.experience.forEach(exp => {
+            items.push({
+              title: `${exp.role} — ${exp.organization}`,
+              desc: `${exp.period || ''} • ${exp.description || ''}`.trim(),
+              target: '#experience',
+              type: 'experience'
+            });
           });
         }
       }
@@ -704,31 +721,40 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
   // =========================================================================
   function initFloatingContact() {
     const wrap = $('#floatingContactWrap');
+    const menu = $('#floatingContactMenu');
     const btn = $('#floatingContactBtn');
     const copyBtn = $('#floatingCopyEmailBtn');
     const formLink = $('#floatingJumpForm');
 
     if (!wrap || !btn) return;
 
+    function setFloatingMenuOpen(isOpen) {
+      wrap.classList.toggle('open', isOpen);
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (menu) {
+        menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+        menu.toggleAttribute('inert', !isOpen);
+      }
+    }
+
+    setFloatingMenuOpen(false);
+
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const isOpen = wrap.classList.toggle('open');
-      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      setFloatingMenuOpen(!wrap.classList.contains('open'));
     });
 
     // Close on outside click
     document.addEventListener('click', (e) => {
       if (wrap.classList.contains('open') && !wrap.contains(e.target)) {
-        wrap.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
+        setFloatingMenuOpen(false);
       }
     });
 
     // Close on ESC
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && wrap.classList.contains('open')) {
-        wrap.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
+        setFloatingMenuOpen(false);
         btn.focus();
       }
     });
@@ -739,14 +765,14 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
           if (typeof window.showToast === 'function') {
             window.showToast('Copied sarthakchoudhary1778@gmail.com to clipboard!', 'success');
           }
-          wrap.classList.remove('open');
+          setFloatingMenuOpen(false);
         });
       });
     }
 
     if (formLink) {
       formLink.addEventListener('click', () => {
-        wrap.classList.remove('open');
+        setFloatingMenuOpen(false);
         setTimeout(() => {
           const nameInput = $('#contactSenderName');
           if (nameInput) nameInput.focus();

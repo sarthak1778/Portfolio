@@ -50,23 +50,38 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Serve static files
-  let safePath = path.normalize(pathname).replace(/^(\.\.[\/\\])+/, '');
+  // Serve static files cleanly with URL decoding and root confinement
+  let decodedPath = pathname;
+  try {
+    decodedPath = decodeURIComponent(pathname);
+  } catch (_) {
+    res.statusCode = 400;
+    res.setHeader('Content-Type', 'text/plain');
+    res.end('400 Bad Request');
+    return;
+  }
+
+  let safePath = path.normalize(decodedPath).replace(/^(\.\.[\/\\])+/, '');
   if (safePath === '/' || safePath === '\\') {
     safePath = '/index.html';
   } else if (safePath === '/sync' || safePath === '\\sync') {
     safePath = '/sync.html';
   }
 
-  const rootFilePath = path.join(PUBLIC_DIR, safePath);
-  const publicFilePath = path.join(PUBLIC_DIR, 'public', safePath);
+  const normalizedRel = safePath.replace(/^[\/\\]+/, '');
+  const rootDirResolved = path.resolve(PUBLIC_DIR);
+  const publicDirResolved = path.resolve(PUBLIC_DIR, 'public');
+  const rootFilePath = path.resolve(rootDirResolved, normalizedRel);
+  const publicFilePath = path.resolve(publicDirResolved, normalizedRel);
+
+  const isInside = (target, base) => target === base || target.startsWith(base + path.sep);
 
   const resolveStaticFile = () => {
     try {
-      if (fs.existsSync(rootFilePath) && fs.statSync(rootFilePath).isFile()) {
+      if (isInside(rootFilePath, rootDirResolved) && fs.existsSync(rootFilePath) && fs.statSync(rootFilePath).isFile()) {
         return rootFilePath;
       }
-      if (fs.existsSync(publicFilePath) && fs.statSync(publicFilePath).isFile()) {
+      if (isInside(publicFilePath, publicDirResolved) && fs.existsSync(publicFilePath) && fs.statSync(publicFilePath).isFile()) {
         return publicFilePath;
       }
     } catch (_) {

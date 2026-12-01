@@ -9,7 +9,7 @@
     content="Electrical &amp; Electronics Engineering portfolio of Sarthak Choudhary. Specializing in embedded systems, IoT architectures, PMSM motor control simulations, MATLAB/Simulink, and applied AI/ML.">
   <meta name="author" content="Sarthak Choudhary">
   <link rel="canonical" href="https://sarthak-choudhary.vercel.app/">
-  <meta name="theme-color" content="#0B132B">
+  <meta name="theme-color" content="#F2F0E9" id="themeColorMeta">
 
   <!-- Favicon & Touch Icons -->
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -52,8 +52,8 @@
   <link rel="stylesheet" href="css/features.css">
 
   <!-- html2pdf.js for ATS Resume Export -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <script src="js/resume-generator.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <script src="js/resume-generator.js" defer></script>
 
   <!-- Vercel Web Analytics (First-party with graceful ad-blocker tolerance) -->
   <script>
@@ -115,31 +115,47 @@
   }
   </script>
 
-  <!-- Early Theme Setter -->
+  <!-- Early Theme Setter (Engineering Editorial Light Default) -->
   <script>
     (function () {
       try {
         const stored = localStorage.getItem('sarthak_portfolio_theme');
-        if (stored === 'light' || stored === 'dark') {
-          document.documentElement.setAttribute('data-theme', stored);
-          document.documentElement.style.colorScheme = stored;
-        } else {
-          const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-        }
-      } catch (e) { }
+        const theme = (stored === 'light' || stored === 'dark') ? stored : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.colorScheme = theme;
+        const tc = document.getElementById('themeColorMeta');
+        if (tc) tc.setAttribute('content', theme === 'dark' ? '#0B132B' : '#F2F0E9');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
     })();
+
+    window.__failedProjectImgs = new Set();
+
+    window.canRenderProjectImg = function (primary, fallback) {
+      if (!primary) return false;
+      if (!window.__failedProjectImgs.has(primary)) return true;
+      return Boolean(fallback && !window.__failedProjectImgs.has(fallback));
+    };
+
+    window.resolveProjectImgSrc = function (primary, fallback) {
+      if (primary && !window.__failedProjectImgs.has(primary)) return primary;
+      if (fallback && !window.__failedProjectImgs.has(fallback)) return fallback;
+      return '';
+    };
 
     window.handleProjectImageError = function (img) {
       if (!img) return;
+      const failedSrc = img.getAttribute('src');
+      if (failedSrc) window.__failedProjectImgs.add(failedSrc);
       const fallback = img.getAttribute('data-fallback-src');
-      if (fallback && !img.dataset.triedFallback) {
+      if (fallback && !img.dataset.triedFallback && !window.__failedProjectImgs.has(fallback)) {
         img.dataset.triedFallback = 'true';
         img.src = fallback;
         return;
       }
-      const wrap = img.closest('.project-card-media');
+      if (fallback) window.__failedProjectImgs.add(fallback);
+      const wrap = img.closest('.project-card-media, .modal-media-wrap');
       if (wrap) {
         wrap.style.display = 'none';
       } else {
@@ -182,27 +198,33 @@
     }
 
     [data-theme="light"] {
-      --bg: #F8FAFC;
-      --bg-soft: #F1F5F9;
-      --surface: #FFFFFF;
-      --surface-2: #E2E8F0;
-      --surface-3: #CBD5E1;
-      --border: #E2E8F0;
-      --border-bright: #CBD5E1;
-      --copper: #B87B08;
-      --copper-glow: rgba(184, 123, 8, 0.16);
-      --copper-soft: rgba(184, 123, 8, 0.10);
-      --copper-line: rgba(184, 123, 8, 0.35);
-      --teal: #0D9488;
-      --teal-soft: rgba(13, 148, 136, 0.1);
-      --blue: #2563EB;
-      --blue-soft: rgba(37, 99, 235, 0.08);
-      --text: #0F172A;
-      --text-dim: #475569;
-      --text-faint: #64748B;
-      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.12);
+      /* Engineering Editorial Light Theme (60% Warm Ivory · 30% Deep Charcoal · 10% Muted Olive) */
+      --bg: #F2F0E9;
+      --bg-soft: #EAE6DC;
+      --surface: #FAF8F3;
+      --surface-2: #EAE6DC;
+      --surface-3: #DDD8CA;
+      --border: #D5CFC2;
+      --border-bright: #BFB8A8;
+      --olive: #87936A;
+      --charcoal: #252923;
+      --copper: #596342;
+      --copper-glow: rgba(135, 147, 106, 0.14);
+      --copper-soft: rgba(135, 147, 106, 0.16);
+      --copper-line: #87936A;
+      --teal: #3B492D;
+      --teal-soft: rgba(135, 147, 106, 0.14);
+      --blue: #252923;
+      --blue-soft: rgba(37, 41, 35, 0.08);
+      --text: #252923;
+      --text-dim: #474C43;
+      --text-faint: #656A60;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 2px 8px rgba(37, 41, 35, 0.04);
+      --shadow-md: 0 8px 20px rgba(37, 41, 35, 0.07);
+      --shadow-lg: 0 16px 34px rgba(37, 41, 35, 0.11);
     }
 
     *,
@@ -3881,8 +3903,10 @@
       box-sizing: border-box;
     }
 
-    #resume-sheet h1 {
+    #resume-sheet h1,
+    #resume-sheet .r-name {
       font-size: 22px;
+      font-weight: 700;
       margin: 0 0 4px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -3971,7 +3995,6 @@
     .spotlight-card,
     .project-card,
     .overview-card,
-    .exp-card,
     .edu-card,
     .cert-card,
     .service-card,
@@ -3987,7 +4010,6 @@
     .spotlight-card::before,
     .project-card::before,
     .overview-card::before,
-    .exp-card::before,
     .edu-card::before,
     .cert-card::before,
     .service-card::before,
@@ -4010,7 +4032,6 @@
     .spotlight-card:hover::before,
     .project-card:hover::before,
     .overview-card:hover::before,
-    .exp-card:hover::before,
     .edu-card:hover::before,
     .cert-card:hover::before,
     .service-card:hover::before,
@@ -4023,7 +4044,6 @@
     .spotlight-card>*,
     .project-card>*,
     .overview-card>*,
-    .exp-card>*,
     .edu-card>*,
     .cert-card>*,
     .service-card>*,
@@ -5009,6 +5029,534 @@
       border-color: var(--copper);
       color: var(--copper);
     }
+
+    /* ============================================================
+       ENGINEERING EDITORIAL THEME OVERRIDES ([data-theme="light"])
+       60% Warm Ivory (#F2F0E9) · 30% Deep Charcoal (#252923) · 10% Muted Olive (#87936A)
+       ============================================================ */
+    [data-theme="light"] body {
+      background-image: none;
+      background-color: #F2F0E9;
+      color: #252923;
+    }
+
+    [data-theme="light"] ::selection {
+      background: #87936A;
+      color: #F2F0E9;
+    }
+
+    [data-theme="light"] .live-ticker {
+      background: #EAE6DC;
+      border-bottom: 1px solid #D5CFC2;
+      color: #474C43;
+    }
+
+    [data-theme="light"] .live-ticker .pulse-dot {
+      background: #87936A;
+      box-shadow: none;
+      animation: none;
+    }
+
+    [data-theme="light"] .live-ticker .ticker-label {
+      color: #596342;
+    }
+
+    [data-theme="light"] .topbar {
+      background: rgba(242, 240, 233, 0.94);
+      border-bottom-color: #D5CFC2;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    [data-theme="light"] .brand {
+      color: #252923;
+    }
+
+    [data-theme="light"] .brand-icon {
+      background: #252923;
+      border-color: #252923;
+      color: #F2F0E9;
+    }
+
+    [data-theme="light"] .nav-link {
+      color: #474C43;
+    }
+
+    [data-theme="light"] .nav-link:hover,
+    [data-theme="light"] .nav-link.active {
+      color: #252923;
+    }
+
+    [data-theme="light"] .nav-link::after,
+    [data-theme="light"] .nav-link.active::after {
+      background: #87936A;
+    }
+
+    [data-theme="light"] .section-pad {
+      border-top: 1px solid #D5CFC2;
+    }
+
+    [data-theme="light"] .section-pad::before,
+    [data-theme="light"] .section-pad::after,
+    [data-theme="light"] .section-eyebrow::before {
+      display: none !important;
+    }
+
+    [data-theme="light"] .section-pad:nth-of-type(even) {
+      background: transparent;
+      border: none;
+      border-top: 1px solid #D5CFC2;
+      border-radius: 0;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    [data-theme="light"] .section-eyebrow {
+      background: transparent;
+      border: none;
+      border-left: 3px solid #87936A;
+      border-radius: 0;
+      padding: 1px 0 1px 10px;
+      box-shadow: none;
+      color: #596342;
+      letter-spacing: 0.1em;
+    }
+
+    [data-theme="light"] .hero-pretitle {
+      background: transparent;
+      border: none;
+      border-left: 3px solid #87936A;
+      border-radius: 0;
+      padding: 2px 0 2px 10px;
+      color: #596342;
+    }
+
+    [data-theme="light"] .hero-pretitle span:first-child {
+      display: none;
+    }
+
+    [data-theme="light"] .skill-cat-title span:last-child {
+      color: #87936A;
+      font-size: 9px;
+    }
+
+    [data-theme="light"] .hero-headline {
+      color: #596342;
+    }
+
+    [data-theme="light"] .hero-subheadline {
+      color: #474C43;
+    }
+
+    [data-theme="light"] .authority-badge {
+      background: #FAF8F3;
+      border: 1px solid #C8C2B4;
+      border-radius: 4px;
+      color: #252923;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: none;
+    }
+
+    [data-theme="light"] .authority-badge:hover {
+      background: #EAE6DC;
+      border-color: #87936A;
+      color: #252923;
+      box-shadow: none;
+      transform: translateY(-1px);
+    }
+
+    [data-theme="light"] .authority-badge-pulse {
+      background: #87936A;
+      box-shadow: none;
+    }
+
+    [data-theme="light"] .authority-badge-pulse::after {
+      display: none !important;
+    }
+
+    [data-theme="light"] .btn-primary {
+      background: #252923;
+      color: #F2F0E9;
+      border-color: #252923;
+      box-shadow: none;
+    }
+
+    [data-theme="light"] .btn-primary:hover {
+      background: #363C33;
+      color: #F2F0E9;
+      border-color: #87936A;
+      box-shadow: 0 4px 12px rgba(37, 41, 35, 0.14);
+    }
+
+    [data-theme="light"] .btn-secondary {
+      background: #FAF8F3;
+      color: #252923;
+      border-color: #BFB8A8;
+    }
+
+    [data-theme="light"] .btn-secondary:hover {
+      background: #EAE6DC;
+      color: #252923;
+      border-color: #87936A;
+      box-shadow: none;
+    }
+
+    [data-theme="light"] .btn-ghost {
+      color: #474C43;
+      border-color: #D5CFC2;
+    }
+
+    [data-theme="light"] .btn-ghost:hover {
+      color: #252923;
+      border-color: #252923;
+      background: #EAE6DC;
+      box-shadow: none;
+    }
+
+    [data-theme="light"] .badge-copper {
+      background: #252923;
+      color: #F2F0E9;
+      border-color: #252923;
+    }
+
+    [data-theme="light"] .badge-teal {
+      background: rgba(135, 147, 106, 0.20);
+      color: #252923;
+      border-color: #87936A;
+    }
+
+    [data-theme="light"] .badge-neutral {
+      background: #EAE6DC;
+      color: #474C43;
+      border-color: #D5CFC2;
+    }
+
+    [data-theme="light"] .spotlight-card::before,
+    [data-theme="light"] .project-card::before,
+    [data-theme="light"] .overview-card::before,
+    [data-theme="light"] .edu-card::before,
+    [data-theme="light"] .cert-card::before,
+    [data-theme="light"] .service-card::before,
+    [data-theme="light"] .about-card::before,
+    [data-theme="light"] .dimension-card::before,
+    [data-theme="light"] .stat-ring-card::before {
+      display: none !important;
+    }
+
+    [data-theme="light"] .circuit-timeline-container::before {
+      background: #C8C2B4;
+      box-shadow: none;
+      width: 1.5px;
+      opacity: 1;
+    }
+
+    [data-theme="light"] .exp-card {
+      border-left: 3px solid #87936A;
+      overflow: visible;
+    }
+
+    [data-theme="light"] .exp-card.circuit-timeline-node::before {
+      display: block !important;
+      width: 12px;
+      height: 12px;
+      left: -26.5px;
+      top: 30px;
+      background: #F2F0E9;
+      border: 2px solid #87936A;
+      box-shadow: none;
+    }
+
+    [data-theme="light"] .exp-card.circuit-timeline-node:nth-child(even)::before {
+      border-color: #252923;
+      box-shadow: none;
+    }
+
+    [data-theme="light"] .exp-card.circuit-timeline-node::after {
+      background: #C8C2B4;
+      opacity: 1;
+      height: 1.5px;
+      top: 35px;
+    }
+
+    /* Deep Charcoal Editorial Hero Dossier Card (30% Contrast Anchor) */
+    [data-theme="light"] .hero-card.hero-card-telemetry {
+      background: #252923;
+      border: 1px solid #3A4037;
+      color: #F2F0E9;
+      border-radius: 8px;
+      transform: none !important;
+      box-shadow: 0 16px 36px rgba(37, 41, 35, 0.14);
+    }
+
+    [data-theme="light"] .hero-card.hero-card-telemetry:hover {
+      box-shadow: 0 18px 40px rgba(37, 41, 35, 0.18);
+    }
+
+    [data-theme="light"] .orbital-ring,
+    [data-theme="light"] .avatar-status-pill {
+      display: none !important;
+    }
+
+    [data-theme="light"] .hero-card .avatar-orbital-wrap {
+      width: 128px;
+      height: 128px;
+      margin-bottom: 12px;
+    }
+
+    [data-theme="light"] .hero-card .avatar-img {
+      border: 2px solid #87936A;
+      box-shadow: none;
+    }
+
+    [data-theme="light"] .hero-card-name {
+      color: #F2F0E9 !important;
+    }
+
+    [data-theme="light"] .hero-card-role {
+      color: #BAC69E !important;
+    }
+
+    [data-theme="light"] .hero-card .hero-meta-rows {
+      border-top-color: #3A4037;
+    }
+
+    [data-theme="light"] .hero-card .meta-row-lbl {
+      color: #B4B8AF;
+    }
+
+    [data-theme="light"] .hero-card .meta-row-val {
+      color: #F2F0E9 !important;
+    }
+
+    [data-theme="light"] .hero-card .meta-row-val a {
+      color: #BAC69E !important;
+    }
+
+    [data-theme="light"] #pmsm-major {
+      background: #FAF8F3 !important;
+      border: 1px solid #C8C2B4 !important;
+      border-top: 3px solid #252923 !important;
+      border-radius: 8px;
+      box-shadow: var(--shadow-md);
+    }
+
+    [data-theme="light"] .diagram-container {
+      background: #F2F0E9;
+      border-color: #D5CFC2;
+    }
+
+    [data-theme="light"] .filter-btn.active,
+    [data-theme="light"] .filter-btn:hover,
+    [data-theme="light"] .cert-filter-pill.active,
+    [data-theme="light"] .cert-zoom-btn {
+      background: #252923;
+      color: #F2F0E9;
+      border-color: #252923;
+      box-shadow: none;
+    }
+
+    [data-theme="light"] .cert-filter-pill.active .cert-count-pill {
+      background: rgba(242, 240, 233, 0.22);
+      color: #F2F0E9;
+    }
+
+    [data-theme="light"] .cert-modal-close:hover,
+    [data-theme="light"] .cert-nav-btn:hover {
+      background: #252923;
+      color: #F2F0E9;
+      border-color: #252923;
+    }
+
+    [data-theme="light"] .project-card.is-featured {
+      border-top: 3px solid #252923;
+    }
+
+    [data-theme="light"] .project-result-box {
+      border-left: 2px solid #87936A;
+    }
+
+    [data-theme="light"] #creative-photography,
+    [data-theme="light"] #contact {
+      background: transparent !important;
+      border: none !important;
+      border-top: 1px solid #D5CFC2 !important;
+      border-radius: 0 !important;
+    }
+
+    [data-theme="light"] .contact-card {
+      background: #FAF8F3;
+      border: 1px solid #C8C2B4;
+      border-radius: 8px;
+      box-shadow: var(--shadow-md);
+    }
+
+    [data-theme="light"] .copy-btn {
+      background: #252923;
+      color: #F2F0E9;
+    }
+
+    [data-theme="light"] .cert-thumb-container,
+    [data-theme="light"] .cert-thumb-img {
+      background: #EAE6DC;
+      border-bottom-color: #D5CFC2;
+    }
+
+    [data-theme="light"] .cert-thumb-overlay {
+      background: linear-gradient(to top, rgba(37, 41, 35, 0.72) 0%, rgba(37, 41, 35, 0.18) 65%, transparent 100%);
+    }
+
+    [data-theme="light"] .cert-category-badge {
+      background: rgba(250, 248, 243, 0.94);
+      color: #252923;
+      border-color: #BFB8A8;
+      backdrop-filter: none;
+    }
+
+    .toast {
+      bottom: 84px;
+    }
+
+    /* Verified Overview Editorial Index Bar */
+    .overview-index-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .overview-index-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--copper-line);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+    }
+
+    .overview-index-val {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .overview-index-lbl {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--copper);
+      margin-top: 6px;
+    }
+
+    .overview-index-sub {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    /* Case Study Modal 16:9 Image Slot & Certificate Clean Header */
+    .modal-media-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .modal-media-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cert-text-thumb-banner {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .overview-index-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 1180px) and (min-width: 1041px) {
+      #siteSearchBtn kbd {
+        display: none;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .topbar-actions {
+        gap: 6px;
+      }
+
+      .icon-btn {
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    @media (max-width: 1040px) {
+      [data-theme="light"] nav.nav-links {
+        background: #FAF8F3;
+        border-bottom-color: #C8C2B4;
+        box-shadow: 0 18px 36px rgba(37, 41, 35, 0.14);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .wrap,
+      .section-pad.wrap,
+      .hero-section.wrap {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .brand {
+        font-size: 11.5px;
+        gap: 6px;
+      }
+
+      .brand-icon {
+        width: 22px;
+        height: 22px;
+        font-size: 9.5px;
+      }
+
+      .topbar-actions {
+        gap: 5px;
+      }
+
+      #siteSearchBtn,
+      #themeToggleBtn,
+      .menu-toggle {
+        min-width: 34px;
+        width: 34px;
+        min-height: 34px;
+        height: 34px;
+        padding: 0;
+        justify-content: center;
+      }
+
+      #topbarResumeBtn {
+        padding: 6px 9px;
+        font-size: 10px;
+        min-height: 34px;
+      }
+    }
   </style>
 </head>
 
@@ -5076,7 +5624,7 @@
 
       <!-- Stage 5: Identity (1.25 - 1.55s) -->
       <div class="builder-identity-center">
-        <h1 class="builder-identity-name">SARTHAK CHOUDHARY</h1>
+        <div class="builder-identity-name">SARTHAK CHOUDHARY</div>
         <div class="builder-identity-roles">ENGINEER · DEVELOPER · BUILDER</div>
 
         <!-- Stage 6: Personal Positioning Statement (1.55 - 1.75s) -->
@@ -5095,7 +5643,7 @@
       <div class="ticker-left">
         <span class="pulse-dot"></span>
         <span class="ticker-label">Activity:</span>
-        <span class="ticker-text" id="tickerMsg">Active: Hybrid ANN-PID PMSM motor speed regulation in MATLAB/Simulink |
+        <span class="ticker-text" id="tickerMsg">Completed capstone: Hybrid ANN-PID PMSM speed regulation in MATLAB/Simulink •
           Embedded IoT Telemetry</span>
       </div>
       <div class="ticker-right">
@@ -5221,6 +5769,9 @@
               d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069Zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073Zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162Zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4Zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44Z" />
           </svg>
         </a>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Switch to dark theme" title="Toggle Dark / Light Theme">
+          <span id="themeIcon" aria-hidden="true" style="font-size: 14px; line-height: 1;">☾</span>
+        </button>
         <a href="/Sarthak_Choudhary_Resume.pdf" download class="btn btn-secondary" id="topbarResumeBtn" style="padding: 7px 14px; font-size: 11px;">
           Resume PDF
         </a>
@@ -5240,18 +5791,18 @@
 
   <main id="main">
 
-    <!-- 01. Hero Section -->
+    <!-- 01. Introduction / Hero Section -->
     <section class="hero-section wrap" id="hero">
       <div class="hero-grid">
         <div>
           <div class="hero-pretitle">
             <span>●</span>
-            <span>Electrical &amp; Electronics Engineering</span>
+            <span>01 // Electrical &amp; Electronics Engineering</span>
           </div>
           <h1 class="hero-name">Sarthak Choudhary</h1>
           <p class="hero-positioning">Final-year EEE @ Sir MVIT (2027 batch) - embedded systems, IoT and motor control - seeking internships.</p>
-          <div class="hero-headline">Electrical &amp; Electronics Engineering Student</div>
-          <div class="hero-subheadline">Embedded Systems • IoT • Control Systems • AI • Photography</div>
+          <div class="hero-headline">Engineering What&#39;s Next.</div>
+          <div class="hero-subheadline">Embedded Systems • IoT Hardware • Motor Control Simulations • Applied AI</div>
 
           <!-- Authority & Credibility Badges -->
           <div class="hero-authority-strip">
@@ -5261,42 +5812,33 @@
             </span>
             <span class="authority-badge">
               <span class="authority-badge-pulse"></span>
-              <span>Sir MVIT EEE Distinction (8.11 CGPA)</span>
+              <span>Sir MVIT EEE (8.11 CGPA)</span>
             </span>
             <span class="authority-badge authority-badge-teal">
               <span class="authority-badge-pulse"></span>
-              <span>Hybrid ANN-PID PMSM Control</span>
+              <span>Completed: Hybrid ANN-PID PMSM</span>
             </span>
             <span class="authority-badge">
-              <span class="authority-badge-pulse"></span>
-              <span>Embedded Firmware &amp; IoT Hardware</span>
-            </span>
-            <span class="authority-badge authority-badge-teal">
               <span class="authority-badge-pulse"></span>
               <span id="heroLastUpdated">Updated: October 17, 2026 • v2.4</span>
             </span>
           </div>
 
           <p class="hero-statement">
-            Building intelligent hardware-software systems that connect sensing, control, automation, and AI.
-            Undergraduate engineer at Sir M Visvesvaraya Institute of Technology, taking concepts from mathematical
-            simulation in MATLAB/Simulink to working physical prototypes, with visual storytelling and nature
-            photography.
+            Undergraduate engineer at Sir M Visvesvaraya Institute of Technology taking intelligent hardware-software
+            systems from mathematical control simulations in MATLAB/Simulink to physical microcontroller prototypes,
+            paired with visual storytelling and nature photography.
           </p>
 
           <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#projects" class="btn btn-primary">Explore Selected Work</a>
             <a href="/Sarthak_Choudhary_Resume.pdf" download class="btn btn-secondary resume-export-btn" id="heroResumeBtn">Download Resume (PDF)</a>
             <a href="https://github.com/sarthak1778" target="_blank" rel="noopener noreferrer"
               class="btn btn-ghost">GitHub ↗</a>
             <a href="https://www.linkedin.com/in/sarthak-choudhary-455098293/" target="_blank" rel="noopener noreferrer"
               class="btn btn-ghost">LinkedIn ↗</a>
-            <a href="https://www.instagram.com/sarthakchoudhary_21/"
-              target="_blank" rel="noopener noreferrer" class="btn btn-ghost"
-              title="Personal Instagram: @sarthakchoudhary_21">Personal Instagram ↗</a>
             <a href="https://www.instagram.com/_nature_156/" target="_blank" rel="noopener noreferrer"
-              class="btn btn-ghost" title="Photography Instagram: @_nature_156"
-              style="border-color: var(--copper-line); color: var(--copper);">Photography Instagram (_nature_156) ↗</a>
+              class="btn btn-ghost" title="Photography Instagram: @_nature_156">Photography (@_nature_156) ↗</a>
           </div>
 
           <!-- Credibility Strip -->
@@ -5305,7 +5847,7 @@
           </div>
         </div>
 
-        <!-- Hero Avatar / 3D Telemetry Profile Card -->
+        <!-- Hero Profile Card (Charcoal Editorial Panel in Light / Deep Navy Telemetry in Dark) -->
         <div class="hero-card-3d-wrap">
           <aside class="hero-card hero-card-telemetry">
             <div class="avatar-orbital-wrap">
@@ -5315,14 +5857,14 @@
                 <img src="https://avatars.githubusercontent.com/u/87663705?v=4"
                   alt="Sarthak Choudhary - Electrical &amp; Electronics Engineering Student specializing in Embedded Systems, IoT, and Control Systems"
                   class="avatar-img" width="130" height="130">
-                <div class="avatar-status-pill">STATUS: ONLINE • OPEN FOR ROLES</div>
+                <div class="avatar-status-pill">STATUS: OPEN FOR 2027 ROLES</div>
               </div>
             </div>
             <div style="text-align: center; margin-top: 10px;">
-              <div style="font-family: var(--font-display); font-weight: 700; font-size: 1.2rem;">Sarthak Choudhary
+              <div class="hero-card-name" style="font-family: var(--font-display); font-weight: 700; font-size: 1.2rem;">Sarthak Choudhary
               </div>
-              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--copper); margin-top: 2px;">
-                Sir MVIT • EEE 2023–Pursuing</div>
+              <div class="hero-card-role" style="font-family: var(--font-mono); font-size: 11px; color: var(--copper); margin-top: 2px;">
+                Sir MVIT · EEE (2023–2027 Batch)</div>
             </div>
 
             <div class="hero-meta-rows">
@@ -5343,7 +5885,7 @@
                 <span class="meta-row-val" style="color: var(--teal); font-weight: 600;">Google Student Ambassador 2026</span>
               </div>
               <div class="meta-row">
-                <span class="meta-row-lbl">Photography</span>
+                <span class="meta-row-lbl">Beyond Engineering</span>
                 <span class="meta-row-val"><a href="https://www.instagram.com/_nature_156/" target="_blank"
                     rel="noopener noreferrer"
                     style="color: var(--copper); font-weight: 600; text-decoration: none;">@_nature_156 ↗</a></span>
@@ -5354,118 +5896,47 @@
       </div>
     </section>
 
-    <!-- 01.5 Quick Overview / At a Glance Section -->
+    <!-- 01.5 Verified Highlights / At a Glance Section -->
 
     <section class="section-pad wrap" id="overview">
       <div class="section-head">
-        <div class="section-eyebrow">00 // Overview</div>
+        <div class="section-eyebrow">01A // Overview</div>
         <h2 class="section-title">At a Glance</h2>
         <p class="section-desc">
-          A concise summary of my engineering background, core projects, technical skills, and current work.
+          Verified academic standing, documented engineering builds, and internship readiness.
         </p>
       </div>
 
-      <!-- Impact Metrics Dashboard / Circular SVG Animated Rings -->
-      <div class="impact-metrics-section">
-        <div class="impact-metrics-grid" id="impactMetricsGrid">
-          <!-- Metric 1: CGPA -->
-          <div class="stat-ring-card">
-            <div class="stat-ring-visual">
-              <svg viewBox="0 0 80 80">
-                <circle class="stat-ring-bg" cx="40" cy="40" r="35"></circle>
-                <circle class="stat-ring-progress" cx="40" cy="40" r="35" data-offset="35"></circle>
-              </svg>
-              <div class="stat-ring-icon">🎓</div>
-            </div>
-            <div class="stat-ring-val">8.11</div>
-            <div class="stat-ring-lbl">Academic Distinction</div>
-            <div class="stat-ring-desc">Sir MVIT EEE Cumulative GPA with laboratory distinction</div>
-          </div>
-
-          <!-- Metric 2: Projects -->
-          <div class="stat-ring-card">
-            <div class="stat-ring-visual">
-              <svg viewBox="0 0 80 80">
-                <circle class="stat-ring-bg" cx="40" cy="40" r="35"></circle>
-                <circle class="stat-ring-progress teal" cx="40" cy="40" r="35" data-offset="25"></circle>
-              </svg>
-              <div class="stat-ring-icon">⚡</div>
-            </div>
-            <div class="stat-ring-val">15+</div>
-            <div class="stat-ring-lbl">Engineering Projects</div>
-            <div class="stat-ring-desc">Embedded firmware, IoT networks, simulations &amp; web apps</div>
-          </div>
-
-          <!-- Metric 3: Certifications -->
-          <div class="stat-ring-card">
-            <div class="stat-ring-visual">
-              <svg viewBox="0 0 80 80">
-                <circle class="stat-ring-bg" cx="40" cy="40" r="35"></circle>
-                <circle class="stat-ring-progress" cx="40" cy="40" r="35" data-offset="40"></circle>
-              </svg>
-              <div class="stat-ring-icon">📜</div>
-            </div>
-            <div class="stat-ring-val">12+</div>
-            <div class="stat-ring-lbl">Verified Credentials</div>
-            <div class="stat-ring-desc">Coursera, MathWorks, Postman &amp; DeepLearning.AI</div>
-          </div>
-
-          <!-- Metric 4: Core Disciplines -->
-          <div class="stat-ring-card">
-            <div class="stat-ring-visual">
-              <svg viewBox="0 0 80 80">
-                <circle class="stat-ring-bg" cx="40" cy="40" r="35"></circle>
-                <circle class="stat-ring-progress teal" cx="40" cy="40" r="35" data-offset="20"></circle>
-              </svg>
-              <div class="stat-ring-icon">🔬</div>
-            </div>
-            <div class="stat-ring-val">4+</div>
-            <div class="stat-ring-lbl">Core Engineering Domains</div>
-            <div class="stat-ring-desc">Embedded C++, IoT, PMSM Motor Drives &amp; Applied AI</div>
-          </div>
-
-          <!-- Metric 5: Simulation Hours -->
-          <div class="stat-ring-card">
-            <div class="stat-ring-visual">
-              <svg viewBox="0 0 80 80">
-                <circle class="stat-ring-bg" cx="40" cy="40" r="35"></circle>
-                <circle class="stat-ring-progress" cx="40" cy="40" r="35" data-offset="30"></circle>
-              </svg>
-              <div class="stat-ring-icon">💻</div>
-            </div>
-            <div class="stat-ring-val">100+</div>
-            <div class="stat-ring-lbl">Simulation Hours</div>
-            <div class="stat-ring-desc">MATLAB/Simulink dynamic modeling &amp; ANN tuning</div>
-          </div>
+      <!-- Verified Engineering Index (replaces unverified counters) -->
+      <div class="overview-index-bar" id="impactMetricsGrid">
+        <div class="overview-index-item">
+          <div class="overview-index-val">8.11 CGPA</div>
+          <div class="overview-index-lbl">Sir MVIT · EEE</div>
+          <div class="overview-index-sub">Laboratory distinction (2023–2027)</div>
+        </div>
+        <div class="overview-index-item">
+          <div class="overview-index-val">6 Projects</div>
+          <div class="overview-index-lbl">Documented Work</div>
+          <div class="overview-index-sub">PMSM capstone, IoT, firmware, ML &amp; web</div>
+        </div>
+        <div class="overview-index-item">
+          <div class="overview-index-val">12 Verified</div>
+          <div class="overview-index-lbl">Credentials</div>
+          <div class="overview-index-sub">MathWorks, Coursera, Siemens, Google</div>
+        </div>
+        <div class="overview-index-item">
+          <div class="overview-index-val">2027 Batch</div>
+          <div class="overview-index-lbl">Internship Status</div>
+          <div class="overview-index-sub">Open to embedded, IoT &amp; control roles</div>
         </div>
       </div>
 
       <div class="overview-grid">
-        <!-- 1. Who I Am -->
-        <a href="#about" class="overview-card" title="Jump to About &amp; Professional Summary">
-          <div>
-            <div class="overview-card-tag">
-              <span class="nav-pulse-dot" style="width: 5px; height: 5px;" aria-hidden="true"></span>
-              <span>// Identity &amp; Profile</span>
-            </div>
-            <h3 class="overview-card-title">EEE Undergraduate &amp; Systems Engineer</h3>
-            <p class="overview-card-desc">
-              Sir M Visvesvaraya Institute of Technology, Bengaluru. Focused on embedded systems, IoT architectures,
-              dynamic control systems, and applied AI/ML.
-            </p>
-          </div>
-          <div class="overview-card-link">
-            <span>Read Full Profile</span>
-            <span class="arrow">↓</span>
-          </div>
-        </a>
-
-        <!-- 3. Headline Project -->
+        <!-- 1. Headline Capstone -->
         <a href="#pmsm-major" class="overview-card" title="Jump to Major Project: PMSM Speed Control">
           <div>
             <div class="overview-card-tag">
-              <span class="nav-pulse-dot" style="width: 5px; height: 5px;" aria-hidden="true"></span>
-              <span>// Headline Capstone</span>
+              <span>// Completed Final-Year Capstone</span>
             </div>
             <h3 class="overview-card-title">Hybrid ANN-PID PMSM Speed Control</h3>
             <p class="overview-card-desc">
@@ -5473,24 +5944,19 @@
             </p>
           </div>
           <div class="overview-card-link">
-            <span>Explore Major Project</span>
+            <span>Inspect Capstone Architecture</span>
             <span class="arrow">↓</span>
           </div>
         </a>
 
-        <!-- 4. Quick Stats -->
+        <!-- 2. Repositories & Code -->
         <a href="#github" class="overview-card" title="Jump to GitHub Activity &amp; Metrics">
           <div>
             <div class="overview-card-tag">
-              <span class="nav-pulse-dot" style="width: 5px; height: 5px;" aria-hidden="true"></span>
-              <span>// Key Metrics</span>
+              <span>// Source Repositories</span>
             </div>
-            <h3 class="overview-card-title">Verified Track Record</h3>
+            <h3 class="overview-card-title">GitHub Codebases &amp; Builds</h3>
             <div class="overview-stats-grid">
-              <div class="overview-stat-item">
-                <div class="overview-stat-val">8.11</div>
-                <div class="overview-stat-lbl">CGPA Track</div>
-              </div>
               <div class="overview-stat-item">
                 <div class="overview-stat-val">9+</div>
                 <div class="overview-stat-lbl">Public Repos</div>
@@ -5500,53 +5966,35 @@
                 <div class="overview-stat-lbl">GitHub Active</div>
               </div>
               <div class="overview-stat-item">
+                <div class="overview-stat-val">8.11</div>
+                <div class="overview-stat-lbl">CGPA Track</div>
+              </div>
+              <div class="overview-stat-item">
                 <div class="overview-stat-val">Gemini</div>
-                <div class="overview-stat-lbl">Ambassador</div>
+                <div class="overview-stat-lbl">Ambassador 2026</div>
               </div>
             </div>
           </div>
           <div class="overview-card-link">
-            <span>View All Telemetry</span>
+            <span>View GitHub Repositories</span>
             <span class="arrow">↓</span>
           </div>
         </a>
 
-        <!-- 5. Creative Dimension -->
-        <a href="#creative-photography" class="overview-card" title="Jump to Nature Photography &amp; Creative Work">
+        <!-- 3. Current Status & Availability -->
+        <a href="#contact" class="overview-card" title="Jump to Contact &amp; Opportunities">
           <div>
             <div class="overview-card-tag">
-              <span class="nav-pulse-dot" style="width: 5px; height: 5px;" aria-hidden="true"></span>
-              <span>// Creative Media</span>
+              <span>// Open for 2027 Batch Roles</span>
             </div>
-            <h3 class="overview-card-title">Nature Photography &amp; Visuals</h3>
+            <h3 class="overview-card-title">Engineering Internships &amp; Entry Roles</h3>
             <p class="overview-card-desc">
-              Dedicated field travel and macro photography portfolio (@_nature_156) exploring natural light composition,
-              environmental details, and storytelling.
+              Seeking hands-on internships and entry-level opportunities in embedded firmware, IoT hardware prototyping,
+              electrical drive systems, and applied hardware-software development.
             </p>
           </div>
           <div class="overview-card-link">
-            <span>View Creative Work</span>
-            <span class="arrow">↓</span>
-          </div>
-        </a>
-
-        <!-- 6. Current Status & Availability -->
-        <a href="#work-with-me" class="overview-card" title="Jump to Work With Me / Opportunities">
-          <div>
-            <div class="overview-card-tag" style="color: var(--teal);">
-              <span class="pulse-dot"
-                style="width: 5px; height: 5px; background: var(--teal); box-shadow: 0 0 6px var(--teal);"
-                aria-hidden="true"></span>
-              <span>// Status · Open</span>
-            </div>
-            <h3 class="overview-card-title">Engineering Roles &amp; Internships</h3>
-            <p class="overview-card-desc">
-              Actively seeking embedded systems, IoT prototyping, electrical engineering, and applied hardware-software
-              development opportunities.
-            </p>
-          </div>
-          <div class="overview-card-link" style="color: var(--teal);">
-            <span>Work With Me</span>
+            <span>Connect Directly</span>
             <span class="arrow">↓</span>
           </div>
         </a>
@@ -5609,299 +6057,14 @@
       </div>
     </section>
 
-    <!-- 03. Technical Focus Section -->
-
-    <section class="section-pad wrap" id="skills">
-      <div class="section-head">
-        <div class="section-eyebrow">03 // Technical Skills Map</div>
-        <h2 class="section-title">Technical Focus &amp; Stack</h2>
-        <p class="section-desc">
-          Structured competencies directly linked to validated projects and working physical prototypes.
-          Click any skill to inspect where it is demonstrated in active code and hardware.
-        </p>
-      </div>
-
-      <div class="skills-categories-grid" id="skillsGrid">
-
-          <div class="skill-cat-card">
-            <div class="skill-cat-title">
-              <span>Languages</span>
-              <span>●</span>
-            </div>
-            <div class="skill-chips">
-              
-                <a href="#smart-plant-monitoring" class="skill-row">
-                  <span class="skill-row-name">C++</span>
-                  <span class="skill-row-project">Smart Plant Monitoring ↗</span>
-                </a>
-                <a href="#voice-emotion-recognition" class="skill-row">
-                  <span class="skill-row-name">Python</span>
-                  <span class="skill-row-project">Voice Emotion Recognition ↗</span>
-                </a>
-                <a href="#skills" class="skill-row">
-                  <span class="skill-row-name">Java</span>
-                  <span class="skill-row-project">Object-Oriented Systems ↗</span>
-                </a>
-                <a href="#prakash-jewellers" class="skill-row">
-                  <span class="skill-row-name">JavaScript</span>
-                  <span class="skill-row-project">Prakash Jewellers Website ↗</span>
-                </a>
-                <a href="#certifications" class="skill-row">
-                  <span class="skill-row-name">SQL</span>
-                  <span class="skill-row-project">Coursera Data Analytics ↗</span>
-                </a>
-            </div>
-          </div>
-          <div class="skill-cat-card">
-            <div class="skill-cat-title">
-              <span>Embedded &amp; Hardware</span>
-              <span>●</span>
-            </div>
-            <div class="skill-chips">
-              
-                <a href="#ultrasonic-radar" class="skill-row">
-                  <span class="skill-row-name">Arduino Uno</span>
-                  <span class="skill-row-project">Ultrasonic Radar &amp; Smart Plant ↗</span>
-                </a>
-                <a href="#smart-plant-monitoring" class="skill-row">
-                  <span class="skill-row-name">ESP8266</span>
-                  <span class="skill-row-project">Smart Plant Monitoring ↗</span>
-                </a>
-                <a href="#skills" class="skill-row">
-                  <span class="skill-row-name">ESP32</span>
-                  <span class="skill-row-project">IoT Prototypes ↗</span>
-                </a>
-                <a href="#skills" class="skill-row">
-                  <span class="skill-row-name">Raspberry Pi</span>
-                  <span class="skill-row-project">Embedded Linux ↗</span>
-                </a>
-                <a href="#smart-plant-monitoring" class="skill-row">
-                  <span class="skill-row-name">Sensors (DHT11, Soil, HC-SR04)</span>
-                  <span class="skill-row-project">Hardware Builds ↗</span>
-                </a>
-                <a href="#temp-controlled-fan" class="skill-row">
-                  <span class="skill-row-name">Relay Modules &amp; Actuators</span>
-                  <span class="skill-row-project">Temp Controlled Fan ↗</span>
-                </a>
-                <a href="#ultrasonic-radar" class="skill-row">
-                  <span class="skill-row-name">OLED &amp; I2C LCD</span>
-                  <span class="skill-row-project">Sensor Displays ↗</span>
-                </a>
-                <a href="#ultrasonic-radar" class="skill-row">
-                  <span class="skill-row-name">Servo Systems (SG90)</span>
-                  <span class="skill-row-project">Radar Sweep Mechanism ↗</span>
-                </a>
-            </div>
-          </div>
-          <div class="skill-cat-card">
-            <div class="skill-cat-title">
-              <span>Electrical &amp; Control</span>
-              <span>●</span>
-            </div>
-            <div class="skill-chips">
-              
-                <a href="#hybrid-ann-pid-pmsm" class="skill-row">
-                  <span class="skill-row-name">Power Electronics</span>
-                  <span class="skill-row-project">PMSM Inverter Stages ↗</span>
-                </a>
-                <a href="#hybrid-ann-pid-pmsm" class="skill-row">
-                  <span class="skill-row-name">PMSM Motor Drives</span>
-                  <span class="skill-row-project">PMSM Speed Control ↗</span>
-                </a>
-                <a href="#hybrid-ann-pid-pmsm" class="skill-row">
-                  <span class="skill-row-name">PWM Generation</span>
-                  <span class="skill-row-project">Inverter Gating Signals ↗</span>
-                </a>
-                <a href="#hybrid-ann-pid-pmsm" class="skill-row">
-                  <span class="skill-row-name">Control Systems</span>
-                  <span class="skill-row-project">Transfer Function Modeling ↗</span>
-                </a>
-                <a href="#hybrid-ann-pid-pmsm" class="skill-row">
-                  <span class="skill-row-name">PID Tuning</span>
-                  <span class="skill-row-project">Dynamic Closed-Loop ↗</span>
-                </a>
-                <a href="#hybrid-ann-pid-pmsm" class="skill-row">
-                  <span class="skill-row-name">ANN-Based Control</span>
-                  <span class="skill-row-project">Adaptive Neural PID ↗</span>
-                </a>
-            </div>
-          </div>
-          <div class="skill-cat-card">
-            <div class="skill-cat-title">
-              <span>Simulation &amp; Tools</span>
-              <span>●</span>
-            </div>
-            <div class="skill-chips">
-              
-                <a href="#hybrid-ann-pid-pmsm" class="skill-row">
-                  <span class="skill-row-name">MATLAB</span>
-                  <span class="skill-row-project">Mathematical Modeling ↗</span>
-                </a>
-                <a href="#hybrid-ann-pid-pmsm" class="skill-row">
-                  <span class="skill-row-name">Simulink</span>
-                  <span class="skill-row-project">Drive System Architecture ↗</span>
-                </a>
-                <a href="#smart-plant-monitoring" class="skill-row">
-                  <span class="skill-row-name">Arduino IDE</span>
-                  <span class="skill-row-project">Firmware Compilation ↗</span>
-                </a>
-                <a href="#github" class="skill-row">
-                  <span class="skill-row-name">Git &amp; GitHub</span>
-                  <span class="skill-row-project">Version Control &amp; Telemetry ↗</span>
-                </a>
-            </div>
-          </div>
-          <div class="skill-cat-card">
-            <div class="skill-cat-title">
-              <span>AI &amp; Machine Learning</span>
-              <span>●</span>
-            </div>
-            <div class="skill-chips">
-              
-                <a href="#voice-emotion-recognition" class="skill-row">
-                  <span class="skill-row-name">Machine Learning</span>
-                  <span class="skill-row-project">Voice Emotion Recognition ↗</span>
-                </a>
-                <a href="#hybrid-ann-pid-pmsm" class="skill-row">
-                  <span class="skill-row-name">ANN (Neural Networks)</span>
-                  <span class="skill-row-project">Hybrid ANN-PID PMSM ↗</span>
-                </a>
-                <a href="#voice-emotion-recognition" class="skill-row">
-                  <span class="skill-row-name">Audio Processing / MFCC</span>
-                  <span class="skill-row-project">Voice Emotion Recognition ↗</span>
-                </a>
-                <a href="#docmind-ai" class="skill-row">
-                  <span class="skill-row-name">LLM Integration</span>
-                  <span class="skill-row-project">DocMind-AI ↗</span>
-                </a>
-                <a href="#experience" class="skill-row">
-                  <span class="skill-row-name">Prompt Engineering</span>
-                  <span class="skill-row-project">Google Gemini Ambassador ↗</span>
-                </a>
-            </div>
-          </div>
-          <div class="skill-cat-card">
-            <div class="skill-cat-title">
-              <span>Web &amp; Supporting Stack</span>
-              <span>●</span>
-            </div>
-            <div class="skill-chips">
-              
-                <a href="#prakash-jewellers" class="skill-row">
-                  <span class="skill-row-name">HTML5 &amp; CSS3</span>
-                  <span class="skill-row-project">Prakash Jewellers ↗</span>
-                </a>
-                <a href="#prakash-jewellers" class="skill-row">
-                  <span class="skill-row-name">JavaScript (Vanilla)</span>
-                  <span class="skill-row-project">Interactive Portfolios ↗</span>
-                </a>
-                <a href="#prakash-jewellers" class="skill-row">
-                  <span class="skill-row-name">Vercel</span>
-                  <span class="skill-row-project">Edge Serverless Deployment ↗</span>
-                </a>
-            </div>
-          </div>
-          <div class="skill-cat-card">
-            <div class="skill-cat-title">
-              <span>Creative &amp; Visual Media</span>
-              <span>●</span>
-            </div>
-            <div class="skill-chips">
-              
-                <a href="https://www.instagram.com/_nature_156/" class="skill-row">
-                  <span class="skill-row-name">Nature Photography</span>
-                  <span class="skill-row-project">_nature_156 Portfolio ↗</span>
-                </a>
-                <a href="#creative-photography" class="skill-row">
-                  <span class="skill-row-name">Visual Storytelling</span>
-                  <span class="skill-row-project">Creative Media ↗</span>
-                </a>
-                <a href="#creative-photography" class="skill-row">
-                  <span class="skill-row-name">Digital Content Creation</span>
-                  <span class="skill-row-project">AI Enablement ↗</span>
-                </a>
-                <a href="#creative-photography" class="skill-row">
-                  <span class="skill-row-name">AI Video Editing</span>
-                  <span class="skill-row-project">Multimedia Workflows ↗</span>
-                </a>
-                <a href="#experience" class="skill-row">
-                  <span class="skill-row-name">AI-Assisted Content Creation</span>
-                  <span class="skill-row-project">Google Gemini Ambassador ↗</span>
-                </a>
-            </div>
-          </div>
-      </div>
-
-      <!-- Skills-to-Services Pipeline: SKILL → APPLICATION → PROJECT / EVIDENCE -->
-      <div class="s2s-section-box" style="margin-top: 36px;">
-        <div class="s2s-head">
-          <div class="section-eyebrow" style="margin-bottom: 4px;">Skills → Projects</div>
-          <h3>Skill → Application → Project Evidence</h3>
-          <p>
-            Direct traceability connecting core engineering skills to practical applications and project repositories.
-          </p>
-        </div>
-        <div class="s2s-table-wrap">
-          <table class="s2s-table" id="s2sTable">
-            <thead>
-              <tr>
-                <th>Core Skill Competency</th>
-                <th>Engineering Application</th>
-                <th>Verifiable Project / Evidence</th>
-              </tr>
-            </thead>
-            <tbody id="s2sTableBody">
-              <tr>
-                <td class="s2s-skill-cell">Arduino + ESP8266 &amp; Sensors</td>
-                <td class="s2s-app-cell">Smart telemetry acquisition &amp; autonomous closed-loop irrigation</td>
-                <td class="s2s-evidence-cell">
-                  <a href="#projects"><span>Smart Plant Monitoring System</span> ↗</a>
-                </td>
-              </tr>
-              <tr>
-                <td class="s2s-skill-cell">MATLAB + Simulink &amp; Control Systems</td>
-                <td class="s2s-app-cell">Dynamic PMSM motor modeling, vector control &amp; ANN-PID speed regulation</td>
-                <td class="s2s-evidence-cell">
-                  <a href="#pmsm-major"><span>PMSM ANN-PID Speed Control</span> ↗</a>
-                </td>
-              </tr>
-              <tr>
-                <td class="s2s-skill-cell">Python + Signal Processing &amp; ML</td>
-                <td class="s2s-app-cell">Acoustic feature extraction (MFCCs) &amp; voice emotion classification</td>
-                <td class="s2s-evidence-cell">
-                  <a href="#projects"><span>Voice Emotion Recognition</span> ↗</a>
-                </td>
-              </tr>
-              <tr>
-                <td class="s2s-skill-cell">HTML5 + Modern CSS + JavaScript</td>
-                <td class="s2s-app-cell">High-performance responsive web applications &amp; commercial portals</td>
-                <td class="s2s-evidence-cell">
-                  <a href="https://prakash-jewellers.vercel.app/" target="_blank"
-                    rel="noopener noreferrer"><span>Prakash Jewellers Portal</span> ↗</a>
-                </td>
-              </tr>
-              <tr>
-                <td class="s2s-skill-cell">Visual Framing &amp; Optical Documentation</td>
-                <td class="s2s-app-cell">Technical macro imagery &amp; visual storytelling</td>
-                <td class="s2s-evidence-cell">
-                  <a href="https://www.instagram.com/_nature_156/" target="_blank"
-                    rel="noopener noreferrer"><span>Nature Photography Portfolio</span> ↗</a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04. Featured Projects Section -->
+    <!-- 02. Selected Engineering Work Section -->
 
     <section class="section-pad wrap" id="projects">
       <div class="section-head">
-        <div class="section-eyebrow">04 // Featured Engineering Projects</div>
-        <h2 class="section-title">Featured Engineering Projects</h2>
+        <div class="section-eyebrow">02 // Selected Engineering Work</div>
+        <h2 class="section-title">Selected Engineering Work</h2>
         <p class="section-desc">
-          Hardware prototypes, motor control simulations, signal processing pipelines, and production software.
+          Completed motor-control capstone, embedded hardware prototypes, signal processing pipelines, and production web engineering.
         </p>
       </div>
 
@@ -5910,14 +6073,13 @@
         <div
           style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;">
           <div>
-            <span class="badge badge-copper" style="margin-bottom: 8px;">FEATURED CAPSTONE // PMSM DRIVE CONTROL</span>
+            <span class="badge badge-copper" style="margin-bottom: 8px;">COMPLETED FINAL-YEAR CAPSTONE · PMSM DRIVE CONTROL</span>
             <h3 style="font-family: var(--font-display); font-size: 1.5rem; margin: 4px 0 8px; color: var(--text);">
-              Adaptive Closed-Loop Speed Control Architecture
+              Hybrid ANN-PID PMSM Speed Control Architecture
             </h3>
             <p style="font-size: 14.5px; color: var(--text-dim); max-width: 760px; margin: 0; line-height: 1.6;">
-              Addresses severe dynamic settling sluggishness and overshoot in conventional fixed-gain PID motor drives.
-              A multi-layer feed-forward neural network continuously evaluates instantaneous speed error $e(t)$ and its
-              derivative $\frac{de}{dt}$ to adjust PID parameter matrices in real time.
+              Addresses transient settling lag and overshoot in fixed-gain PID motor drives under sudden load torque changes.
+              A trained feed-forward neural network evaluates instantaneous speed error and its derivative to tune PID gains online in MATLAB/Simulink.
             </p>
           </div>
           <button class="btn btn-primary case-study-trigger" data-project-id="hybrid-ann-pid-pmsm">
@@ -5925,7 +6087,7 @@
           </button>
         </div>
 
-        <!-- Interactive Engineering Block Diagram -->
+        <!-- Engineering Block Diagram -->
         <div class="diagram-container">
           <div class="diagram-title">
             <span>System Signal Flow Architecture (Field-Oriented Control Loop)</span>
@@ -6015,38 +6177,37 @@
             <div class="pmsm-pillar-title">1. d-q State-Space Modeling</div>
             <p class="pmsm-pillar-desc">
               Simulates surface-mounted permanent magnet synchronous dynamics in the rotor synchronous reference frame
-              via
-              Clarke and Park transformations.
+              via Clarke and Park transformations.
             </p>
           </div>
           <div class="pmsm-pillar-box">
             <div class="pmsm-pillar-title">2. ANN Adaptive Tuning</div>
             <p class="pmsm-pillar-desc">
               Feed-forward backpropagation neural net trained on non-linear operating envelopes to adjust Kp, Ki, and Kd
-              gains without human manual retuning.
+              gains without manual retuning.
             </p>
           </div>
           <div class="pmsm-pillar-box">
             <div class="pmsm-pillar-title">3. Inverter &amp; SVPWM Stage</div>
             <p class="pmsm-pillar-desc">
-              Space Vector Pulse Width Modulation (SVPWM) switching high-frequency IGBT bridges with optimal DC bus utilization and reduced harmonic distortion.
+              Space Vector Pulse Width Modulation (SVPWM) switching 6-IGBT inverter bridges with effective DC bus utilization.
             </p>
           </div>
           <div class="pmsm-pillar-box">
-            <div class="pmsm-pillar-title">4. Transient Validation</div>
+            <div class="pmsm-pillar-title">4. Verified Transient Response</div>
             <p class="pmsm-pillar-desc">
-              Benchmarked against conventional Ziegler-Nichols PID, confirming smooth speed tracking with minimal overshoot and fast settling under step load torque tests.
+              Rotor speed settles smoothly to reference with ~80 N-m start-up torque peak, ~35 N-m acceleration, and steady tracking with small switching ripples.
             </p>
           </div>
         </div>
       </div>
 
-      <!-- Other Engineering Projects Subheading & Filter -->
+      <!-- All Engineering Projects Subheading & Filter -->
       <div style="margin-top: 48px; margin-bottom: 20px;">
-        <div class="section-eyebrow" style="margin-bottom: 6px;">All Engineering Projects</div>
+        <div class="section-eyebrow" style="margin-bottom: 6px;">Project Archive · 6 Case Studies</div>
         <h3
           style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--text); margin: 0;">
-          Hardware Prototypes &amp; Software Systems
+          Hardware Prototypes, Control Simulations &amp; Web Systems
         </h3>
       </div>
 
@@ -6062,9 +6223,6 @@
       <div class="projects-grid" id="projectsGrid">
 
         <article class="project-card is-featured" id="hybrid-ann-pid-pmsm">
-          <div class="project-card-media">
-            <img src="/public/projects/pmsm.png" alt="Hybrid ANN-PID PMSM Speed Control simulation preview" class="project-card-img" data-fallback-src="/projects/pmsm.png" onerror="handleProjectImageError(this)" />
-          </div>
           <div class="project-card-top">
             <span class="badge badge-neutral">Electrical Engineering / Control Systems / AI</span>
             <span class="badge badge-teal">COMPLETED PROJECT</span>
@@ -6086,14 +6244,10 @@
             <button class="btn btn-primary case-study-trigger" data-project-id="hybrid-ann-pid-pmsm" style="padding: 8px 14px; font-size: 11px;">
               View Case Study ↗
             </button>
-            
             <a href="https://github.com/sarthak1778" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding: 8px 12px; font-size: 11px;">GitHub ↗</a>
           </div>
         </article>
         <article class="project-card is-featured" id="smart-plant-monitoring">
-          <div class="project-card-media">
-            <img src="/public/projects/smart-plant.png" alt="Smart Plant Monitoring &amp; Automated Irrigation hardware preview" class="project-card-img" data-fallback-src="/projects/smart-plant.png" onerror="handleProjectImageError(this)" />
-          </div>
           <div class="project-card-top">
             <span class="badge badge-neutral">IoT &amp; Embedded Systems</span>
             <span class="badge badge-neutral">COMPLETED PROTOTYPE</span>
@@ -6115,14 +6269,10 @@
             <button class="btn btn-primary case-study-trigger" data-project-id="smart-plant-monitoring" style="padding: 8px 14px; font-size: 11px;">
               View Case Study ↗
             </button>
-            
             <a href="https://github.com/sarthak1778" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding: 8px 12px; font-size: 11px;">GitHub ↗</a>
           </div>
         </article>
         <article class="project-card is-featured" id="ultrasonic-radar">
-          <div class="project-card-media">
-            <img src="/public/projects/ultrasonic-radar.png" alt="Ultrasonic Radar Object Detection System hardware preview" class="project-card-img" data-fallback-src="/projects/ultrasonic-radar.png" onerror="handleProjectImageError(this)" />
-          </div>
           <div class="project-card-top">
             <span class="badge badge-neutral">Embedded Systems &amp; Sensor Integration</span>
             <span class="badge badge-neutral">COMPLETED PROTOTYPE</span>
@@ -6133,7 +6283,7 @@
           <p class="project-problem">Sweeps a sensor across 180 degrees to map obstacles and shows distances live on an LCD.</p>
 
           <div class="project-result-box">
-            <strong>Key Result:</strong> Active 180° spatial radar station mapping obstacles with millimeter resolution and real-time I2C telemetry.
+            <strong>Key Result:</strong> Active 180° spatial radar station mapping obstacles with ±1 cm range accuracy and real-time I2C LCD telemetry.
           </div>
 
           <div class="project-tech-tags">
@@ -6144,14 +6294,10 @@
             <button class="btn btn-primary case-study-trigger" data-project-id="ultrasonic-radar" style="padding: 8px 14px; font-size: 11px;">
               View Case Study ↗
             </button>
-            
             <a href="https://github.com/sarthak1778" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding: 8px 12px; font-size: 11px;">GitHub ↗</a>
           </div>
         </article>
-        <article class="project-card is-featured" id="temp-controlled-fan">
-          <div class="project-card-media">
-            <img src="/public/projects/smart-fan.png" alt="Temperature Controlled Smart Fan hardware preview" class="project-card-img" data-fallback-src="/projects/smart-fan.png" onerror="handleProjectImageError(this)" />
-          </div>
+        <article class="project-card" id="temp-controlled-fan">
           <div class="project-card-top">
             <span class="badge badge-neutral">Embedded Automation &amp; Thermal Control</span>
             <span class="badge badge-neutral">COMPLETED BUILD</span>
@@ -6173,14 +6319,10 @@
             <button class="btn btn-primary case-study-trigger" data-project-id="temp-controlled-fan" style="padding: 8px 14px; font-size: 11px;">
               View Case Study ↗
             </button>
-            
             <a href="https://github.com/sarthak1778" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding: 8px 12px; font-size: 11px;">GitHub ↗</a>
           </div>
         </article>
-        <article class="project-card is-featured" id="voice-emotion-recognition">
-          <div class="project-card-media">
-            <img src="/public/projects/voice-emotion.png" alt="Voice Emotion Recognition via MFCC &amp; ML visual preview" class="project-card-img" data-fallback-src="/projects/voice-emotion.png" onerror="handleProjectImageError(this)" />
-          </div>
+        <article class="project-card" id="voice-emotion-recognition">
           <div class="project-card-top">
             <span class="badge badge-neutral">Audio Processing &amp; Machine Learning</span>
             <span class="badge badge-neutral">COMPLETED PROJECT</span>
@@ -6202,14 +6344,10 @@
             <button class="btn btn-primary case-study-trigger" data-project-id="voice-emotion-recognition" style="padding: 8px 14px; font-size: 11px;">
               View Case Study ↗
             </button>
-            
             <a href="https://github.com/sarthak1778" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding: 8px 12px; font-size: 11px;">GitHub ↗</a>
           </div>
         </article>
         <article class="project-card is-featured" id="prakash-jewellers">
-          <div class="project-card-media">
-            <img src="/public/projects/prakash-jewellers.png" alt="Prakash Jewellers Commercial Platform preview" class="project-card-img" data-fallback-src="/projects/prakash-jewellers.png" onerror="handleProjectImageError(this)" />
-          </div>
           <div class="project-card-top">
             <span class="badge badge-neutral">Commercial Web Application</span>
             <span class="badge badge-copper">PRODUCTION</span>
@@ -6220,7 +6358,7 @@
           <p class="project-problem">Live mobile-first website for a family jewellery business, with direct WhatsApp inquiries.</p>
 
           <div class="project-result-box">
-            <strong>Key Result:</strong> Live production commercial platform delivering high-converting mobile experiences with sub-second response times.
+            <strong>Key Result:</strong> Live production commercial storefront deployed on Vercel Edge CDN with mobile-first catalogue browsing and direct WhatsApp inquiries.
           </div>
 
           <div class="project-tech-tags">
@@ -6238,13 +6376,54 @@
       </div>
     </section>
 
+    <!-- 03. Technical Capabilities Section -->
+
+    <section class="section-pad wrap" id="skills">
+      <div class="section-head">
+        <div class="section-eyebrow">03 // Technical Capabilities</div>
+        <h2 class="section-title">Technical Capabilities</h2>
+        <p class="section-desc">
+          Structured across five engineering competency groups, linked directly to completed prototypes and simulations.
+        </p>
+      </div>
+
+      <div class="skills-categories-grid" id="skillsGrid">
+        <!-- Populated from PROFILE_DATA.technicalSkills -->
+      </div>
+
+      <!-- Skills-to-Projects Pipeline Table -->
+      <div class="s2s-section-box" style="margin-top: 36px;">
+        <div class="s2s-head">
+          <div class="section-eyebrow" style="margin-bottom: 4px;">Skill Traceability</div>
+          <h3>Skill → Application → Project Evidence</h3>
+          <p>
+            Direct traceability connecting core engineering skills to practical applications and repositories.
+          </p>
+        </div>
+        <div class="s2s-table-wrap">
+          <table class="s2s-table" id="s2sTable">
+            <thead>
+              <tr>
+                <th>Core Skill Competency</th>
+                <th>Engineering Application</th>
+                <th>Verifiable Project / Evidence</th>
+              </tr>
+            </thead>
+            <tbody id="s2sTableBody">
+              <!-- Populated from PROFILE_DATA.skillsToServices -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
 
-    <!-- 04. GitHub Activity & Repositories Section -->
+
+    <!-- 03B. GitHub Activity & Repositories Section -->
 
     <section class="section-pad wrap" id="github">
       <div class="section-head">
-        <div class="section-eyebrow">05 // Repositories</div>
+        <div class="section-eyebrow">03B // Repositories</div>
         <h2 class="section-title">GitHub Activity &amp; Repositories</h2>
         <p class="section-desc">
           Public codebases, commit activity, and repository metrics from GitHub.
@@ -6265,51 +6444,49 @@
 
       <!-- Public Repositories Cards Grid -->
       <div class="repos-grid" id="reposGrid">
-        <a href="https://github.com/sarthak1778/Portfolio" target="_blank" rel="noopener noreferrer" class="repo-card">
-          <div class="repo-head">
-            <span class="repo-name">Portfolio</span>
-            <span class="badge badge-neutral">HTML/CSS/JS</span>
-          </div>
-          <p class="repo-desc">Electrical &amp; Electronics Engineering portfolio featuring control simulations and
-            embedded IoT telemetry.</p>
-          <div class="repo-footer">
-            <span><span class="repo-lang-dot"></span>Active Portfolio</span>
-            <span>★ Engineering</span>
-          </div>
-        </a>
-        <a href="https://github.com/sarthak1778/DocMind-AI" target="_blank" rel="noopener noreferrer" class="repo-card">
-          <div class="repo-head">
-            <span class="repo-name">DocMind-AI</span>
-            <span class="badge badge-neutral">Python</span>
-          </div>
-          <p class="repo-desc">Document intelligence and context-aware technical extraction pipeline.</p>
-          <div class="repo-footer">
-            <span><span class="repo-lang-dot"></span>AI &amp; Software</span>
-            <span>★ Applied AI</span>
-          </div>
-        </a>
-        <a href="https://github.com/sarthak1778/Colourselector" target="_blank" rel="noopener noreferrer"
-          class="repo-card">
-          <div class="repo-head">
-            <span class="repo-name">Colourselector</span>
-            <span class="badge badge-neutral">TypeScript</span>
-          </div>
-          <p class="repo-desc">Interactive reactive tool for precise web and UI color token manipulation.</p>
-          <div class="repo-footer">
-            <span><span class="repo-lang-dot"></span>Web &amp; Tools</span>
-            <span>★ Interactive</span>
-          </div>
-        </a>
+        <!-- Live populated via /api/activity or loadFallbackTelemetry() -->
+      </div>
+    </section>
+
+    <!-- 04. Experience & Leadership Section -->
+
+    <section class="section-pad wrap" id="experience">
+      <div class="section-head">
+        <div class="section-eyebrow">04 // Experience &amp; Leadership</div>
+        <h2 class="section-title">Experience &amp; Leadership</h2>
+        <p class="section-desc">
+          Technical advocacy, electric vehicle engineering team contributions, and campus/aviation operations coordination.
+        </p>
+      </div>
+
+      <div class="exp-list circuit-timeline-container" id="experienceList">
+        <!-- Populated from PROFILE_DATA.experience -->
+      </div>
+    </section>
+
+    <!-- 05. Education & Credentials Section -->
+
+    <section class="section-pad wrap" id="education">
+      <div class="section-head">
+        <div class="section-eyebrow">05 // Education &amp; Credentials</div>
+        <h2 class="section-title">Education &amp; Academic Record</h2>
+        <p class="section-desc">
+          Electrical &amp; Electronics Engineering coursework, laboratory distinction, and foundational preparation.
+        </p>
+      </div>
+
+      <div id="educationList">
+        <!-- Populated from PROFILE_DATA.education -->
       </div>
     </section>
 
     <section class="section-pad wrap" id="certificates">
       <div id="certifications" style="position: absolute; margin-top: -80px;"></div>
       <div class="section-head">
-        <div class="section-eyebrow">06 // Verified Credentials</div>
+        <div class="section-eyebrow">05B // Verified Credentials</div>
         <h2 class="section-title">Verified Certificates &amp; Credentials</h2>
         <p class="section-desc">
-          Official engineering certifications, skill development programs, national events leadership, and verified credentials with authentic documentation.
+          Engineering certifications, MATLAB/MathWorks training, AI/ML programs, and leadership records with inspection and verification links.
         </p>
       </div>
 
@@ -6331,177 +6508,17 @@
 
       <!-- Certificates Grid -->
       <div class="certs-grid" id="certsGrid">
-        <!-- Rendered dynamically from PROFILE_DATA.certifications with photos -->
+        <!-- Rendered dynamically from PROFILE_DATA.certifications -->
       </div>
     </section>
-
-    <!-- 07 // Achievements & Honors Section -->
-
-    <section class="section-pad wrap" id="experience">
-      <div class="section-head">
-        <div class="section-eyebrow">07 // Experience &amp; Leadership</div>
-        <h2 class="section-title">Experience &amp; Leadership</h2>
-        <p class="section-desc">
-          Technical advocacy, campus event operations coordination, and student engineering involvement.
-        </p>
-      </div>
-
-      <div class="exp-list circuit-timeline-container" id="experienceList">
-
-          <div class="exp-card circuit-timeline-node">
-            <div class="exp-header">
-              <div>
-                <div class="exp-role">Google Student Ambassador 2026</div>
-                <div class="exp-org">Google • Bengaluru, Karnataka, India</div>
-              </div>
-              <div style="text-align: right;">
-                <span class="badge badge-copper">LEADERSHIP</span>
-                <div class="exp-period" style="margin-top: 4px;">May 2026 – Present</div>
-              </div>
-            </div>
-            <p class="exp-desc">Selected campus technical ambassador leading developer enablement initiatives, AI toolchain adoption, and Google Gemini developer workflows.</p>
-            <ul class="exp-highlights">
-              <li>Organized hands-on student workshops demonstrating modern AI workflows, prompt engineering, and developer tooling.</li><li>Created digital instructional content encouraging peer adoption of AI-accelerated programming practices.</li><li>Mentored student engineers on integrating LLM APIs and embeddings into technical projects.</li>
-            </ul>
-          </div>
-          <div class="exp-card circuit-timeline-node">
-            <div class="exp-header">
-              <div>
-                <div class="exp-role">Campus Ambassador</div>
-                <div class="exp-org">Kreo • Bengaluru, Karnataka, India · Remote</div>
-              </div>
-              <div style="text-align: right;">
-                <span class="badge badge-copper">OUTREACH</span>
-                <div class="exp-period" style="margin-top: 4px;">Apr 2026 – Present · 1 yr 1 mo</div>
-              </div>
-            </div>
-            <p class="exp-desc">Representing Kreo across campus communities to drive gaming and creator peripheral awareness and tech engagement.</p>
-            <ul class="exp-highlights">
-              <li>Coordinated student community outreach and product trial sessions for gaming and developer gear.</li><li>Gathered user feedback on hardware ergonomics and communicated feature requests directly to product teams.</li>
-            </ul>
-          </div>
-          <div class="exp-card circuit-timeline-node">
-            <div class="exp-header">
-              <div>
-                <div class="exp-role">Lead Coordinator</div>
-                <div class="exp-org">Susamskriti_mvit • Sir MVIT, Bengaluru</div>
-              </div>
-              <div style="text-align: right;">
-                <span class="badge badge-copper">OPERATIONS</span>
-                <div class="exp-period" style="margin-top: 4px;">Jan 2025 – Present · 1 yr 4 mos</div>
-              </div>
-            </div>
-            <p class="exp-desc">Heading corporate sponsorship outreach, brand partnerships, and operational logistics for major campus festivals and cultural conventions.</p>
-            <ul class="exp-highlights">
-              <li>Negotiated sponsorship partnerships with external brands to fund college festival operations.</li><li>Coordinated event execution, stage timelines, and delegate logistics across large-scale campus events.</li><li>Managed cross-functional student teams overseeing hospitality, publicity, and stage coordination.</li>
-            </ul>
-          </div>
-          <div class="exp-card circuit-timeline-node">
-            <div class="exp-header">
-              <div>
-                <div class="exp-role">Administrative Assistant</div>
-                <div class="exp-org">MVIT Quillz - The Literary Club • Sir MVIT, Bengaluru</div>
-              </div>
-              <div style="text-align: right;">
-                <span class="badge badge-copper">ADMINISTRATION</span>
-                <div class="exp-period" style="margin-top: 4px;">Aug 2024 – Present · 1 yr 9 mos</div>
-              </div>
-            </div>
-            <p class="exp-desc">Managing administrative records, communication schedules, and debate competition logistics for the college literary society.</p>
-            <ul class="exp-highlights">
-              <li>Coordinated inter-college literary debates, writing workshops, and documentation records.</li><li>Handled official correspondence, club member rosters, and activity schedules.</li>
-            </ul>
-          </div>
-          <div class="exp-card circuit-timeline-node">
-            <div class="exp-header">
-              <div>
-                <div class="exp-role">Technical Team Member</div>
-                <div class="exp-org">Team Electrimo • Sir MVIT, Bengaluru</div>
-              </div>
-              <div style="text-align: right;">
-                <span class="badge badge-copper">ENGINEERING</span>
-                <div class="exp-period" style="margin-top: 4px;">2024 – Present</div>
-              </div>
-            </div>
-            <p class="exp-desc">Contributing to electrical and powertrain activities within the college electric kart racing and EV development team.</p>
-            <ul class="exp-highlights">
-              <li>Involved in electrical sub-system assessments, battery monitoring considerations, and motor drive discussions.</li><li>Collaborated with interdisciplinary engineering students on vehicle safety interlocks and wiring harness layout.</li><li>Gained direct exposure to electric powertrain components, high-current switching, and EV regulations.</li>
-            </ul>
-          </div>
-          <div class="exp-card circuit-timeline-node">
-            <div class="exp-header">
-              <div>
-                <div class="exp-role">Operations Volunteer</div>
-                <div class="exp-org">Aero India 2025 • Yelahanka Air Force Station, Bengaluru</div>
-              </div>
-              <div style="text-align: right;">
-                <span class="badge badge-copper">SCALE OPERATIONS</span>
-                <div class="exp-period" style="margin-top: 4px;">Feb 2025</div>
-              </div>
-            </div>
-            <p class="exp-desc">Selected volunteer coordinating ground operations and delegate logistics at Asia&#39;s premier aerospace exposition.</p>
-            <ul class="exp-highlights">
-              <li>Assisted in crowd management, delegate routing, and logistics for international visitors.</li><li>Maintained calm, reliable protocol adherence in a high-security, mission-critical international aviation environment.</li><li>Recognized by event coordinators for dependability and swift problem resolution under pressure.</li>
-            </ul>
-          </div>
-      </div>
-    </section>
-
-    <!-- Education Section -->
-
-    <section class="section-pad wrap" id="education">
-      <div class="section-head">
-        <div class="section-eyebrow">08 // Academic Foundations</div>
-        <h2 class="section-title">Education &amp; Foundations</h2>
-        <p class="section-desc">
-          Rigorous engineering coursework, laboratory distinction, and foundational scientific preparation.
-        </p>
-      </div>
-
-      <div id="educationList">
-
-          <div class="edu-card">
-            <div class="edu-degree">Bachelor of Engineering (B.E.) — Electrical &amp; Electronics Engineering</div>
-            <div class="edu-inst">Sir M Visvesvaraya Institute of Technology, Bengaluru</div>
-            <div class="edu-meta">
-              <span>Score: <strong style="color: var(--teal);">8.11 CGPA</strong></span>
-              <span>•</span>
-              <span>Period: 2023 – 2027 (Expected Graduation)</span>
-            </div>
-            <p class="edu-details">Comprehensive coursework in Control Systems, Power Electronics, Microcontrollers &amp; Embedded Systems, Signals &amp; Systems, Electrical Machinery, Power Transmission, and Circuit Analysis. Active hands-on hardware laboratory experimentation.</p>
-          </div>
-          <div class="edu-card">
-            <div class="edu-degree">Class 12th (Senior Secondary — CBSE)</div>
-            <div class="edu-inst">Delhi Public School, Bokaro</div>
-            <div class="edu-meta">
-              <span>Score: <strong style="color: var(--teal);">85%</strong></span>
-              <span>•</span>
-              <span>Period: 2021 – 2023</span>
-            </div>
-            <p class="edu-details">Physics, Chemistry, Mathematics, and Computer Science.</p>
-          </div>
-          <div class="edu-card">
-            <div class="edu-degree">Class 10th (Secondary — CBSE)</div>
-            <div class="edu-inst">DAV Public School, Tenughat</div>
-            <div class="edu-meta">
-              <span>Score: <strong style="color: var(--teal);">89.6%</strong></span>
-              <span>•</span>
-              <span>Period: 2021</span>
-            </div>
-            <p class="edu-details">Foundational science and mathematics distinction.</p>
-          </div>
-      </div>
-    </section>
-
-    <!-- 06 // Verified Certificates & Credentials Section -->
 
     <section class="section-pad wrap" id="recognition">
       <div id="achievements" style="position: absolute; margin-top: -80px;"></div>
       <div class="section-head">
-        <div class="section-eyebrow">09 // Recognition &amp; Honors</div>
+        <div class="section-eyebrow">05C // Recognition &amp; Milestones</div>
         <h2 class="section-title">Key Achievements &amp; Honors</h2>
         <p class="section-desc">
-          Academic performance milestones, leadership roles, and competitive recognitions.
+          Academic milestones, ambassador selection, and operations recognition.
         </p>
       </div>
 
@@ -6510,14 +6527,14 @@
       </div>
     </section>
 
-    <!-- Creative Work & Photography Section -->
+    <!-- 06. Beyond Engineering — Creative Photography -->
 
     <section class="section-pad wrap" id="creative-photography">
       <div class="section-head">
-        <div class="section-eyebrow">10 // Visual Storytelling</div>
-        <h2 class="section-title">Nature &amp; Macro Photography</h2>
+        <div class="section-eyebrow">06 // Beyond Engineering</div>
+        <h2 class="section-title">Beyond Engineering — Nature &amp; Macro Photography</h2>
         <p class="section-desc">
-          Personal photography focused on nature, macro details, and visual composition.
+          Outside firmware and circuit analysis, I run an observational nature and macro photography journal at @_nature_156.
         </p>
       </div>
 
@@ -6575,82 +6592,54 @@
         </div>
 
         <div class="compact-photo-footer">
-          <span>Dedicated photography portfolio at <a href="https://www.instagram.com/_nature_156/" target="_blank"
+          <span>Dedicated photography journal at <a href="https://www.instagram.com/_nature_156/" target="_blank"
               rel="noopener noreferrer" style="color: var(--copper); font-weight: 600;">@_nature_156</a></span>
           <span style="color: var(--text-faint);">•</span>
-          <span>Campus &amp; student updates at <a
+          <span>Personal updates at <a
               href="https://www.instagram.com/sarthakchoudhary_21/"
               target="_blank" rel="noopener noreferrer" style="color: var(--text-dim);">@sarthakchoudhary_21</a></span>
         </div>
       </div>
     </section>
 
-    <!-- 08. Work With Me Section -->
+    <!-- 06B. Collaboration & Availability -->
 
     <section class="section-pad wrap" id="work-with-me">
       <div class="section-head">
-        <div class="section-eyebrow">12 // Collaboration</div>
+        <div class="section-eyebrow">06B // Collaboration</div>
         <h2 class="section-title">Work With Me</h2>
         <p class="section-desc">
-          Available for engineering internships, technical roles, and hands-on hardware/software development.
+          Available for 2027 batch engineering internships, entry-level roles, and hands-on embedded/control collaborations.
         </p>
       </div>
 
       <div class="work-with-me-card">
-        <div style="max-width: 720px; margin-bottom: 24px;">
-          <h3 style="font-family: var(--font-display); font-size: 1.35rem; color: var(--text); margin: 0 0 8px;">
-            Positioned for Technical &amp; Creative Collaboration
-          </h3>
-          <p style="font-size: 14.5px; color: var(--text-dim); line-height: 1.6; margin: 0;">
-            Bringing disciplined engineering execution, hands-on hardware laboratory experience, simulation modeling,
-            and digital creative capabilities to purposeful initiatives.
-          </p>
-        </div>
-
-        <!-- Areas of Collaboration -->
-        <div class="work-with-me-grid">
-          <div class="collab-pill-item"><span class="collab-dot"></span><span>Engineering Prototype Collaboration</span>
-          </div>
-          <div class="collab-pill-item"><span class="collab-dot"></span><span>IoT Projects</span></div>
-          <div class="collab-pill-item"><span class="collab-dot"></span><span>Embedded Systems Projects</span></div>
-          <div class="collab-pill-item"><span class="collab-dot"></span><span>MATLAB &amp; Simulink Projects</span>
-          </div>
-          <div class="collab-pill-item"><span class="collab-dot"></span><span>Control System Modelling</span></div>
-          <div class="collab-pill-item"><span class="collab-dot"></span><span>Python &amp; AI Prototypes</span></div>
-          <div class="collab-pill-item"><span class="collab-dot"></span><span>Portfolio and Technical Web
-              Development</span></div>
-          <div class="collab-pill-item"><span class="collab-dot"></span><span>Digital Content Projects</span></div>
-          <div class="collab-pill-item"><span class="collab-dot"></span><span>Photography and Visual Content
-              Collaboration</span></div>
-        </div>
-
-        <!-- Clear Action Paths -->
-        <div class="work-action-paths">
+        <div class="work-action-paths" style="padding-top: 0; border-top: none;">
           <div class="action-path-box">
             <div class="action-path-lbl">Engineering &amp; IoT Prototyping</div>
             <p style="font-size: 12.5px; color: var(--text-dim); margin: 0; line-height: 1.5;">
-              Hardware prototypes, sensor integration, MATLAB simulations, and firmware development.
+              Embedded C++ firmware, Arduino/ESP8266 sensing hardware, and MATLAB/Simulink control modeling.
             </p>
-            <a href="mailto:sarthakchoudhary1778@gmail.com?subject=Project%20Discussion:%20Engineering%20Services"
+            <a href="mailto:sarthakchoudhary1778@gmail.com?subject=Project%20Discussion:%20Engineering%20Internships"
               class="btn btn-primary" style="font-size: 11px; justify-content: center;">
-              Discuss a Technical Project ↗
+              Discuss Engineering Role ↗
             </a>
           </div>
 
           <div class="action-path-box">
             <div class="action-path-lbl">Web &amp; Technical Showcases</div>
             <p style="font-size: 12.5px; color: var(--text-dim); margin: 0; line-height: 1.5;">
-              Clean, ultra-fast personal portfolios, project documentation sites, and web applications.
+              Mobile-first static web platforms, documentation portals, and cloud-hosted utilities.
             </p>
             <a href="#projects" class="btn btn-secondary" style="font-size: 11px; justify-content: center;">
-              View My Development Work ↓
+              View Selected Work ↓
             </a>
           </div>
 
           <div class="action-path-box">
             <div class="action-path-lbl">Photography &amp; Visual Media</div>
             <p style="font-size: 12.5px; color: var(--text-dim); margin: 0; line-height: 1.5;">
-              Nature visual storytelling, digital content creation, and AI-assisted multimedia workflows.
+              Nature visual storytelling, campus workshops, and technical documentation visuals.
             </p>
             <a href="https://www.instagram.com/_nature_156/" target="_blank" rel="noopener noreferrer"
               class="btn btn-secondary" style="font-size: 11px; justify-content: center;">
@@ -6661,16 +6650,16 @@
       </div>
     </section>
 
-    <!-- 08b. Frequently Asked Questions (FAQ) Section -->
+    <!-- 06C. Frequently Asked Questions (FAQ) Section -->
 
     <section class="section-pad wrap" id="faq">
       <div style="text-align: center; max-width: 680px; margin: 0 auto 36px;">
-        <div class="section-eyebrow" style="margin-bottom: 8px;">13 // Frequently Asked Questions</div>
+        <div class="section-eyebrow" style="margin-bottom: 8px;">06C // FAQ</div>
         <h2 style="font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 700; margin: 0 0 10px; color: var(--text);">
           Frequently Asked Questions
         </h2>
         <p style="font-size: 15px; color: var(--text-dim); margin: 0 auto; line-height: 1.6;">
-          Key technical questions regarding my engineering focus, embedded systems projects, motor control simulations, and internship availability.
+          Direct answers regarding role availability, technical background, and project demonstrations.
         </p>
       </div>
 
@@ -6689,74 +6678,50 @@
 
         <div class="faq-item">
           <button type="button" class="faq-question-btn" aria-expanded="false">
-            <span>What is my technical background in Embedded Systems &amp; IoT?</span>
+            <span>What is my academic and hands-on embedded background?</span>
             <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="faq-answer">
             <div class="faq-answer-inner">
-              I hold an 8.11 CGPA in Electrical &amp; Electronics Engineering at Sir MVIT (Expected Graduation: 2027). My hands-on embedded work includes C/C++ firmware development on ESP8266, ESP32, and Arduino microcontrollers, hardware sensor interfacing (capacitive soil moisture, DS18B20 temperature, current sensors, relays), low-power wireless telemetry, HTTP cloud logging, and hardware circuit integration.
+              I hold an 8.11 CGPA in Electrical &amp; Electronics Engineering at Sir MVIT (Expected Graduation: 2027). My hands-on embedded work includes C/C++ firmware on Arduino, ESP8266, and ESP32 microcontrollers, hardware sensor interfacing (capacitive soil moisture, DHT11, ultrasonic HC-SR04, relays, OLED/I2C LCD), and HTTP cloud telemetry.
             </div>
           </div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-question-btn" aria-expanded="false">
-            <span>Can I demonstrate PMSM motor control simulations in MATLAB/Simulink?</span>
+            <span>Can I walk through the completed PMSM motor control simulation in interviews?</span>
             <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="faq-answer">
             <div class="faq-answer-inner">
-              Yes. My flagship engineering project is a <strong>Hybrid ANN-PID Permanent Magnet Synchronous Motor (PMSM) Speed Control Simulation</strong> developed in MATLAB/Simulink. It implements Field Oriented Control (FOC) with Clarke/Park vector transforms, SVPWM inverter gating, and dynamic neural network gain adaptation that mitigates torque ripple and maintains speed tracking under variable mechanical loads.
+              Yes. My completed final-year major project is a <strong>Hybrid ANN-PID PMSM Speed Control Simulation</strong> in MATLAB/Simulink implementing Field Oriented Control (FOC), SVPWM inverter gating, and adaptive neural PID tuning, where rotor speed rises smoothly to reference and electromagnetic torque peaks around 80 N-m at start-up before holding steady.
             </div>
           </div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-question-btn" aria-expanded="false">
-            <span>What sets my engineering and development workflow apart?</span>
+            <span>How fast do I respond and how can recruiters reach me?</span>
             <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="faq-answer">
             <div class="faq-answer-inner">
-              I bridge theoretical mathematical modeling and real-world physical implementation. As a Google Student Ambassador 2026, I incorporate AI-accelerated workflows for code verification, technical documentation, and rapid prototyping. In addition, my nature photography background equips me with high visual standards and storytelling skills for clear technical presentations.
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question-btn" aria-expanded="false">
-            <span>Am I available for technical project consultations or freelance collaboration?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              Yes, I accept selective technical consultations and student/startup prototype collaborations involving IoT proof-of-concepts, microcontroller sensor telemetry, MATLAB/Simulink electrical modeling, and technical portfolio development.
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question-btn" aria-expanded="false">
-            <span>How fast do I respond and how can recruiters get in touch with me?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              I typically reply within 12–24 hours. The fastest communication channels are direct phone / WhatsApp at <a href="tel:+919341664156" style="color:var(--copper); font-weight:600;">+91 93416 64156</a>, direct email at <a href="mailto:sarthakchoudhary1778@gmail.com" style="color:var(--copper); font-weight:600;">sarthakchoudhary1778@gmail.com</a>, or via the inquiry form below.
+              I typically reply within 12–24 hours via phone / WhatsApp at <a href="tel:+919341664156" style="color:var(--copper); font-weight:600;">+91 93416 64156</a>, email at <a href="mailto:sarthakchoudhary1778@gmail.com" style="color:var(--copper); font-weight:600;">sarthakchoudhary1778@gmail.com</a>, or the Formspree inquiry form below.
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 09. Contact Section -->
+    <!-- 07. Contact Section -->
 
     <section class="section-pad wrap" id="contact">
       <div class="contact-card">
-        <div class="section-eyebrow" style="margin-bottom: 8px;">14 // Get in Touch</div>
+        <div class="section-eyebrow" style="margin-bottom: 8px;">07 // Contact</div>
         <h2
           style="font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 700; margin: 0 0 10px; color: var(--text);">
-          Let's Build Something
+          Let's Build Something Meaningful.
         </h2>
         <p style="font-size: 15px; color: var(--text-dim); max-width: 580px; margin: 0 auto; line-height: 1.6;">
           Open to engineering internships, embedded systems roles, IoT architectures, control systems simulations, and
@@ -6925,7 +6890,7 @@
         <button type="button" class="btn btn-ghost btn-share-portfolio" style="padding: 4px 10px; font-size: 11px;">
           🔗 Share
         </button>
-        <a href="#cookies" id="footerCookieSettings" style="color: var(--text-faint); text-decoration: underline; font-size: 11.5px;">Cookie Preferences</a>
+        <a href="#cookieBanner" id="footerCookieSettings" style="color: var(--text-faint); text-decoration: underline; font-size: 11.5px;">Cookie Preferences</a>
       </div>
     </div>
   </footer>
@@ -6988,7 +6953,7 @@
 
         <!-- Media Wrap -->
         <div class="cert-media-wrap" id="certMediaWrap">
-          <img src="" alt="" id="certModalImage" class="cert-modal-img" />
+          <img alt="Certificate image preview" id="certModalImage" class="cert-modal-img" style="display:none;" />
           <div id="certModalPlaceholder" class="cert-modal-placeholder-view" style="display:none;"></div>
         </div>
 
@@ -7030,7 +6995,7 @@
 
   <!-- 20. Floating Contact Button & Quick Actions Menu -->
   <div class="floating-contact-wrap" id="floatingContactWrap">
-    <div class="floating-contact-menu" id="floatingContactMenu" aria-hidden="true">
+    <div class="floating-contact-menu" id="floatingContactMenu" aria-hidden="true" inert>
       <div class="floating-menu-header">
         <span>Connect &bull; Quick Actions</span>
       </div>
@@ -7163,13 +7128,20 @@
     function initTheme() {
       const themeToggleBtn = document.getElementById('themeToggleBtn');
       const themeIcon = document.getElementById('themeIcon');
+      const themeMeta = document.getElementById('themeColorMeta');
 
-      function updateIcon(isDark) {
+      function updateThemeUI(isDark) {
         if (themeIcon) themeIcon.textContent = isDark ? '☀' : '☾';
+        if (themeMeta) themeMeta.setAttribute('content', isDark ? '#0B132B' : '#F2F0E9');
+        if (themeToggleBtn) {
+          themeToggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light editorial theme' : 'Switch to dark navy theme');
+          themeToggleBtn.title = isDark ? 'Switch to Light Editorial Theme' : 'Switch to Dark Navy Theme';
+        }
       }
 
-      const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
-      updateIcon(currentTheme === 'dark');
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+      updateThemeUI(currentTheme === 'dark');
 
       if (themeToggleBtn) {
         themeToggleBtn.addEventListener('click', () => {
@@ -7177,8 +7149,8 @@
           const nextTheme = isDark ? 'light' : 'dark';
           document.documentElement.setAttribute('data-theme', nextTheme);
           document.documentElement.style.colorScheme = nextTheme;
-          localStorage.setItem('sarthak_portfolio_theme', nextTheme);
-          updateIcon(nextTheme === 'dark');
+          try { localStorage.setItem('sarthak_portfolio_theme', nextTheme); } catch (e) { }
+          updateThemeUI(nextTheme === 'dark');
         });
       }
     }
@@ -7267,16 +7239,16 @@
         'hero': '#hero',
         'overview': '#about',
         'about': '#about',
-        'skills': '#about',
         'projects': '#projects',
         'pmsm-major': '#projects',
+        'skills': '#projects',
         'github': '#projects',
         'experience': '#experience',
-        'education': '#experience',
+        'education': '#certificates',
         'certificates': '#certificates',
         'certifications': '#certificates',
         'recognition': '#certificates',
-        'creative-photography': '#experience',
+        'creative-photography': '#certificates',
         'work-with-me': '#contact',
         'faq': '#contact',
         'contact': '#contact'
@@ -7685,8 +7657,8 @@
 
         certEl.innerHTML = activeFilterCertificates.map(c => `
           <article class="cert-card" data-category="${escapeHtml(c.categoryFilter || 'all')}" data-cert-id="${escapeHtml(c.id)}">
-            <div class="cert-thumb-container" onclick="openCertLightbox('${escapeHtml(c.id)}')" role="button" tabindex="0" aria-label="Inspect certificate ${escapeHtml(c.title)}" onkeydown="if(event.key==='Enter'||event.key===' ')openCertLightbox('${escapeHtml(c.id)}')">
-              ${c.image ? `
+            ${c.image ? `
+              <div class="cert-thumb-container" onclick="openCertLightbox('${escapeHtml(c.id)}')" role="button" tabindex="0" aria-label="Inspect certificate ${escapeHtml(c.title)}" onkeydown="if(event.key==='Enter'||event.key===' ')openCertLightbox('${escapeHtml(c.id)}')">
                 <img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.title)}" class="cert-thumb-img" loading="lazy" />
                 <div class="cert-thumb-overlay">
                   <span class="cert-zoom-btn">
@@ -7694,22 +7666,14 @@
                     Inspect Photo
                   </span>
                 </div>
-              ` : `
-                <div class="cert-thumb-placeholder">
-                  <div class="cert-placeholder-icon">
-                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
-                  </div>
-                  <span class="cert-placeholder-tag">${escapeHtml(c.source || 'Credential')}</span>
-                  <div class="cert-thumb-overlay">
-                    <span class="cert-zoom-btn">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                      View Details
-                    </span>
-                  </div>
-                </div>
-              `}
-              <div class="cert-category-badge">${escapeHtml(c.category || 'Credential')}</div>
-            </div>
+                <div class="cert-category-badge">${escapeHtml(c.category || 'Credential')}</div>
+              </div>
+            ` : `
+              <div class="cert-text-thumb-banner">
+                <span class="badge badge-teal">${escapeHtml(c.source || 'Verified Credential')}</span>
+                <span class="badge badge-neutral">${escapeHtml(c.category || 'Credential')}</span>
+              </div>
+            `}
 
             <div class="cert-card-body">
               <div class="cert-header-meta">
@@ -7766,6 +7730,8 @@
       renderCertificates('all');
 
       // Lightbox Modal Functions
+      let lastCertFocusEl = null;
+
       window.openCertLightbox = function (id) {
         const index = activeFilterCertificates.findIndex(c => c.id === id);
         if (index !== -1) {
@@ -7779,6 +7745,7 @@
             currentCertIndex = 0;
           }
         }
+        lastCertFocusEl = document.activeElement;
         updateModalDisplay();
         const modal = document.getElementById('certLightboxModal');
         if (modal) {
@@ -7786,16 +7753,24 @@
           modal.removeAttribute('inert');
           modal.setAttribute('aria-hidden', 'false');
           document.body.style.overflow = 'hidden';
+          const closeBtn = document.getElementById('certModalCloseBtn');
+          if (closeBtn) closeBtn.focus();
         }
       };
 
       window.closeCertLightbox = function () {
         const modal = document.getElementById('certLightboxModal');
         if (modal) {
+          if (document.activeElement && modal.contains(document.activeElement)) {
+            document.activeElement.blur();
+          }
           modal.classList.remove('open');
           modal.setAttribute('inert', '');
           modal.setAttribute('aria-hidden', 'true');
           document.body.style.overflow = '';
+          if (lastCertFocusEl && typeof lastCertFocusEl.focus === 'function') {
+            lastCertFocusEl.focus();
+          }
         }
       };
 
@@ -7847,7 +7822,10 @@
             downloadBtn.textContent = 'View Original Photo ↗';
           }
         } else {
-          if (imgEl) imgEl.style.display = 'none';
+          if (imgEl) {
+            imgEl.style.display = 'none';
+            imgEl.removeAttribute('src');
+          }
           if (placeholderEl) {
             placeholderEl.style.display = 'block';
             placeholderEl.innerHTML = `
@@ -7913,11 +7891,14 @@
         items = items.filter(p => p.category.toLowerCase().includes('commercial') || p.category.toLowerCase().includes('web'));
       }
 
-      projectsEl.innerHTML = items.map(p => `
+      projectsEl.innerHTML = items.map(p => {
+        const canShowMedia = window.canRenderProjectImg ? window.canRenderProjectImg(p.image, p.imageFallback) : Boolean(p.image);
+        const mediaSrc = window.resolveProjectImgSrc ? window.resolveProjectImgSrc(p.image, p.imageFallback) : p.image;
+        return `
         <article class="project-card ${p.featured ? 'is-featured' : ''}" id="${escapeHtml(p.id)}">
-          ${p.image ? `
+          ${canShowMedia && mediaSrc ? `
             <div class="project-card-media">
-              <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)} visual preview" class="project-card-img" ${p.imageFallback ? `data-fallback-src="${escapeHtml(p.imageFallback)}"` : ''} onerror="handleProjectImageError(this)" />
+              <img src="${escapeHtml(mediaSrc)}" alt="${escapeHtml(p.title)} visual preview" class="project-card-img" ${p.imageFallback && mediaSrc !== p.imageFallback ? `data-fallback-src="${escapeHtml(p.imageFallback)}"` : ''} onerror="handleProjectImageError(this)" />
             </div>
           ` : ''}
           <div class="project-card-top">
@@ -7945,7 +7926,7 @@
             ${p.githubUrl ? `<a href="${escapeHtml(p.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding: 8px 12px; font-size: 11px;">GitHub ↗</a>` : ''}
           </div>
         </article>
-      `).join('');
+      `; }).join('');
 
       // Attach case study modal click triggers
       document.querySelectorAll('.case-study-trigger').forEach(btn => {
@@ -7991,7 +7972,16 @@
       if (subtitleEl) subtitleEl.textContent = project.subtitle || project.scope;
       if (badgeEl) badgeEl.textContent = project.status;
 
+      const canShowModalMedia = window.canRenderProjectImg ? window.canRenderProjectImg(project.image, project.imageFallback) : Boolean(project.image);
+      const modalMediaSrc = window.resolveProjectImgSrc ? window.resolveProjectImgSrc(project.image, project.imageFallback) : project.image;
+
       bodyEl.innerHTML = `
+        ${canShowModalMedia && modalMediaSrc ? `
+          <div class="modal-media-wrap">
+            <img src="${escapeHtml(modalMediaSrc)}" alt="${escapeHtml(project.title)} preview" class="modal-media-img" ${project.imageFallback && modalMediaSrc !== project.imageFallback ? `data-fallback-src="${escapeHtml(project.imageFallback)}"` : ''} onerror="handleProjectImageError(this)" />
+          </div>
+        ` : ''}
+
         <div class="modal-spec-grid">
           <div class="modal-spec-item">
             <span class="modal-spec-lbl">Category</span>
@@ -8007,61 +7997,76 @@
           </div>
         </div>
 
-        <div class="modal-section-h3">1. Problem Statement</div>
+        ${project.overview ? `
+          <div class="modal-section-h3">1. Overview</div>
+          <p class="modal-text">${escapeHtml(project.overview)}</p>
+        ` : ''}
+
+        <div class="modal-section-h3">2. Problem Statement</div>
         <p class="modal-text">${escapeHtml(project.problem)}</p>
 
-        <div class="modal-section-h3">2. System Architecture &amp; Signal Flow</div>
-        <div style="background: var(--surface-2); padding: 12px 16px; border-radius: 6px; font-family: var(--font-mono); font-size: 12px; color: var(--teal); margin-bottom: 14px; border: 1px solid var(--border);">
-          ${escapeHtml(project.architectureFlow || 'Sensor Input → Microcontroller Processing → Closed-Loop Actuation')}
-        </div>
-        <p class="modal-text">${escapeHtml(project.solution)}</p>
-
-        ${project.hardware ? `
-          <div class="modal-section-h3">3. Hardware &amp; Physical Silicon</div>
-          <p class="modal-text">${escapeHtml(project.hardware)}</p>
-        ` : ''}
-
-        ${project.software ? `
-          <div class="modal-section-h3">4. Software, Libraries &amp; Simulation Environment</div>
-          <p class="modal-text">${escapeHtml(project.software)}</p>
-        ` : ''}
-
         ${Array.isArray(project.objectives) && project.objectives.length ? `
-          <div class="modal-section-h3">5. Functional Engineering Objectives</div>
+          <div class="modal-section-h3">3. Engineering Objectives</div>
           <ul class="modal-list">
             ${project.objectives.map(o => `<li>${escapeHtml(o)}</li>`).join('')}
           </ul>
         ` : ''}
 
-        ${project.methodology ? `
-          <div class="modal-section-h3">6. Implementation &amp; Methodology</div>
-          <p class="modal-text">${escapeHtml(project.methodology)}</p>
+        <div class="modal-section-h3">4. System Architecture &amp; Signal Flow</div>
+        <div style="background: var(--surface-2); padding: 12px 16px; border-radius: 6px; font-family: var(--font-mono); font-size: 12px; color: var(--teal); margin-bottom: 14px; border: 1px solid var(--border);">
+          ${escapeHtml(project.architectureFlow || 'Sensor Input → Microcontroller Processing → Closed-Loop Actuation')}
+        </div>
+        <p class="modal-text">${escapeHtml(project.solution)}</p>
+
+        <div class="modal-section-h3">5. Technology Stack</div>
+        ${project.hardware ? `<p class="modal-text"><strong>Hardware / Target Stage:</strong> ${escapeHtml(project.hardware)}</p>` : ''}
+        ${project.software ? `<p class="modal-text"><strong>Software &amp; Simulation Stack:</strong> ${escapeHtml(project.software)}</p>` : ''}
+        ${Array.isArray(project.technologies) && project.technologies.length ? `
+          <div class="tech-pill-list" style="margin-bottom: 14px;">
+            ${project.technologies.map(t => `<span class="tech-pill">${escapeHtml(t)}</span>`).join('')}
+          </div>
+        ` : ''}
+
+        ${(project.methodology || project.implementation) ? `
+          <div class="modal-section-h3">6. Implementation Methodology</div>
+          ${project.methodology ? `<p class="modal-text">${escapeHtml(project.methodology)}</p>` : ''}
+          ${project.implementation ? `<p class="modal-text">${escapeHtml(project.implementation)}</p>` : ''}
+        ` : ''}
+
+        ${project.individualContribution ? `
+          <div class="modal-section-h3">7. Individual Contribution</div>
+          <p class="modal-text">${escapeHtml(project.individualContribution)}</p>
         ` : ''}
 
         ${Array.isArray(project.challenges) && project.challenges.length ? `
-          <div class="modal-section-h3">7. Engineering Challenges &amp; Solutions</div>
+          <div class="modal-section-h3">8. Technical Challenges &amp; Solutions Implemented</div>
           <ul class="modal-list">
             ${project.challenges.map((c, i) => `
               <li>
                 <strong>Challenge:</strong> ${escapeHtml(c)}<br>
-                <span style="color: var(--teal);"><strong>Solution:</strong> ${escapeHtml(project.solutions?.[i] || 'Engineered circuit/algorithmic countermeasure.')}</span>
+                <span style="color: var(--teal);"><strong>Solution Implemented:</strong> ${escapeHtml(project.solutions?.[i] || 'Engineered circuit/algorithmic countermeasure.')}</span>
               </li>
             `).join('')}
           </ul>
         ` : ''}
 
-        <div class="modal-section-h3">8. Verified Results</div>
-        <p class="modal-text" style="color: var(--text); background: var(--surface-2); padding: 10px 14px; border-radius: 4px; border-left: 3px solid var(--teal);">
+        <div class="modal-section-h3">9. Results &amp; Validation</div>
+        <p class="modal-text" style="color: var(--text); background: var(--surface-2); padding: 12px 16px; border-radius: 4px; border-left: 3px solid var(--copper-line);">
           ${escapeHtml(project.results)}
         </p>
 
+        ${project.limitations ? `
+          <div class="modal-section-h3">10. Limitations &amp; Scope Boundaries</div>
+          <p class="modal-text">${escapeHtml(project.limitations)}</p>
+        ` : ''}
+
         ${project.learnings ? `
-          <div class="modal-section-h3">9. Technical Learnings</div>
+          <div class="modal-section-h3">11. Technical Learnings</div>
           <p class="modal-text">${escapeHtml(project.learnings)}</p>
         ` : ''}
 
         ${project.futureRoadmap ? `
-          <div class="modal-section-h3">10. Future Roadmap</div>
+          <div class="modal-section-h3">12. Future Improvements</div>
           <p class="modal-text">${escapeHtml(project.futureRoadmap)}</p>
         ` : ''}
       `;
@@ -8299,7 +8304,7 @@
       }).join('') : '';
 
       sheet.innerHTML = `
-        <h1>${escapeHtml(personal.name)}</h1>
+        <div class="r-name">${escapeHtml(personal.name)}</div>
         <p class="r-contact">
           ${contactParts.map(escapeHtml).join(' &nbsp;|&nbsp; ')}
         </p>
@@ -8387,11 +8392,12 @@
     }
 
     // ---------- Standout Micro-Interactions ----------
-    // 1. Mouse Spotlight Tracker
+    // 1. Mouse Spotlight Tracker (Active in Dark Theme)
     function initSpotlightCards() {
       const cards = document.querySelectorAll('.spotlight-card, .project-card, .overview-card, .exp-card, .edu-card, .cert-card, .service-card, .about-card, .dimension-card, .stat-ring-card');
       cards.forEach(card => {
         card.addEventListener('mousemove', e => {
+          if (document.documentElement.getAttribute('data-theme') !== 'dark') return;
           const rect = card.getBoundingClientRect();
           const x = e.clientX - rect.left;
           const y = e.clientY - rect.top;
@@ -8405,11 +8411,15 @@
       });
     }
 
-    // 2. 3D Tilt for Hero Telemetry Card
+    // 2. 3D Tilt for Hero Profile Card (Disabled in Editorial Light Theme)
     function init3DCardTilt() {
       const card = document.querySelector('.hero-card-telemetry');
-      if (!card) return;
+      if (!card || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       card.addEventListener('mousemove', e => {
+        if (document.documentElement.getAttribute('data-theme') !== 'dark') {
+          card.style.transform = '';
+          return;
+        }
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
@@ -8420,7 +8430,7 @@
         card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
       });
       card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        card.style.transform = '';
       });
     }
 
