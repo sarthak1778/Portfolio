@@ -58,30 +58,45 @@ const server = http.createServer(async (req, res) => {
     safePath = '/sync.html';
   }
 
-  const filePath = path.join(PUBLIC_DIR, safePath);
+  const rootFilePath = path.join(PUBLIC_DIR, safePath);
+  const publicFilePath = path.join(PUBLIC_DIR, 'public', safePath);
 
-  fs.stat(filePath, (err, stats) => {
-    if (err || !stats.isFile()) {
-      const notFoundPath = path.join(PUBLIC_DIR, '404.html');
-      if (fs.existsSync(notFoundPath)) {
-        res.statusCode = 404;
-        res.setHeader('Content-Type', 'text/html; charset=utf-8');
-        fs.createReadStream(notFoundPath).pipe(res);
-      } else {
-        res.statusCode = 404;
-        res.setHeader('Content-Type', 'text/plain');
-        res.end('404 Not Found');
+  const resolveStaticFile = () => {
+    try {
+      if (fs.existsSync(rootFilePath) && fs.statSync(rootFilePath).isFile()) {
+        return rootFilePath;
       }
-      return;
+      if (fs.existsSync(publicFilePath) && fs.statSync(publicFilePath).isFile()) {
+        return publicFilePath;
+      }
+    } catch (_) {
+      return null;
     }
+    return null;
+  };
 
-    const ext = path.extname(filePath).toLowerCase();
-    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+  const filePath = resolveStaticFile();
 
-    res.statusCode = 200;
-    res.setHeader('Content-Type', contentType);
-    fs.createReadStream(filePath).pipe(res);
-  });
+  if (!filePath) {
+    const notFoundPath = path.join(PUBLIC_DIR, '404.html');
+    if (fs.existsSync(notFoundPath)) {
+      res.statusCode = 404;
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      fs.createReadStream(notFoundPath).pipe(res);
+    } else {
+      res.statusCode = 404;
+      res.setHeader('Content-Type', 'text/plain');
+      res.end('404 Not Found');
+    }
+    return;
+  }
+
+  const ext = path.extname(filePath).toLowerCase();
+  const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+
+  res.statusCode = 200;
+  res.setHeader('Content-Type', contentType);
+  fs.createReadStream(filePath).pipe(res);
 });
 
 server.listen(PORT, () => {

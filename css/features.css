@@ -961,7 +961,7 @@
 
   /* Print CV Header at top of page */
   body::before {
-    content: "Sarthak Choudhary | Electrical & Electronics Engineer | B.E. (8.39 CGPA) | Bengaluru, India\A Email: sarthakchoudhary1778@gmail.com | Phone: +91 93416 64156 | Portfolio: https://sarthak-choudhary.vercel.app/\A GitHub: github.com/sarthak1778 | LinkedIn: linkedin.com/in/sarthak-choudhary-455098293/";
+    content: "Sarthak Choudhary | Electrical & Electronics Engineer | B.E. (8.11 CGPA) | Bengaluru, India\A Email: sarthakchoudhary1778@gmail.com | Phone: +91 93416 64156 | Portfolio: https://sarthak-choudhary.vercel.app/\A GitHub: github.com/sarthak1778 | LinkedIn: linkedin.com/in/sarthak-choudhary-455098293/";
     white-space: pre-wrap;
     display: block;
     border-bottom: 2pt solid #111827;

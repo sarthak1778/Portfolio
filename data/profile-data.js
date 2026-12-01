@@ -8,12 +8,12 @@ const PROFILE_DATA = {
     "headline": "Google Student Ambassador 2026 | B.E Student | EEE Dept | Sir M Visvesvaraya Institute Of Technology",
     "subheadline": "Embedded Systems • IoT • Control Systems • AI",
     "positioning": "Building intelligent hardware-software systems that connect sensing, control, automation, and AI.",
-    "bio": "Undergraduate engineer at Sir M Visvesvaraya Institute of Technology, Bengaluru (8.39 CGPA). Selected as Google Student Ambassador 2026 (GID: 4918). I take engineering concepts from mathematical modeling and control simulation in MATLAB/Simulink to physical embedded prototypes and production software.",
+    "bio": "Final-year Electrical & Electronics Engineering undergraduate at Sir M Visvesvaraya Institute of Technology, Bengaluru (8.11 CGPA, 2027 batch) and a Google Student Ambassador 2026. I design and build embedded hardware on Arduino, ESP8266, and ESP32 alongside MATLAB/Simulink motor control simulations and applied ML pipelines. I am seeking engineering internships and entry-level roles in embedded systems, IoT, and control engineering.",
     "email": "sarthakchoudhary1778@gmail.com",
     "phone": "+91 93416 64156",
     "location": "Greater Bengaluru Area, India",
     "institution": "Sir M Visvesvaraya Institute of Technology, Bengaluru",
-    "cgpa": "8.39",
+    "cgpa": "8.11",
     "degree": "B.E. in Electrical & Electronics Engineering",
     "githubUrl": "https://github.com/sarthak1778",
     "linkedinUrl": "https://www.linkedin.com/in/sarthak-choudhary-455098293/",
@@ -31,7 +31,7 @@ const PROFILE_DATA = {
     "instagramHandle": "@sarthakchoudhary_21",
     "livePortfolioUrl": "https://sarthak-choudhary.vercel.app/",
     "avatarUrl": "/apple-touch-icon.png",
-    "resumeObjective": "Electrical & Electronics Engineering undergraduate at Sir M Visvesvaraya Institute of Technology (8.39 CGPA) specializing in embedded firmware, IoT architectures, motor control simulations, and technical software. Demonstrated experience building working physical prototypes (ESP8266/Arduino), neural network adaptive motor simulations (MATLAB/Simulink), and production web applications. Active Google Student Ambassador 2026 (GID: 4918) experienced in AI-accelerated engineering workflows."
+    "resumeObjective": "Electrical & Electronics Engineering undergraduate at Sir M Visvesvaraya Institute of Technology (8.11 CGPA) specializing in embedded firmware, IoT architectures, motor control simulations, and technical software. Demonstrated experience building working physical prototypes (ESP8266/Arduino), neural network adaptive motor simulations (MATLAB/Simulink), and production web applications. Active Google Student Ambassador 2026 (GID: 4918) experienced in AI-accelerated engineering workflows."
   },
   "photography": {
     "displayName": "Nature Photography",
@@ -53,7 +53,7 @@ const PROFILE_DATA = {
   "credibilityIndicators": [
     {
       "label": "Academic Record",
-      "value": "8.39 CGPA",
+      "value": "8.11 CGPA",
       "detail": "Sir MVIT, Bengaluru"
     },
     {
@@ -431,63 +431,6 @@ const PROFILE_DATA = {
       ]
     }
   },
-  "interdisciplinaryDimensions": {
-    "engineering": {
-      "category": "Engineering",
-      "headline": "Electrical, Control Systems & Motor Drives",
-      "description": "Mathematical modeling, closed-loop control simulation, power electronics inverter stages, and permanent magnet synchronous motor dynamics.",
-      "skills": [
-        "Electrical & Electronics Engineering",
-        "Control Systems",
-        "MATLAB & Simulink",
-        "Power Electronics",
-        "Motor Drives",
-        "PID Tuning",
-        "ANN Control"
-      ]
-    },
-    "embedded": {
-      "category": "Embedded & IoT",
-      "headline": "Microcontrollers, Sensors & Firmware",
-      "description": "Hardware circuit design, peripheral sensor interfacing, physical prototyping, and cloud-connected telemetry via Wi-Fi transceivers.",
-      "skills": [
-        "Embedded Systems",
-        "IoT",
-        "Arduino Uno",
-        "ESP32",
-        "ESP8266",
-        "Raspberry Pi",
-        "Sensors & Actuators",
-        "ThingSpeak"
-      ]
-    },
-    "softwareAi": {
-      "category": "Software & AI",
-      "headline": "AI/ML Prototypes & Web Engineering",
-      "description": "Speech emotion classification pipelines, neural network adaptive logic, modern generative AI tool integration, and high-performance zero-overhead web deployment.",
-      "skills": [
-        "Python",
-        "AI & Machine Learning Prototypes",
-        "Artificial Neural Networks (ANN)",
-        "LLM Integration",
-        "Prompt Engineering",
-        "AI-Assisted Development",
-        "Web Development (HTML/CSS/JS)"
-      ]
-    },
-    "creativeDigital": {
-      "category": "Creative & Digital",
-      "headline": "Visual Storytelling & Digital Media",
-      "description": "Nature and moment-focused photography via dedicated portfolio @_nature_156, alongside AI-assisted video editing and creative digital workflows.",
-      "skills": [
-        "Photography & Visual Storytelling (_nature_156)",
-        "Nature Photography",
-        "Digital Content Creation",
-        "AI Video Editing",
-        "AI-Assisted Content Creation"
-      ]
-    }
-  },
   "services": [
     {
       "id": "embedded-iot",
@@ -532,7 +475,7 @@ const PROFILE_DATA = {
         "Power Electronics"
       ],
       "description": "MATLAB and Simulink support for engineering simulation, control-system modelling, motor-drive studies and academic technical projects.",
-      "disclaimer": "Based on validated mathematical modeling and ongoing simulation research.",
+      "disclaimer": "Based on validated mathematical modeling and completed simulation research.",
       "actionText": "Discuss Simulation Project",
       "actionLink": "mailto:sarthakchoudhary1778@gmail.com?subject=Inquiry:%20MATLAB%20%26%20Simulink%20Project",
       "evidenceProject": "hybrid-ann-pid-pmsm",
@@ -733,7 +676,7 @@ const PROFILE_DATA = {
     ]
   },
   "achievementsSummary": [
-    "Graduating B.E. in Electrical & Electronics Engineering with 8.39 CGPA at Sir M Visvesvaraya Institute of Technology (Expected 2027).",
+    "Graduating B.E. in Electrical & Electronics Engineering with 8.11 CGPA at Sir M Visvesvaraya Institute of Technology (Expected 2027).",
     "Selected Google Student Ambassador 2026 leading on-campus developer workshops on AI toolchains (including Google Gemini) and modern workflows.",
     "Coordinated ground operations and delegate logistics at Aero India 2025 and college cultural conventions.",
     "Active technical team member of Team Electrimo, contributing to electric mobility and powertrain subsystem development."
@@ -745,8 +688,9 @@ const PROFILE_DATA = {
       "subtitle": "Adaptive Speed Regulation for Permanent Magnet Synchronous Motors",
       "category": "Electrical Engineering / Control Systems / AI",
       "badge": "FEATURED MAJOR PROJECT",
-      "status": "SIMULATION IN PROGRESS",
+      "status": "COMPLETED PROJECT",
       "scope": "Control Systems Simulation & Modeling",
+      "cardSummary": "Simulated a self-tuning motor controller that holds speed steady when the load suddenly changes.",
       "problem": "Permanent Magnet Synchronous Motors (PMSM) subjected to abrupt load torque disturbances exhibit severe overshoot, sluggish dynamic settling times, and steady-state errors when governed solely by conventional fixed-gain PID controllers.",
       "solution": "Engineered and simulated a hybrid Artificial Neural Network (ANN) adaptive PID control architecture in MATLAB/Simulink. The ANN dynamically estimates non-linear system perturbations and adjusts proportional and integral gains in real time.",
       "technologies": [
@@ -780,16 +724,18 @@ const PROFILE_DATA = {
         "Optimized ANN weight matrix and activated hyperbolic tangent sigmoid transfer functions for smooth gradient flow.",
         "Tuned low-pass filter constants on speed feedback channels to reject inverter switching harmonics."
       ],
-      "results": "Simulation In Progress & Comparative Analysis: Initial comparative tests indicate faster transient settling time and substantial reduction in overshoot during sudden mechanical load perturbations compared to conventional fixed PID regulation.",
+      "results": "Completed final-year major project simulation (report submitted): rotor speed rose smoothly to the reference and settled fast with minimal overshoot and no sustained oscillation; electromagnetic torque peaked around 80 N-m at start-up, dropped to about 35 N-m during acceleration, then held steady with small ripples from inverter switching.",
       "learnings": "Deepened practical understanding of d-q axis transformations (Park/Clarke), inverter commutation constraints, and the intersection of machine learning heuristics with classical control theory.",
       "futureRoadmap": "Deploy the trained ANN controller weights onto an embedded DSP (TI C2000 or STM32F4) for hardware-in-the-loop (HIL) dynamometer motor drive validation.",
-      "keyResult": "Simulated adaptive neural control architecture achieving reduced settling time under sudden torque disturbances.",
+      "keyResult": "Completed final-year major project simulation (report submitted): rotor speed rose smoothly to the reference and settled fast with minimal overshoot and no sustained oscillation; electromagnetic torque peaked around 80 N-m at start-up, dropped to about 35 N-m during acceleration, then held steady with small ripples from inverter switching.",
       "githubUrl": "https://github.com/sarthak1778",
       "liveUrl": null,
       "featured": true,
       "caseStudyAvailable": true,
       "domain": "electrical-control",
-      "domainLabel": "Electrical & Control Systems"
+      "domainLabel": "Electrical & Control Systems",
+      "image": "/public/projects/pmsm.png",
+      "imageFallback": "/projects/pmsm.png"
     },
     {
       "id": "smart-plant-monitoring",
@@ -799,6 +745,7 @@ const PROFILE_DATA = {
       "badge": "PHYSICAL PROTOTYPE",
       "status": "COMPLETED PROTOTYPE",
       "scope": "IoT Sensing, Automation & Telemetry",
+      "cardSummary": "Waters plants automatically when the soil dries and streams live moisture data to a cloud dashboard.",
       "problem": "Traditional micro-farming and indoor plant setups suffer from irregular manual watering schedules, leading to over-saturation root rot or moisture depletion during ambient heat spikes.",
       "solution": "Engineered an autonomous IoT irrigation controller combining Arduino Uno, ESP8266 Wi-Fi transceiver, capacitive soil moisture probes, DHT11 temp/humidity sensors, and a relay-driven submersible water pump with live cloud dashboarding.",
       "technologies": [
@@ -841,7 +788,9 @@ const PROFILE_DATA = {
       "featured": true,
       "caseStudyAvailable": true,
       "domain": "embedded-iot",
-      "domainLabel": "Embedded Systems & IoT"
+      "domainLabel": "Embedded Systems & IoT",
+      "image": "/public/projects/smart-plant.png",
+      "imageFallback": "/projects/smart-plant.png"
     },
     {
       "id": "ultrasonic-radar",
@@ -851,6 +800,7 @@ const PROFILE_DATA = {
       "badge": "EMBEDDED HARDWARE",
       "status": "COMPLETED PROTOTYPE",
       "scope": "Spatial Sensing & Hardware Actuation",
+      "cardSummary": "Sweeps a sensor across 180 degrees to map obstacles and shows distances live on an LCD.",
       "problem": "Low-cost obstacle detection in robotic navigation often relies on static line-of-sight sensors that leave critical blind spots and cannot map spatial coordinates across angular fields.",
       "solution": "Developed an active ultrasonic radar scanning station that sweeps an HC-SR04 sensor across 180° using an SG90 micro-servo, calculating object distance and polar coordinates with live readout on a 16x2 I2C LCD and TSOP382 IR remote control.",
       "technologies": [
@@ -891,7 +841,9 @@ const PROFILE_DATA = {
       "featured": true,
       "caseStudyAvailable": true,
       "domain": "embedded-iot",
-      "domainLabel": "Embedded Systems & IoT"
+      "domainLabel": "Embedded Systems & IoT",
+      "image": "/public/projects/ultrasonic-radar.png",
+      "imageFallback": "/projects/ultrasonic-radar.png"
     },
     {
       "id": "temp-controlled-fan",
@@ -901,6 +853,7 @@ const PROFILE_DATA = {
       "badge": "EMBEDDED BUILD",
       "status": "COMPLETED BUILD",
       "scope": "Thermal Sensing & Automated Relay Switching",
+      "cardSummary": "Runs a fan only as fast as the temperature needs, with a live OLED readout.",
       "problem": "Electronic enclosures, power supplies, and living spaces waste significant electrical energy when cooling fans run continuously at full capacity regardless of internal thermal conditions.",
       "solution": "Constructed an automated thermal management unit utilizing a temperature sensor, Arduino controller, optocoupled relay channel, and SSD1306 OLED display that dynamically activates fan stages based on programmed temperature trip points.",
       "technologies": [
@@ -938,7 +891,9 @@ const PROFILE_DATA = {
       "featured": false,
       "caseStudyAvailable": true,
       "domain": "embedded-iot",
-      "domainLabel": "Embedded Systems & IoT"
+      "domainLabel": "Embedded Systems & IoT",
+      "image": "/public/projects/smart-fan.png",
+      "imageFallback": "/projects/smart-fan.png"
     },
     {
       "id": "voice-emotion-recognition",
@@ -948,6 +903,7 @@ const PROFILE_DATA = {
       "badge": "AI / ML SOFTWARE",
       "status": "COMPLETED PROJECT",
       "scope": "Digital Signal Processing & Machine Learning",
+      "cardSummary": "Classifies the emotion in a voice recording from its audio features.",
       "problem": "Human speech contains rich emotional nuances that traditional text-based NLP systems fail to detect, limiting human-computer interaction and customer sentiment analytics.",
       "solution": "Developed a voice emotion classification pipeline in Python that extracts Mel-Frequency Cepstral Coefficients (MFCC), Chroma, and Spectral Contrast from human audio samples to classify emotions using trained machine learning models.",
       "technologies": [
@@ -988,7 +944,9 @@ const PROFILE_DATA = {
       "featured": false,
       "caseStudyAvailable": true,
       "domain": "ai-ml",
-      "domainLabel": "AI & Machine Learning"
+      "domainLabel": "AI & Machine Learning",
+      "image": "/public/projects/voice-emotion.png",
+      "imageFallback": "/projects/voice-emotion.png"
     },
     {
       "id": "prakash-jewellers",
@@ -998,6 +956,7 @@ const PROFILE_DATA = {
       "badge": "LIVE PRODUCTION",
       "status": "PRODUCTION",
       "scope": "Full-Stack Frontend & Deployment",
+      "cardSummary": "Live mobile-first website for a family jewellery business, with direct WhatsApp inquiries.",
       "problem": "A traditional family jewellery enterprise required a clean, modern digital presence to showcase precious gold and diamond collections, drive local discovery, and provide a direct consumer inquiry channel.",
       "solution": "Designed and deployed a responsive, mobile-first commercial web platform with fast image delivery, intuitive collection browsing, and direct WhatsApp/telephone inquiry conversion routing.",
       "technologies": [
@@ -1035,95 +994,17 @@ const PROFILE_DATA = {
       "featured": true,
       "caseStudyAvailable": true,
       "domain": "software-web",
-      "domainLabel": "Software & Web Development"
+      "domainLabel": "Software & Web Development",
+      "image": "/public/projects/prakash-jewellers.png",
+      "imageFallback": "/projects/prakash-jewellers.png"
     }
   ],
-  "engineeringApproach": [
-    {
-      "step": "01",
-      "title": "Problem Definition",
-      "subtitle": "Requirements & Constraints",
-      "desc": "Deconstruct physical, electrical, and computational challenges. Formulate precise functional objectives, performance metrics, and component constraints."
-    },
-    {
-      "step": "02",
-      "title": "System Design",
-      "subtitle": "Architecture & Interfacing",
-      "desc": "Draft block diagrams, specify voltage rails, select microcontrollers, sensor transducers, power switches, and determine communication protocols (I2C, SPI, UART, Wi-Fi)."
-    },
-    {
-      "step": "03",
-      "title": "Simulation",
-      "subtitle": "Mathematical & Dynamic Modeling",
-      "desc": "Model system dynamics in MATLAB/Simulink or circuit simulators before procuring physical silicon. Verify control loops, filter cutoffs, and stability margins."
-    },
-    {
-      "step": "04",
-      "title": "Hardware / Software Prototype",
-      "subtitle": "Physical Prototyping & Firmware",
-      "desc": "Construct breadboard or PCB circuit prototypes. Write clean, modular embedded C/C++ or Python code with non-blocking architectures and state machines."
-    },
-    {
-      "step": "05",
-      "title": "Testing & Validation",
-      "subtitle": "Measurement & Oscilloscope Telemetry",
-      "desc": "Ground-truth system behavior with multimeters, logic analyzers, and sensor logs. Subject prototypes to edge cases, temperature shifts, and perturbation pulses."
-    },
-    {
-      "step": "06",
-      "title": "Optimization",
-      "subtitle": "Noise Rejection & Efficiency",
-      "desc": "Refactor algorithms, minimize ADC ripple via digital filtering, add hardware flyback/decoupling protection, and optimize microcontroller memory footprints."
-    },
-    {
-      "step": "07",
-      "title": "Deployment & Documentation",
-      "subtitle": "Enclosure & Open Source",
-      "desc": "Package prototypes into robust enclosures or deploy cloud-connected software to production servers. Publish complete documentation, schematics, and code repositories."
-    }
-  ],
-  "currentlyBuilding": {
-    "project": "Hybrid ANN-PID PMSM Speed Controller",
-    "category": "Electrical Engineering / Control Systems / AI",
-    "status": "IN DEVELOPMENT",
-    "statusDetail": "Active Simulation & Algorithmic Integration",
-    "lastUpdated": "September 2026",
-    "summary": "Simulating adaptive artificial neural network controllers to dynamically adjust PID gains under sudden mechanical load perturbations in permanent magnet synchronous motor drives.",
-    "currentWorkPackages": [
-      {
-        "name": "ANN Controller Weight Training",
-        "status": "Active",
-        "progress": "80%"
-      },
-      {
-        "name": "SVPWM Inverter Switching Gate Integration",
-        "status": "In Progress",
-        "progress": "65%"
-      },
-      {
-        "name": "PMSM Non-Linear Dynamic Modeling",
-        "status": "Validated",
-        "progress": "95%"
-      },
-      {
-        "name": "Comparative Fixed-PID Benchmark Analysis",
-        "status": "Benchmarking",
-        "progress": "70%"
-      },
-      {
-        "name": "Dynamic Torque Disturbance Injection Testing",
-        "status": "In Progress",
-        "progress": "60%"
-      }
-    ],
-    "note": "All metrics and simulation curves are verified through MATLAB/Simulink runs. Results are transparently documented as active engineering research."
-  },
   "experience": [
     {
       "id": "exp-google-gsa",
       "role": "Google Student Ambassador 2026",
       "organization": "Google",
-      "period": "May 2026 – Present · 1 yr",
+      "period": "May 2026 – Present",
       "location": "Bengaluru, Karnataka, India",
       "type": "Technical Leadership & AI Advocacy",
       "badge": "LEADERSHIP",
@@ -1216,7 +1097,7 @@ const PROFILE_DATA = {
   ],
   "achievements": [
     {
-      "metric": "8.39",
+      "metric": "8.11",
       "label": "Academic CGPA",
       "detail": "Sir M Visvesvaraya Institute of Technology (EEE)",
       "icon": "academic"
@@ -1244,7 +1125,7 @@ const PROFILE_DATA = {
     {
       "level": "Bachelor of Engineering (B.E.) — Electrical & Electronics Engineering",
       "institution": "Sir M Visvesvaraya Institute of Technology, Bengaluru",
-      "score": "8.39 CGPA",
+      "score": "8.11 CGPA",
       "year": "2023 – 2027 (Expected Graduation)",
       "details": "Comprehensive coursework in Control Systems, Power Electronics, Microcontrollers & Embedded Systems, Signals & Systems, Electrical Machinery, Power Transmission, and Circuit Analysis. Active hands-on hardware laboratory experimentation."
     },
@@ -1526,9 +1407,9 @@ const PROFILE_DATA = {
       "title": "Google Gemini Ambassador & Technical Enablement",
       "issuer": "Google",
       "issuerIcon": "google",
-      "issueDate": "2024",
+      "issueDate": "2026",
       "credentialUrl": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/certifications/",
-      "credentialId": "GOOGLE-GEMINI-AMB-2024",
+      "credentialId": "GOOGLE-GEMINI-AMB-2026",
       "image": "",
       "category": "Technical & AI/ML",
       "categoryFilter": "technical",

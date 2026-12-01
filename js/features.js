@@ -4,6 +4,9 @@
  * Sarthak Choudhary Portfolio
  */
 
+// Paste your Formspree Form ID here (e.g., 'xyzwabcd')
+const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
+
 (function () {
   'use strict';
 
@@ -173,12 +176,11 @@
       const sections = [
         { title: 'Home / Hero', desc: 'Introduction, engineering discipline, Google Ambassador badge', target: '#hero', type: 'sections' },
         { title: 'Overview & Highlights', desc: 'Core engineering summary, latest builds, key credentials', target: '#overview', type: 'sections' },
-        { title: 'About Sarthak', desc: 'Engineering philosophy, interdisciplinary dimensions, hardware-software integration', target: '#about', type: 'sections' },
+        { title: 'About Sarthak', desc: 'Embedded firmware, IoT hardware, MATLAB/Simulink, and engineering background', target: '#about', type: 'sections' },
         { title: 'Technical Skills Matrix', desc: 'Embedded C, MATLAB/Simulink, IoT firmware, Python, Power Electronics', target: '#skills', type: 'skills' },
         { title: 'Engineering Projects', desc: 'PMSM Hybrid ANN-PID control, IoT Smart Irrigation, ESP8266 prototypes', target: '#projects', type: 'projects' },
         { title: 'Repositories & Code', desc: 'GitHub active repositories, source code commits, hardware schemas', target: '#github', type: 'projects' },
-        { title: 'Live Activity Telemetry', desc: 'Live engineering activity, GitHub builds, LinkedIn updates', target: '#activity', type: 'sections' },
-        { title: 'Experience & Leadership', desc: 'Google Gemini Campus Ambassador, EEE Department responsibilities', target: '#experience', type: 'experience' },
+        { title: 'Experience & Leadership', desc: 'Google Student Ambassador 2026, EEE Department responsibilities', target: '#experience', type: 'experience' },
         { title: 'Certificates & Credentials', desc: 'Google, MATLAB, Siemens, IoT credentials and full verification links', target: '#certificates', type: 'certificates' },
         { title: 'Creative Nature Photography', desc: 'Nature visual storytelling, photographic works @_nature_156', target: '#creative-photography', type: 'sections' },
         { title: 'Frequently Asked Questions (FAQ)', desc: 'Interviews, hiring availability, PMSM simulations, embedded hardware', target: '#faq', type: 'sections' },
@@ -438,6 +440,30 @@
     const emailInput = $('#contactSenderEmail');
     const msgInput = $('#contactBodyText');
     const topicInput = $('#contactTopic');
+    const alertBox = $('#contactFormAlert');
+    const submitBtn = $('#contactFormSubmitBtn');
+
+    function showFormAlert(htmlMsg, isError = true) {
+      if (!alertBox) return;
+      alertBox.style.display = 'block';
+      if (isError) {
+        alertBox.style.background = 'rgba(244, 63, 94, 0.12)';
+        alertBox.style.border = '1px solid #F43F5E';
+        alertBox.style.color = '#F43F5E';
+      } else {
+        alertBox.style.background = 'rgba(94, 234, 212, 0.12)';
+        alertBox.style.border = '1px solid var(--teal)';
+        alertBox.style.color = 'var(--teal)';
+      }
+      alertBox.innerHTML = htmlMsg;
+    }
+
+    function hideFormAlert() {
+      if (alertBox) {
+        alertBox.style.display = 'none';
+        alertBox.innerHTML = '';
+      }
+    }
 
     function validateField(input, errorId, validator, message) {
       const errorEl = $(errorId);
@@ -480,8 +506,9 @@
       });
     }
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      hideFormAlert();
 
       const isNameValid = validateField(nameInput, '#nameErrorMsg', v => v.length >= 2, 'Please enter your name (at least 2 characters)');
       const isEmailValid = validateField(emailInput, '#emailErrorMsg', v => emailRegex.test(v), 'Please enter a valid email address');
@@ -491,48 +518,87 @@
         form.classList.remove('form-shake');
         void form.offsetWidth; // Force reflow
         form.classList.add('form-shake');
+        showFormAlert('<strong>✕ Please check the highlighted fields</strong> before sending your message.', true);
         if (typeof window.showToast === 'function') {
           window.showToast('Please correct the highlighted fields in the form', 'error');
         }
         return;
       }
 
-      // Capture UTM tracking params if present
-      const utmData = window.__utmTrackingData || {};
-      const utmNotes = Object.keys(utmData).length > 0
-        ? `\n\n[UTM Attribution: ${JSON.stringify(utmData)}]`
-        : '';
-
       const name = nameInput.value.trim();
       const email = emailInput.value.trim();
       const topic = topicInput ? topicInput.value : 'General Inquiry';
-      const msg = msgInput.value.trim();
+      const message = msgInput.value.trim();
 
-      // Launch Mailto link
-      const subject = encodeURIComponent(`[Portfolio Inquiry] ${topic} - from ${name}`);
-      const body = encodeURIComponent(`Hi Sarthak,\n\nName: ${name}\nEmail: ${email}\nTopic: ${topic}\n\nMessage:\n${msg}${utmNotes}\n\n---\nSent via sarthak-choudhary.vercel.app portfolio inquiry form.`);
-      const mailtoUrl = `mailto:sarthakchoudhary1778@gmail.com?subject=${subject}&body=${body}`;
-
-      window.location.href = mailtoUrl;
-
-      // Show animated Form Success State
-      if (successCard) {
-        form.style.display = 'none';
-        successCard.style.display = 'block';
-        const senderNameEl = $('#successSenderName');
-        if (senderNameEl) senderNameEl.textContent = name;
-        const topicEl = $('#successTopic');
-        if (topicEl) topicEl.textContent = topic;
+      const originalBtnText = submitBtn ? submitBtn.textContent : 'Send Message';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
       }
 
-      if (typeof window.showToast === 'function') {
-        window.showToast('Inquiry prepared! Launching your email client...', 'success');
+      try {
+        const res = await fetch(`https://formspree.io/f/${FORMSPREE_FORM_ID.trim()}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({ name, email, topic, message })
+        });
+
+        let payload = null;
+        try {
+          payload = await res.json();
+        } catch (_) {
+          payload = null;
+        }
+
+        if (!res.ok) {
+          const detail = payload && Array.isArray(payload.errors) && payload.errors.length
+            ? payload.errors.map(err => safeEscape(err.message || '')).filter(Boolean).join(', ')
+            : `Submission failed (HTTP ${res.status}).`;
+          throw new Error(detail);
+        }
+
+        form.reset();
+        $$('.field-error-msg').forEach(el => { el.style.display = 'none'; });
+        $$('.input-has-error').forEach(el => el.classList.remove('input-has-error'));
+
+        if (successCard) {
+          form.style.display = 'none';
+          successCard.style.display = 'block';
+          const senderNameEl = $('#successSenderName');
+          if (senderNameEl) senderNameEl.textContent = name;
+          const topicEl = $('#successTopic');
+          if (topicEl) topicEl.textContent = topic;
+        } else {
+          showFormAlert('<strong>✓ Message sent - I reply within 12-24 hours.</strong>', false);
+        }
+
+        if (typeof window.showToast === 'function') {
+          window.showToast('Message sent - I reply within 12-24 hours', 'success');
+        }
+      } catch (err) {
+        const errMsg = err && err.message ? safeEscape(err.message) : 'Unable to send message right now.';
+        showFormAlert(
+          `<strong>✕ Could not send message:</strong> ${errMsg} You can reach me directly at <a href="mailto:sarthakchoudhary1778@gmail.com" style="color:var(--copper); font-weight:700;">sarthakchoudhary1778@gmail.com</a>.`,
+          true
+        );
+        if (typeof window.showToast === 'function') {
+          window.showToast('Failed to send message. Please try again.', 'error');
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
       }
     });
 
     if (resetFormBtn) {
       resetFormBtn.addEventListener('click', () => {
         form.reset();
+        hideFormAlert();
         form.style.display = 'block';
         if (successCard) successCard.style.display = 'none';
         $$('.field-error-msg').forEach(el => el.style.display = 'none');
@@ -552,12 +618,14 @@
               icon: '🗑️',
               onConfirm: () => {
                 form.reset();
+                hideFormAlert();
                 $$('.field-error-msg').forEach(el => el.style.display = 'none');
                 $$('.input-has-error').forEach(el => el.classList.remove('input-has-error'));
               }
             });
           } else {
             form.reset();
+            hideFormAlert();
           }
         }
       });
@@ -737,7 +805,7 @@
         if (navigator.share) {
           navigator.share({
             title: 'Sarthak Choudhary | EEE & Embedded Systems Portfolio',
-            text: 'Explore the engineering portfolio of Sarthak Choudhary (Sir MVIT 8.39 CGPA, Google Student Ambassador 2026, PMSM simulations & IoT prototypes).',
+            text: 'Explore the engineering portfolio of Sarthak Choudhary (Sir MVIT 8.11 CGPA, Google Student Ambassador 2026, PMSM simulations & IoT prototypes).',
             url: shareUrl.toString()
           }).catch(() => { });
         } else {
