@@ -1029,6 +1029,609 @@
 }
 
 /* --------------------------------------------------------------------------
+   15C. PROJECT ENGINEERING SCHEMATICS & EDITORIAL CONTRAST BANDS
+   -------------------------------------------------------------------------- */
+.project-schematic-preview {
+  margin: 2px 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  background-color: rgba(11, 19, 43, 0.88);
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
+  background-size: 16px 16px;
+  padding: 8px 10px;
+  overflow: hidden;
+}
+
+.project-schematic-preview .schematic-svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 360 / 92;
+}
+
+[data-theme="light"] .project-schematic-preview {
+  background-color: #EAE6DC;
+  background-image:
+    linear-gradient(to right, rgba(37, 41, 35, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 41, 35, 0.05) 1px, transparent 1px);
+  border-color: #C8C2B4;
+}
+
+/* Editorial visual rhythm: alternating Warm Stone sections & Charcoal contrast card */
+html[data-theme="light"] main > section#about.section-pad,
+html[data-theme="light"] main > section#experience.section-pad,
+html[data-theme="light"] main > section#linkedin.section-pad {
+  background: #EAE6DC;
+  border: 1px solid #D5CFC2;
+  border-radius: 12px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+html[data-theme="light"] #work-with-me .work-with-me-card {
+  background: #252923;
+  border-color: #3A4037;
+  color: #F2F0E9;
+  box-shadow: 0 14px 30px rgba(37, 41, 35, 0.14);
+}
+
+html[data-theme="light"] #work-with-me .work-with-me-card .action-path-box {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: #3E453B;
+}
+
+html[data-theme="light"] #work-with-me .work-with-me-card .action-path-lbl {
+  color: #BAC69E;
+}
+
+html[data-theme="light"] #work-with-me .work-with-me-card p {
+  color: #D7DAD2 !important;
+}
+
+html[data-theme="light"] #work-with-me .work-with-me-card .btn-primary {
+  background: #F2F0E9;
+  color: #252923;
+  border-color: #F2F0E9;
+}
+
+html[data-theme="light"] #work-with-me .work-with-me-card .btn-primary:hover {
+  background: #BAC69E;
+  color: #252923;
+  border-color: #BAC69E;
+}
+
+html[data-theme="light"] #work-with-me .work-with-me-card .btn-secondary {
+  background: rgba(255, 255, 255, 0.09);
+  color: #F2F0E9;
+  border-color: #5C6653;
+}
+
+html[data-theme="light"] #work-with-me .work-with-me-card .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #BAC69E;
+}
+
+/* Mobile-only chrome hidden on desktop (> 768px) */
+.mobile-jump-bar,
+.mobile-tabs-bar,
+.mobile-swipe-hint,
+.mobile-accordion-toggle,
+.exp-mobile-toggle {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   15D. MOBILE UX & VISUAL RHYTHM OVERHAUL (<= 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  html[data-theme="light"] main > section#about.section-pad,
+  html[data-theme="light"] main > section#experience.section-pad,
+  html[data-theme="light"] main > section#linkedin.section-pad {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  main > section.section-pad {
+    padding-top: 2.25rem !important;
+    padding-bottom: 2.25rem !important;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  main > section.section-pad .section-head {
+    margin-bottom: 16px !important;
+  }
+
+  main > section.section-pad .section-title {
+    font-size: 1.5rem !important;
+    line-height: 1.2 !important;
+  }
+
+  main > section.section-pad .section-desc {
+    font-size: 13.5px !important;
+    line-height: 1.55 !important;
+  }
+
+  /* Compact Hero + Side-by-side Identity Card */
+  main > section#hero.hero-section {
+    padding-top: 20px !important;
+    padding-bottom: 28px !important;
+  }
+
+  .hero-section .hero-grid {
+    gap: 18px !important;
+  }
+
+  .hero-section .hero-grid > * {
+    min-width: 0;
+  }
+
+  .hero-section .hero-headline {
+    font-size: 1.78rem !important;
+    line-height: 1.15 !important;
+    margin-bottom: 8px !important;
+  }
+
+  .hero-section .hero-subheadline {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    margin-bottom: 12px !important;
+  }
+
+  .hero-section .hero-desc {
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
+    margin-bottom: 14px !important;
+  }
+
+  .hero-section .authority-badges-row {
+    gap: 6px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .hero-section .authority-badge {
+    font-size: 11px !important;
+    padding: 4px 9px !important;
+  }
+
+  .hero-section #credibilityStrip.credibility-strip {
+    display: flex !important;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    gap: 10px !important;
+    padding: 10px 12px !important;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hero-section #credibilityStrip.credibility-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-section #credibilityStrip .cred-item {
+    flex: 0 0 auto;
+    min-width: 112px;
+    scroll-snap-align: start;
+  }
+
+  .hero-section .hero-card-3d-wrap {
+    margin-top: 0 !important;
+  }
+
+  .hero-section .hero-card.hero-card-telemetry {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 10px;
+    padding: 16px !important;
+  }
+
+  .hero-section .hero-card .avatar-orbital-wrap {
+    width: 72px !important;
+    height: 72px !important;
+    margin: 0 !important;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .hero-section .hero-card .avatar-wrap,
+  .hero-section .hero-card .avatar-img {
+    width: 68px !important;
+    height: 68px !important;
+  }
+
+  .hero-section .hero-card .orbital-ring,
+  .hero-section .hero-card .avatar-status-pill {
+    display: none !important;
+  }
+
+  .hero-section .hero-card > div:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: left !important;
+    margin-top: 0 !important;
+  }
+
+  .hero-section .hero-card > *:nth-child(n+3) {
+    grid-column: 1 / -1;
+  }
+
+  .hero-section .hero-card .hero-meta-rows {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+    margin-top: 4px !important;
+    padding-top: 12px !important;
+  }
+
+  .hero-section .hero-card .meta-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    border-bottom: none !important;
+    padding: 0 !important;
+  }
+
+  .hero-section .hero-card .meta-row-lbl {
+    font-size: 9.5px !important;
+  }
+
+  .hero-section .hero-card .meta-row-val {
+    font-size: 11.5px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Quick Jump Pill Bar below Hero */
+  .mobile-jump-bar {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(11, 19, 43, 0.94);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .mobile-jump-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-jump-pill {
+    flex: 0 0 auto;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .mobile-jump-pill.mobile-jump-cta {
+    background: var(--copper);
+    color: #0B132B;
+    border-color: var(--copper);
+  }
+
+  [data-theme="light"] .mobile-jump-bar {
+    background: #EAE6DC;
+    border-color: #D5CFC2;
+  }
+
+  [data-theme="light"] .mobile-jump-pill {
+    background: #FAF8F3;
+    border-color: #C8C2B4;
+    color: #252923;
+  }
+
+  [data-theme="light"] .mobile-jump-pill.mobile-jump-cta {
+    background: #252923;
+    border-color: #252923;
+    color: #F2F0E9;
+  }
+
+  /* Overview index compact 2x2 */
+  #overview .overview-index-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-bottom: 14px !important;
+  }
+
+  #overview .overview-index-item {
+    padding: 10px 12px !important;
+  }
+
+  /* Swipe Hint label */
+  .mobile-swipe-hint {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 0.04em;
+    margin: 4px 0 8px;
+    padding: 2px 2px;
+  }
+
+  [data-theme="light"] .mobile-swipe-hint {
+    color: #596342;
+  }
+
+  /* Horizontal scroll-snap swipe decks */
+  #overview .overview-grid,
+  #pmsm-major .pmsm-pillars,
+  #projects #projectsGrid.projects-grid,
+  #github #reposGrid.repos-grid,
+  #leadership-operations #leadershipOpsGrid,
+  #certificates #certsGrid.certs-grid,
+  #linkedin #linkedinCards {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 12px !important;
+    padding: 4px 2px 12px !important;
+  }
+
+  #overview .overview-grid::-webkit-scrollbar,
+  #pmsm-major .pmsm-pillars::-webkit-scrollbar,
+  #projects #projectsGrid.projects-grid::-webkit-scrollbar,
+  #github #reposGrid.repos-grid::-webkit-scrollbar,
+  #leadership-operations #leadershipOpsGrid::-webkit-scrollbar,
+  #certificates #certsGrid.certs-grid::-webkit-scrollbar,
+  #linkedin #linkedinCards::-webkit-scrollbar {
+    display: none;
+  }
+
+  #overview .overview-grid > *,
+  #pmsm-major .pmsm-pillars > *,
+  #projects #projectsGrid.projects-grid > *,
+  #github #reposGrid.repos-grid > *,
+  #leadership-operations #leadershipOpsGrid > *,
+  #certificates #certsGrid.certs-grid > *,
+  #linkedin #linkedinCards > * {
+    flex: 0 0 85%;
+    max-width: 332px;
+    min-width: 0;
+    scroll-snap-align: start;
+    margin-bottom: 0 !important;
+  }
+
+  #certificates #certsGrid .cert-thumb-container {
+    height: 156px;
+  }
+
+  #projects #projectsGrid .project-tech-tags .tech-pill:nth-child(n+5) {
+    display: none;
+  }
+
+  .leadership-ops-panel,
+  #pmsm-major > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Interactive Mobile Tabs (About, Engineering Workflow, Skills) */
+  .mobile-tabs-bar {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 8px 0 12px;
+    padding-bottom: 2px;
+    max-width: 100%;
+  }
+
+  .mobile-tabs-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-tab-btn {
+    flex: 0 0 auto;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .mobile-tab-btn.active {
+    background: var(--copper);
+    border-color: var(--copper);
+    color: #0B132B;
+  }
+
+  [data-theme="light"] .mobile-tab-btn {
+    background: #FAF8F3;
+    border-color: #C8C2B4;
+    color: #474C43;
+  }
+
+  [data-theme="light"] .mobile-tab-btn.active {
+    background: #252923;
+    border-color: #252923;
+    color: #F2F0E9;
+  }
+
+  /* Compact About & Applied AI Workflow panels */
+  #about .workflow-panel,
+  #experience .leadership-ops-panel {
+    margin-top: 20px !important;
+    padding: 16px !important;
+  }
+
+  #about #aboutGrid.about-grid,
+  #about #workflowGrid.workflow-pillars-grid,
+  #skills #skillsGrid.skills-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  #about #aboutGrid .about-card:not(.mobile-tab-active),
+  #about #workflowGrid .workflow-pillar-card:not(.mobile-tab-active),
+  #skills #skillsGrid .skill-cat-card:not(.mobile-tab-active) {
+    display: none;
+  }
+
+  /* Collapsible Traceability Matrix */
+  .mobile-accordion-toggle {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 14px;
+    padding: 10px 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-bright);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  [data-theme="light"] .mobile-accordion-toggle {
+    background: #FAF8F3;
+    border-color: #C8C2B4;
+    color: #252923;
+  }
+
+  #skills #s2sTableWrap:not(.is-open) {
+    display: none !important;
+  }
+
+  /* Experience Accordion Cards */
+  #experience #experienceList.exp-list {
+    gap: 10px !important;
+  }
+
+  #experience #experienceList .exp-card {
+    padding: 12px 14px !important;
+  }
+
+  #experience #experienceList .exp-header {
+    gap: 8px !important;
+    margin-bottom: 0 !important;
+  }
+
+  #experience #experienceList .exp-card.is-expanded .exp-header {
+    margin-bottom: 10px !important;
+  }
+
+  #experience #experienceList .exp-role {
+    font-size: 1.02rem !important;
+    line-height: 1.25 !important;
+  }
+
+  #experience #experienceList .exp-org {
+    font-size: 11.5px !important;
+  }
+
+  #experience #experienceList .exp-header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  #experience #experienceList .exp-header-meta .exp-period {
+    margin-top: 0 !important;
+  }
+
+  .exp-mobile-toggle {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    margin-top: 0;
+    margin-left: auto;
+    padding: 4px 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--teal);
+    cursor: pointer;
+  }
+
+  [data-theme="light"] .exp-mobile-toggle {
+    background: #F2F0E9;
+    border-color: #C8C2B4;
+    color: #252923;
+  }
+
+  #experience #experienceList .exp-card:not(.is-expanded) .exp-details-body {
+    display: none !important;
+  }
+
+  /* 2x2 Compact Grids for Photography & Key Achievements */
+  #creative-photography .compact-photo-grid,
+  #recognition .achievements-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  #recognition .achievement-card {
+    padding: 12px !important;
+  }
+
+  #recognition .achieve-metric {
+    font-size: 1.35rem !important;
+  }
+
+  #creative-photography .compact-photo-item {
+    padding: 10px !important;
+  }
+
+  #work-with-me .work-with-me-card {
+    padding: 18px 16px !important;
+  }
+
+  #faq .faq-item {
+    padding: 12px 14px !important;
+  }
+
+  #contact .contact-card {
+    padding: 20px 16px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
    16. PRINT STYLESHEET (@media print)
    -------------------------------------------------------------------------- */
 @media print {
@@ -1058,6 +1661,11 @@
   .resume-export-btn,
   .copy-btn,
   .scroll-indicator-badge,
+  .mobile-jump-bar,
+  .mobile-tabs-bar,
+  .mobile-swipe-hint,
+  .mobile-accordion-toggle,
+  .exp-mobile-toggle,
   .footer,
   #contactFormAlert,
   #directContactForm,
@@ -1065,6 +1673,26 @@
   iframe,
   video {
     display: none !important;
+  }
+
+  /* Ensure tabbed, accordion, and carousel panels print completely */
+  .about-card,
+  .workflow-pillar-card,
+  .skill-cat-card,
+  .exp-details-body,
+  #s2sTableWrap {
+    display: block !important;
+  }
+
+  .overview-grid,
+  .pmsm-pillars,
+  .projects-grid,
+  .repos-grid,
+  .certs-grid,
+  #leadershipOpsGrid,
+  #linkedinCards {
+    overflow: visible !important;
+    flex-wrap: wrap !important;
   }
 
   /* Ensure scroll-reveal sections and cards are fully visible in print */

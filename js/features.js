@@ -123,7 +123,7 @@
     const searchResults = $('#searchResultsList');
     const clearBtn = $('#searchClearBtn');
     const closeBtn = $('#searchCloseBtn');
-    const openBtns = $$('#siteSearchBtn, #mobileSearchBtn');
+    const openBtns = $$('#siteSearchBtn');
     const filterChips = $$('.search-chip');
 
     if (!searchModal || !searchInput || !searchResults) return;
@@ -329,10 +329,53 @@
         }
       }
 
+      function revealForMobile(dest) {
+        if (!dest) return;
+
+        // 1. Reveal inactive mobile tab when target lies in About, Workflow, or Skills
+        const tabConfigs = [
+          { selector: '#aboutGrid .about-card', barId: 'aboutTabsBar' },
+          { selector: '#workflowGrid .workflow-pillar-card', barId: 'workflowTabsBar' },
+          { selector: '#skillsGrid .skill-cat-card', barId: 'skillsTabsBar' },
+        ];
+        tabConfigs.forEach(({ selector, barId }) => {
+          const card = dest.matches(selector) ? dest : dest.closest(selector);
+          if (!card) return;
+          const cards = Array.from(document.querySelectorAll(selector));
+          const idx = cards.indexOf(card);
+          if (idx < 0) return;
+          const tabBtn = document.querySelector(`#${barId} .mobile-tab-btn[data-tab-index="${idx}"]`);
+          if (tabBtn && !tabBtn.classList.contains('active')) {
+            tabBtn.click();
+          }
+        });
+
+        // 2. Expand Skill Traceability Matrix accordion if target is inside it
+        const s2sWrap = document.getElementById('s2sTableWrap');
+        if (s2sWrap && (dest === s2sWrap || s2sWrap.contains(dest))) {
+          if (!s2sWrap.classList.contains('is-open')) {
+            const toggleBtn = document.getElementById('s2sToggleBtn');
+            if (toggleBtn) toggleBtn.click();
+          }
+        }
+
+        // 3. Expand collapsed Experience card on mobile before scrolling
+        const expCard = dest.matches('.exp-card') ? dest : dest.closest('.exp-card');
+        if (expCard && !expCard.classList.contains('is-expanded')) {
+          const expToggle = expCard.querySelector('.exp-mobile-toggle');
+          if (expToggle) {
+            expToggle.click();
+          } else {
+            expCard.classList.add('is-expanded');
+          }
+        }
+      }
+
       const target = item.target;
       if (target && target.startsWith('#')) {
         const dest = $(target);
         if (dest) {
+          revealForMobile(dest);
           dest.scrollIntoView({ behavior: 'smooth', block: item.projectId ? 'center' : 'start' });
           const trigger = item.projectId ? dest.querySelector('.case-study-trigger') : null;
           if (trigger) {
@@ -831,7 +874,12 @@
         setFloatingMenuOpen(false);
         setTimeout(() => {
           const nameInput = $('#contactSenderName');
-          if (nameInput) nameInput.focus();
+          const resetBtn = $('#resetFormBtn');
+          if (nameInput && nameInput.offsetParent !== null) {
+            nameInput.focus();
+          } else if (resetBtn && resetBtn.offsetParent !== null) {
+            resetBtn.focus();
+          }
         }, 450);
       });
     }

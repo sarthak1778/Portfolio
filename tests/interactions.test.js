@@ -350,6 +350,39 @@ async function test(name, fn) {
       });
       assert.strictEqual(layout.singleRow, true, 'Desktop nav wrapped onto multiple rows');
       assert.strictEqual(layout.overflow, false, 'Desktop horizontal overflow detected');
+
+      // Credibility strip 5 items render on a single row at desktop width (no orphaned 5th card)
+      const credLayout = await page.evaluate(() => {
+        const items = Array.from(document.querySelectorAll('#credibilityStrip .cred-item'));
+        const tops = new Set(items.map(el => Math.round(el.getBoundingClientRect().top)));
+        return { count: items.length, rows: tops.size };
+      });
+      assert.strictEqual(credLayout.count, 5);
+      assert.strictEqual(credLayout.rows, 1, 'Hero credibility strip wrapped to an orphaned second row');
+
+      // Telemetry ticker displays Live Synced only when backend source is 'ok', and Cached Snapshot on fallback
+      const tickerStatus = await page.locator('#tickerTime').innerText();
+      assert.ok(['Live Synced', 'Cached Snapshot'].includes(tickerStatus), `Unexpected ticker label: ${tickerStatus}`);
+      await page.route('**/api/activity', route => route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          status: 'ok',
+          sources: { github: 'fallback', linkedin: 'fallback' },
+          latestActivity: { title: 'Snapshot Activity', description: 'Cached state check.' },
+          githubTelemetry: { repositories: 9, followers: 0, stars: 0, githubSince: '2021-01-01T00:00:00Z' }
+        })
+      }));
+      await page.evaluate(() => window.fetchLiveTelemetry && window.fetchLiveTelemetry());
+      await page.waitForTimeout(150);
+      assert.strictEqual(await page.locator('#tickerTime').innerText(), 'Cached Snapshot', 'Fallback /api/activity should label ticker as Cached Snapshot');
+      await page.unroute('**/api/activity');
+      await page.evaluate(() => window.fetchLiveTelemetry && window.fetchLiveTelemetry());
+      await page.waitForTimeout(150);
+
+      // Work With Me section standardized CTAs
+      const workBtns = await page.locator('#work-with-me a.btn.btn-sm').count();
+      assert.strictEqual(workBtns, 3, 'Work With Me should expose 3 standardized .btn-sm actions');
     });
 
     await test('All Resume download buttons point consistently to /Sarthak_Choudhary_Resume.pdf', async () => {
@@ -439,6 +472,10 @@ async function test(name, fn) {
     });
 
     await test('Search (Ctrl+K) searches, filters, keyboard-navigates, handles empty state, and closes', async () => {
+      // First filter projects grid to Web (1 card), then open Search via Ctrl+K and jump back to hidden PMSM project
+      await page.click('.filter-btn[data-filter="web"]');
+      assert.strictEqual(await page.locator('#projectsGrid .project-card').count(), 1);
+
       await page.locator('#siteSearchBtn').focus();
       await page.keyboard.press('Control+k');
       await page.waitForTimeout(250);
@@ -451,6 +488,26 @@ async function test(name, fn) {
       await page.keyboard.press('ArrowDown');
       const secondSelected = await page.locator('#searchResultsList .search-result-item').nth(1).getAttribute('aria-selected');
       assert.strictEqual(secondSelected, 'true');
+
+      // Search chip filtering + Enter navigation resets hidden project filter and focuses card trigger
+      await page.click('.search-chip[data-filter="projects"]');
+      await page.waitForTimeout(100);
+      await page.fill('#siteSearchInput', 'Hybrid ANN-PID PMSM');
+      await page.waitForTimeout(150);
+      const pmsmIndex = await page.locator('#searchResultsList .search-result-item').evaluateAll(els =>
+        els.findIndex(el => el.textContent && el.textContent.includes('Hybrid ANN-PID PMSM Speed Control'))
+      );
+      assert.strictEqual(pmsmIndex, 0, `Expected PMSM project as first Projects search result, got index=${pmsmIndex}`);
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(250);
+      assert.strictEqual(await page.locator('#searchModal').evaluate(el => el.classList.contains('open')), false);
+      assert.strictEqual(await page.locator('#projectsGrid .project-card').count(), 6, 'Search selection should reset project filter to All');
+
+      // Reopen search via button to test empty state, clear, and Close focus return
+      await page.locator('#siteSearchBtn').focus();
+      await page.click('#siteSearchBtn');
+      await page.waitForTimeout(200);
+      await page.click('.search-chip[data-filter="all"]');
 
       await page.fill('#siteSearchInput', 'xyznonexistent999');
       await page.waitForTimeout(150);
@@ -499,6 +556,10 @@ async function test(name, fn) {
       await page.click('#certZoomToggleBtn');
       assert.strictEqual(await page.locator('#certModalImage').evaluate(el => el.classList.contains('zoomed')), false);
 
+      // Verify single keyboard-focusable lightbox trigger per cert card (no duplicate thumb button)
+      const thumbButtons = await page.locator('#certsGrid button.cert-thumb-container').count();
+      assert.strictEqual(thumbButtons, 0, 'Duplicate cert thumbnail button should not add redundant tab stops');
+
       // Navigate to Coursera cert (has real https verify URL)
       for (let i = 0; i < 5; i++) {
         await page.click('#certNextBtn');
@@ -511,6 +572,16 @@ async function test(name, fn) {
       await page.keyboard.press('Escape');
       await page.waitForTimeout(200);
       assert.strictEqual(await page.locator('#certLightboxModal').evaluate(el => el.classList.contains('open')), false);
+
+      // Reopen and close via backdrop click, verifying focus restoration
+      await viewBtn.focus();
+      await viewBtn.click();
+      await page.waitForTimeout(200);
+      await page.locator('.cert-modal-backdrop').click({ position: { x: 10, y: 10 }, force: true });
+      await page.waitForTimeout(200);
+      assert.strictEqual(await page.locator('#certLightboxModal').evaluate(el => el.classList.contains('open')), false);
+      const certFocusReturned = await viewBtn.evaluate(el => document.activeElement === el);
+      assert.strictEqual(certFocusReturned, true, 'Cert lightbox close did not restore focus');
     });
 
     await test('FAQ accordion toggles aria-expanded and hides collapsed answers from tab order', async () => {
@@ -534,12 +605,44 @@ async function test(name, fn) {
       assert.strictEqual(collapsed.visibility, 'hidden');
     });
 
-    await test('Copy Email copies address, shows feedback, and resets label', async () => {
+    await test('Copy Email copies address, shows feedback, handles clipboard error, and resets label', async () => {
       await page.click('#copyEmailBtn');
       await page.waitForTimeout(150);
       assert.strictEqual(await page.locator('#copyEmailBtn').innerText(), 'COPIED!');
       const clip = await page.evaluate(() => navigator.clipboard.readText());
       assert.strictEqual(clip, 'sarthakchoudhary1778@gmail.com');
+
+      // Wait for reset, then test graceful fallback when clipboard APIs fail
+      await page.waitForTimeout(2300);
+      assert.strictEqual(await page.locator('#copyEmailBtn').innerText(), 'COPY');
+      await page.evaluate(() => {
+        window.__origClipboardWrite = navigator.clipboard.writeText.bind(navigator.clipboard);
+        window.__origExecCommand = document.execCommand;
+        navigator.clipboard.writeText = () => Promise.reject(new Error('Clipboard denied'));
+        document.execCommand = () => false;
+      });
+      await page.click('#copyEmailBtn');
+      await page.waitForTimeout(150);
+      assert.strictEqual(await page.locator('#copyEmailBtn').innerText(), 'COPY');
+      const toastMsg = await page.locator('#toast').innerText();
+      assert.ok(toastMsg.includes('Could not copy automatically'), `Expected error toast, got: ${toastMsg}`);
+      await page.evaluate(() => {
+        if (window.__origClipboardWrite) navigator.clipboard.writeText = window.__origClipboardWrite;
+        if (window.__origExecCommand) document.execCommand = window.__origExecCommand;
+      });
+    });
+
+    await test('Back to Top button appears on scroll and scrolls cleanly back to top', async () => {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(200);
+      assert.strictEqual(await page.locator('#backToTopBtn').evaluate(el => el.classList.contains('visible')), false);
+      await page.evaluate(() => window.scrollTo(0, 1200));
+      await page.waitForTimeout(250);
+      assert.strictEqual(await page.locator('#backToTopBtn').evaluate(el => el.classList.contains('visible')), true);
+      await page.click('#backToTopBtn');
+      await page.waitForTimeout(650);
+      const topAfterClick = await page.evaluate(() => window.scrollY || window.pageYOffset);
+      assert.ok(topAfterClick < 150, `Expected Back to Top scroll near 0, got scrollY=${topAfterClick}`);
     });
 
     await test('Contact form validates empty/invalid input, clears cleanly, and prepares honest mailto handoff', async () => {
@@ -708,7 +811,8 @@ async function test(name, fn) {
       await shot(mobilePage, 'mobile_light.png');
     });
 
-    await test('Mobile navigation drawer opens, navigates links cleanly, closes via Search, and fits', async () => {
+    await test('Mobile navigation drawer opens, closes via Escape/Backdrop/Search, and fits without overlap', async () => {
+      assert.strictEqual(await mobilePage.locator('#mobileSearchBtn').count(), 0, 'Duplicate #mobileSearchBtn should not exist inside mobile drawer');
       await mobilePage.click('#menuToggle');
       await mobilePage.waitForTimeout(250);
       assert.strictEqual(await mobilePage.locator('#primaryNav').evaluate(el => el.classList.contains('open')), true);
@@ -716,20 +820,42 @@ async function test(name, fn) {
       const overflow = await mobilePage.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
       assert.strictEqual(overflow, false);
 
+      // Escape key closes mobile nav drawer & returns focus to toggle button
+      await mobilePage.keyboard.press('Escape');
+      await mobilePage.waitForTimeout(200);
+      assert.strictEqual(await mobilePage.locator('#primaryNav').evaluate(el => el.classList.contains('open')), false);
+      const returnedToToggle = await mobilePage.locator('#menuToggle').evaluate(el => document.activeElement === el);
+      assert.strictEqual(returnedToToggle, true, 'Mobile drawer Escape did not restore focus to menuToggle');
+
       // Clicking a mobile nav link actually navigates & closes the drawer (not blocked by backdrop!)
+      await mobilePage.click('#menuToggle');
+      await mobilePage.waitForTimeout(250);
       await mobilePage.click('#primaryNav a[href="#skills"]');
       await mobilePage.waitForTimeout(450);
       assert.strictEqual(await mobilePage.locator('#primaryNav').evaluate(el => el.classList.contains('open')), false);
 
-      // Reopen drawer and click Mobile Search -> closes nav drawer and opens search modal
+      // Reopen drawer and click sticky #siteSearchBtn -> closes nav drawer, opens Search, restores focus to #siteSearchBtn
       await mobilePage.click('#menuToggle');
       await mobilePage.waitForTimeout(250);
-      await mobilePage.click('#mobileSearchBtn');
+      await mobilePage.click('#siteSearchBtn');
       await mobilePage.waitForTimeout(250);
       assert.strictEqual(await mobilePage.locator('#primaryNav').evaluate(el => el.classList.contains('open')), false);
       assert.strictEqual(await mobilePage.locator('#searchModal').evaluate(el => el.classList.contains('open')), true);
       await mobilePage.click('#searchCloseBtn');
       await mobilePage.waitForTimeout(200);
+      const focusReturnedMobile = await mobilePage.locator('#siteSearchBtn').evaluate(el => document.activeElement === el);
+      assert.strictEqual(focusReturnedMobile, true, 'Closing mobile search did not restore focus to #siteSearchBtn');
+
+      // Scroll down & verify mobile Floating Contact and Back to Top buttons do not overlap
+      await mobilePage.evaluate(() => window.scrollTo(0, 700));
+      await mobilePage.waitForTimeout(250);
+      const rectsOk = await mobilePage.evaluate(() => {
+        const btt = document.getElementById('backToTopBtn').getBoundingClientRect();
+        const fab = document.getElementById('floatingContactBtn').getBoundingClientRect();
+        const vertGap = fab.top - btt.bottom;
+        return { bttHeight: btt.height, fabHeight: fab.height, vertGap };
+      });
+      assert.ok(rectsOk.vertGap >= 4, `Mobile Back-to-Top and Floating Contact overlap/touch (gap=${rectsOk.vertGap}px)`);
     });
 
     await test('Mobile certificate lightbox fits inside 390px viewport with zero overflow', async () => {
@@ -739,6 +865,88 @@ async function test(name, fn) {
       const dialogOverflow = await mobilePage.locator('.cert-modal-dialog').evaluate(el => el.scrollWidth > el.clientWidth + 2);
       assert.strictEqual(dialogOverflow, false, 'Mobile cert modal overflows horizontally');
       await mobilePage.click('#certModalCloseBtn');
+      await mobilePage.waitForTimeout(200);
+    });
+
+    await test('Mobile overhaul compresses scroll height, renders 6 schematics, and operates tabs/accordions/jump-bar cleanly', async () => {
+      const schematicCount = await mobilePage.locator('#projectsGrid .project-schematic-preview svg.schematic-svg').count();
+      assert.strictEqual(schematicCount, 6, `Expected 6 project schematic SVGs, found ${schematicCount}`);
+
+      const jumpLinksOk = await mobilePage.evaluate(() => {
+        const links = Array.from(document.querySelectorAll('#mobileJumpBar a'));
+        return links.length >= 6 && links.every(a => {
+          const href = a.getAttribute('href') || '';
+          return href.startsWith('#') && Boolean(document.querySelector(href));
+        });
+      });
+      assert.strictEqual(jumpLinksOk, true, 'Mobile quick jump bar links failed resolution');
+
+      await mobilePage.evaluate(() => window.scrollTo(0, 0));
+      await mobilePage.waitForTimeout(250);
+      await shot(mobilePage, 'mobile_hero.png');
+
+      await mobilePage.locator('#projectsGrid').scrollIntoViewIfNeeded();
+      await mobilePage.waitForTimeout(250);
+      await shot(mobilePage, 'mobile_projects.png');
+
+      // Mobile tabs in About, Workflow, and Skills switch visible cards cleanly
+      await mobilePage.click('#aboutTabsBar .mobile-tab-btn[data-tab-index="1"]');
+      await mobilePage.waitForTimeout(150);
+      const aboutTabState = await mobilePage.evaluate(() => {
+        const cards = Array.from(document.querySelectorAll('#aboutGrid .about-card'));
+        return {
+          firstVisible: window.getComputedStyle(cards[0]).display !== 'none',
+          secondVisible: window.getComputedStyle(cards[1]).display !== 'none',
+          secondActive: cards[1].classList.contains('mobile-tab-active'),
+        };
+      });
+      assert.deepStrictEqual(aboutTabState, { firstVisible: false, secondVisible: true, secondActive: true });
+
+      await mobilePage.click('#workflowTabsBar .mobile-tab-btn[data-tab-index="1"]');
+      await mobilePage.waitForTimeout(150);
+      const wfActive = await mobilePage.locator('#workflowGrid .workflow-pillar-card').nth(1).evaluate(el => el.classList.contains('mobile-tab-active'));
+      assert.strictEqual(wfActive, true);
+
+      await mobilePage.click('#skillsTabsBar .mobile-tab-btn[data-tab-index="1"]');
+      await mobilePage.waitForTimeout(150);
+      const skillTabActive = await mobilePage.locator('#skillsGrid .skill-cat-card').nth(1).evaluate(el => el.classList.contains('mobile-tab-active'));
+      assert.strictEqual(skillTabActive, true);
+
+      // Skill Traceability Matrix accordion expands and collapses
+      assert.strictEqual(await mobilePage.locator('#s2sTableWrap').evaluate(el => el.classList.contains('is-open')), false);
+      await mobilePage.click('#s2sToggleBtn');
+      await mobilePage.waitForTimeout(150);
+      assert.strictEqual(await mobilePage.locator('#s2sTableWrap').evaluate(el => el.classList.contains('is-open')), true);
+      await mobilePage.click('#s2sToggleBtn');
+      await mobilePage.waitForTimeout(150);
+
+      // Experience accordions: card 0 starts expanded, card 1 starts collapsed and expands on click
+      const expInitial = await mobilePage.evaluate(() => {
+        const cards = Array.from(document.querySelectorAll('#experienceList .exp-card'));
+        const body1 = cards[1] ? cards[1].querySelector('.exp-details-body') : null;
+        return {
+          card0Expanded: cards[0] ? cards[0].classList.contains('is-expanded') : false,
+          card1Expanded: cards[1] ? cards[1].classList.contains('is-expanded') : false,
+          body1Hidden: body1 ? window.getComputedStyle(body1).display === 'none' : false,
+        };
+      });
+      assert.deepStrictEqual(expInitial, { card0Expanded: true, card1Expanded: false, body1Hidden: true });
+
+      await mobilePage.locator('#experienceList .exp-card').nth(1).locator('.exp-mobile-toggle').click();
+      await mobilePage.waitForTimeout(150);
+      assert.strictEqual(await mobilePage.locator('#experienceList .exp-card').nth(1).evaluate(el => el.classList.contains('is-expanded')), true);
+      // Collapse back before measuring compressed document height
+      await mobilePage.locator('#experienceList .exp-card').nth(1).locator('.exp-mobile-toggle').click();
+      await mobilePage.waitForTimeout(150);
+
+      // Check vertical scroll reduction & zero horizontal overflow
+      const metrics = await mobilePage.evaluate(() => ({
+        scrollHeight: document.documentElement.scrollHeight,
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+      }));
+      assert.ok(metrics.scrollHeight < 22000, `Expected mobile scrollHeight < 22000px, got ${metrics.scrollHeight}px`);
+      assert.strictEqual(metrics.scrollWidth <= metrics.clientWidth, true, `Mobile overflow detected: ${metrics.scrollWidth} > ${metrics.clientWidth}`);
     });
 
     await test('Zero JavaScript page errors, console errors, failed requests, or 4xx/5xx responses', async () => {

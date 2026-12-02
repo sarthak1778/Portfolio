@@ -810,12 +810,12 @@ h2 {
 /* Credibility Strip */
 .credibility-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 14px 18px;
+  padding: 14px 16px;
 }
 
 .cred-item {
@@ -825,10 +825,10 @@ h2 {
 
 .cred-val {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: clamp(1.05rem, 1.45vw, 1.2rem);
   font-weight: 700;
   color: var(--copper);
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .cred-lbl {
@@ -3288,16 +3288,11 @@ h2 {
 /* Responsive Design Breakpoints */
 .nav-group-header,
 .nav-mobile-section-header,
-.nav-mobile-socials,
-#mobileSearchBtn {
+.nav-mobile-socials {
   display: none;
 }
 
 @media (max-width: 1120px) {
-  #mobileSearchBtn {
-    display: inline-flex;
-  }
-
   .menu-toggle {
     display: inline-flex;
   }

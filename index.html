@@ -315,16 +315,6 @@
           </div>
         </div>
 
-        <button class="topbar-search-btn" id="mobileSearchBtn" type="button"
-          style="margin: 10px 14px 14px; width: calc(100% - 28px); justify-content: center;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <circle cx="11" cy="11" r="8" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg>
-          <span>Search Portfolio</span>
-          <kbd>Ctrl K</kbd>
-        </button>
-
         <div class="nav-mobile-socials">
           <a href="https://github.com/sarthak1778" target="_blank" rel="noopener noreferrer"
             class="btn btn-ghost nav-social-btn" title="GitHub: sarthak1778">
@@ -491,6 +481,16 @@
       </div>
     </section>
 
+    <!-- Mobile Quick-Jump Strip (hidden on desktop) -->
+    <nav class="mobile-jump-bar wrap" id="mobileJumpBar" aria-label="Quick section jump">
+      <a href="#projects" class="mobile-jump-pill">Work</a>
+      <a href="#skills" class="mobile-jump-pill">Skills</a>
+      <a href="#experience" class="mobile-jump-pill">Experience</a>
+      <a href="#certificates" class="mobile-jump-pill">Certs</a>
+      <a href="#linkedin" class="mobile-jump-pill">LinkedIn</a>
+      <a href="#contact" class="mobile-jump-pill mobile-jump-cta">Contact</a>
+    </nav>
+
     <!-- 01.5 Verified Highlights / At a Glance Section -->
 
     <section class="section-pad wrap" id="overview">
@@ -526,6 +526,7 @@
         </div>
       </div>
 
+      <div class="mobile-swipe-hint">← Swipe overview highlights →</div>
       <div class="overview-grid">
         <!-- 1. Headline Capstone -->
         <a href="#pmsm-major" class="overview-card" title="Jump to Major Project: PMSM Speed Control">
@@ -620,6 +621,8 @@
           event logistics, and observational nature photography (@_nature_156).</p>
       </div>
 
+      <div class="mobile-tabs-bar" id="aboutTabsBar" role="tablist" aria-label="Domain Focus Tabs"></div>
+
       <div class="about-grid" id="aboutGrid">
 
         <div class="about-card">
@@ -685,6 +688,8 @@
             fundamentals with intelligent development workflows.
           </p>
         </div>
+
+        <div class="mobile-tabs-bar" id="workflowTabsBar" role="tablist" aria-label="AI Workflow Pillars"></div>
 
         <div class="workflow-pillars-grid" id="workflowGrid">
           <div class="workflow-pillar-card">
@@ -889,6 +894,7 @@
         <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Commercial Web</button>
       </div>
 
+      <div class="mobile-swipe-hint">← Swipe 6 project decks →</div>
       <div class="projects-grid" id="projectsGrid">
 
         <article class="project-card is-featured" id="hybrid-ann-pid-pmsm">
@@ -1086,6 +1092,8 @@
         </p>
       </div>
 
+      <div class="mobile-tabs-bar" id="skillsTabsBar" role="tablist" aria-label="Skill Pillars"></div>
+
       <div class="skills-categories-grid" id="skillsGrid">
         <!-- Populated from PROFILE_DATA.technicalSkills -->
       </div>
@@ -1099,7 +1107,8 @@
             Direct traceability connecting core engineering skills to practical applications and repositories.
           </p>
         </div>
-        <div class="s2s-table-wrap">
+        <button type="button" class="mobile-accordion-toggle" id="s2sToggleBtn" aria-expanded="false" aria-controls="s2sTableWrap">View Skill Traceability Matrix ▾</button>
+        <div class="s2s-table-wrap" id="s2sTableWrap">
           <table class="s2s-table" id="s2sTable">
             <thead>
               <tr>
@@ -1142,6 +1151,7 @@
       </div>
 
       <!-- Public Repositories Cards Grid -->
+      <div class="mobile-swipe-hint">← Swipe public repositories →</div>
       <div class="repos-grid" id="reposGrid">
         <!-- Live populated via /api/activity or loadFallbackTelemetry() -->
       </div>
@@ -1221,6 +1231,7 @@
       </div>
 
       <!-- Certificates Grid -->
+      <div class="mobile-swipe-hint">← Swipe certificates to inspect →</div>
       <div class="certs-grid" id="certsGrid">
         <!-- Rendered dynamically from PROFILE_DATA.certifications -->
       </div>
@@ -1254,6 +1265,7 @@
         </p>
       </div>
 
+      <div class="mobile-swipe-hint">← Swipe LinkedIn milestones →</div>
       <div class="linkedin-cards" id="linkedinCards">
         <!-- Populated from PROFILE_DATA.linkedinActivity -->
       </div>
@@ -1354,7 +1366,7 @@
               Embedded C++ firmware, Arduino/ESP8266 sensing hardware, and MATLAB/Simulink control modeling.
             </p>
             <a href="mailto:sarthakchoudhary1778@gmail.com?subject=Project%20Discussion:%20Engineering%20Internships"
-              class="btn btn-primary" style="font-size: 11px; justify-content: center;">
+              class="btn btn-primary btn-sm" style="justify-content: center;">
               Discuss Engineering Role ↗
             </a>
           </div>
@@ -1364,7 +1376,7 @@
             <p style="font-size: 12.5px; color: var(--text-dim); margin: 0; line-height: 1.5;">
               Mobile-first static web platforms, documentation portals, and cloud-hosted utilities.
             </p>
-            <a href="#projects" class="btn btn-secondary" style="font-size: 11px; justify-content: center;">
+            <a href="#projects" class="btn btn-secondary btn-sm" style="justify-content: center;">
               View Selected Work ↓
             </a>
           </div>
@@ -1375,7 +1387,7 @@
               Nature visual storytelling, campus workshops, and technical documentation visuals.
             </p>
             <a href="https://www.instagram.com/_nature_156/" target="_blank" rel="noopener noreferrer"
-              class="btn btn-secondary" style="font-size: 11px; justify-content: center;">
+              class="btn btn-secondary btn-sm" style="justify-content: center;">
               View Photography Portfolio ↗
             </a>
           </div>

@@ -374,6 +374,12 @@ function renderProfileContent() {
         </div>
       </div>
     `).join('');
+    setupMobileTabs({
+      barId: 'aboutTabsBar',
+      containerId: 'aboutGrid',
+      itemSelector: '.about-card',
+      shortLabels: ['Embedded', 'IoT', 'Control', 'AI / ML', 'Software']
+    });
   }
 
   if (data.engineeringWorkflow) {
@@ -394,6 +400,12 @@ function renderProfileContent() {
           <p class="workflow-pillar-desc">${escapeHtml(pillar.summary)}</p>
         </div>
       `).join('');
+      setupMobileTabs({
+        barId: 'workflowTabsBar',
+        containerId: 'workflowGrid',
+        itemSelector: '.workflow-pillar-card',
+        shortLabels: ['Gemini', 'C++ Debug', 'Problem-Solving', 'HW Visuals', 'AI Experiments']
+      });
     }
   }
 
@@ -416,6 +428,24 @@ function renderProfileContent() {
         </div>
       </div>
     `).join('');
+    setupMobileTabs({
+      barId: 'skillsTabsBar',
+      containerId: 'skillsGrid',
+      itemSelector: '.skill-cat-card',
+      shortLabels: ['Electrical', 'Embedded & SW', 'AI & Analytics', 'Management']
+    });
+  }
+
+  const s2sToggleBtn = document.getElementById('s2sToggleBtn');
+  const s2sTableWrap = document.getElementById('s2sTableWrap');
+  if (s2sToggleBtn && s2sTableWrap && !s2sToggleBtn.dataset.bound) {
+    s2sToggleBtn.dataset.bound = 'true';
+    s2sToggleBtn.addEventListener('click', () => {
+      const nextOpen = !s2sTableWrap.classList.contains('is-open');
+      s2sTableWrap.classList.toggle('is-open', nextOpen);
+      s2sToggleBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      s2sToggleBtn.textContent = nextOpen ? 'Hide Skill Traceability Matrix ▴' : 'View Skill Traceability Matrix ▾';
+    });
   }
 
   // 3b. Skills-to-Services Pipeline Table
@@ -437,27 +467,58 @@ function renderProfileContent() {
   // 4. Featured Projects Grid
   renderProjects('all');
 
-  // 6. Experience & Leadership
+  // 6. Experience & Leadership (accordion toggle on mobile)
   const expEl = document.getElementById('experienceList');
   if (expEl && Array.isArray(data.experience)) {
-    expEl.innerHTML = data.experience.map(e => `
-      <div class="exp-card circuit-timeline-node" id="${escapeHtml(e.id)}">
+    expEl.innerHTML = data.experience.map((e, idx) => `
+      <div class="exp-card circuit-timeline-node${idx === 0 ? ' is-expanded' : ''}" id="${escapeHtml(e.id)}">
         <div class="exp-header">
           <div>
             <div class="exp-role">${escapeHtml(e.role)}</div>
             <div class="exp-org">${escapeHtml(e.organization)} • ${escapeHtml(e.location)}</div>
           </div>
-          <div style="text-align: right;">
+          <div class="exp-header-meta">
             <span class="badge badge-copper">${escapeHtml(e.badge)}</span>
             <div class="exp-period" style="margin-top: 4px;">${escapeHtml(e.period)}</div>
+            <button type="button" class="exp-mobile-toggle" aria-expanded="${idx === 0 ? 'true' : 'false'}" aria-controls="${escapeHtml(e.id)}-details" aria-label="Toggle details for ${escapeHtml(e.role)}">
+              ${idx === 0 ? 'Less ▴' : 'Details ▾'}
+            </button>
           </div>
         </div>
-        <p class="exp-desc">${escapeHtml(e.description)}</p>
-        <ul class="exp-highlights">
-          ${e.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}
-        </ul>
+        <div class="exp-details-body" id="${escapeHtml(e.id)}-details">
+          <p class="exp-desc">${escapeHtml(e.description)}</p>
+          <ul class="exp-highlights">
+            ${e.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}
+          </ul>
+        </div>
       </div>
     `).join('');
+
+    expEl.querySelectorAll('.exp-card').forEach(card => {
+      const btn = card.querySelector('.exp-mobile-toggle');
+      const header = card.querySelector('.exp-header');
+      const toggleCard = () => {
+        const nextOpen = !card.classList.contains('is-expanded');
+        card.classList.toggle('is-expanded', nextOpen);
+        if (btn) {
+          btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+          btn.textContent = nextOpen ? 'Less ▴' : 'Details ▾';
+        }
+      };
+      if (btn) {
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          toggleCard();
+        });
+      }
+      if (header) {
+        header.addEventListener('click', () => {
+          if (window.matchMedia('(max-width: 768px)').matches) {
+            toggleCard();
+          }
+        });
+      }
+    });
   }
 
   const opsGridEl = document.getElementById('leadershipOpsGrid');
@@ -530,7 +591,7 @@ function renderProfileContent() {
       return `
       <article class="cert-card" data-category="${escapeHtml(c.categoryFilter || 'all')}" data-cert-id="${escapeHtml(c.id)}">
         ${safeImg ? `
-          <button type="button" class="cert-thumb-container" onclick="openCertLightbox('${escapeHtml(c.id)}')" aria-label="Inspect certificate ${escapeHtml(c.title)}">
+          <div class="cert-thumb-container" onclick="openCertLightbox('${escapeHtml(c.id)}')" aria-hidden="true">
             <img src="${escapeHtml(safeImg)}" alt="${escapeHtml(c.title)}" class="cert-thumb-img" loading="lazy" />
             <div class="cert-thumb-overlay">
               <span class="cert-zoom-btn">
@@ -539,7 +600,7 @@ function renderProfileContent() {
               </span>
             </div>
             <div class="cert-category-badge">${escapeHtml(c.category || 'Credential')}</div>
-          </button>
+          </div>
         ` : `
           <div class="cert-text-thumb-banner">
             <span class="badge badge-teal">${escapeHtml(c.source || 'Verified Credential')}</span>
@@ -795,6 +856,90 @@ function renderProfileContent() {
   }
 }
 
+const PROJECT_SCHEMATICS = {
+  'hybrid-ann-pid-pmsm': `
+    <svg viewBox="0 0 360 92" aria-hidden="true" class="schematic-svg">
+      <line x1="24" y1="74" x2="342" y2="74" stroke="var(--border-bright)" stroke-width="1"/>
+      <line x1="24" y1="16" x2="24" y2="74" stroke="var(--border-bright)" stroke-width="1"/>
+      <line x1="24" y1="30" x2="342" y2="30" stroke="var(--teal)" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <path d="M 24 72 Q 52 18 96 28 T 185 30 L 336 30" fill="none" stroke="var(--copper)" stroke-width="2.2"/>
+      <path d="M 24 70 L 44 20 L 66 52 L 106 48 L 155 48 L 336 48" fill="none" stroke="var(--teal)" stroke-width="1.4" opacity="0.8"/>
+      <circle cx="44" cy="20" r="3" fill="var(--copper)"/>
+      <text x="52" y="21" fill="var(--copper)" font-size="8.5" font-family="var(--font-mono)">80 N·m STARTUP</text>
+      <text x="206" y="43" fill="var(--teal)" font-size="8.5" font-family="var(--font-mono)">35 N·m STEADY (FOC/SVPWM)</text>
+    </svg>`,
+  'smart-plant-monitoring': `
+    <svg viewBox="0 0 360 92" aria-hidden="true" class="schematic-svg">
+      <rect x="16" y="26" width="76" height="40" rx="5" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.4"/>
+      <text x="54" y="44" text-anchor="middle" fill="var(--text)" font-size="8.5" font-family="var(--font-mono)">SOIL + DHT11</text>
+      <text x="54" y="57" text-anchor="middle" fill="var(--teal)" font-size="7.5" font-family="var(--font-mono)">ADC SENSORS</text>
+      <line x1="92" y1="46" x2="128" y2="46" stroke="var(--copper)" stroke-width="1.6"/>
+      <rect x="128" y="22" width="92" height="48" rx="5" fill="var(--surface)" stroke="var(--copper)" stroke-width="1.6"/>
+      <text x="174" y="43" text-anchor="middle" fill="var(--text)" font-size="8.5" font-family="var(--font-mono)">ARDUINO + ESP8266</text>
+      <text x="174" y="57" text-anchor="middle" fill="var(--copper)" font-size="7.5" font-family="var(--font-mono)">HYSTERESIS LOGIC</text>
+      <line x1="220" y1="36" x2="256" y2="28" stroke="var(--teal)" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <line x1="220" y1="56" x2="256" y2="64" stroke="var(--copper)" stroke-width="1.6"/>
+      <rect x="256" y="14" width="88" height="26" rx="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.2"/>
+      <text x="300" y="30" text-anchor="middle" fill="var(--teal)" font-size="8" font-family="var(--font-mono)">HTTP THINGSPEAK</text>
+      <rect x="256" y="52" width="88" height="26" rx="4" fill="var(--surface)" stroke="var(--copper)" stroke-width="1.2"/>
+      <text x="300" y="68" text-anchor="middle" fill="var(--copper)" font-size="8" font-family="var(--font-mono)">5V RELAY + PUMP</text>
+    </svg>`,
+  'ultrasonic-radar': `
+    <svg viewBox="0 0 360 92" aria-hidden="true" class="schematic-svg">
+      <path d="M 85 80 A 85 68 0 0 1 255 80" fill="none" stroke="var(--border-bright)" stroke-width="1.2"/>
+      <path d="M 113 80 A 57 45 0 0 1 227 80" fill="none" stroke="var(--border-bright)" stroke-width="1"/>
+      <path d="M 142 80 A 28 22 0 0 1 198 80" fill="none" stroke="var(--border-bright)" stroke-width="1"/>
+      <line x1="170" y1="80" x2="232" y2="28" stroke="var(--teal)" stroke-width="1.8"/>
+      <line x1="170" y1="80" x2="112" y2="34" stroke="var(--copper)" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <circle cx="212" cy="44" r="4.5" fill="var(--copper)"/>
+      <circle cx="170" cy="80" r="4" fill="var(--teal)"/>
+      <text x="270" y="38" fill="var(--copper)" font-size="8.5" font-family="var(--font-mono)">180° SWEEP</text>
+      <text x="270" y="53" fill="var(--teal)" font-size="8" font-family="var(--font-mono)">±1 CM RANGE</text>
+    </svg>`,
+  'temp-controlled-fan': `
+    <svg viewBox="0 0 360 92" aria-hidden="true" class="schematic-svg">
+      <line x1="26" y1="70" x2="210" y2="70" stroke="var(--border-bright)" stroke-width="1"/>
+      <path d="M 32 62 L 96 62 L 96 26 L 176 26" fill="none" stroke="var(--copper)" stroke-width="2"/>
+      <path d="M 176 26 L 176 62 L 64 62" fill="none" stroke="var(--teal)" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text x="96" y="18" text-anchor="middle" fill="var(--copper)" font-size="8" font-family="var(--font-mono)">32°C ON</text>
+      <text x="176" y="79" text-anchor="middle" fill="var(--teal)" font-size="8" font-family="var(--font-mono)">28°C OFF</text>
+      <rect x="234" y="20" width="108" height="52" rx="5" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.3"/>
+      <text x="288" y="42" text-anchor="middle" fill="var(--text)" font-size="11" font-family="var(--font-mono)">32.4°C [ON]</text>
+      <text x="288" y="59" text-anchor="middle" fill="var(--teal)" font-size="7.5" font-family="var(--font-mono)">SSD1306 I2C OLED</text>
+    </svg>`,
+  'voice-emotion-recognition': `
+    <svg viewBox="0 0 360 92" aria-hidden="true" class="schematic-svg">
+      <path d="M 16 46 Q 28 18 40 46 T 64 46 T 88 46 T 112 46 T 136 46" fill="none" stroke="var(--copper)" stroke-width="1.8"/>
+      <rect x="160" y="50" width="8" height="22" rx="1.5" fill="var(--teal)"/>
+      <rect x="174" y="34" width="8" height="38" rx="1.5" fill="var(--copper)"/>
+      <rect x="188" y="24" width="8" height="48" rx="1.5" fill="var(--teal)"/>
+      <rect x="202" y="40" width="8" height="32" rx="1.5" fill="var(--copper)"/>
+      <rect x="216" y="18" width="8" height="54" rx="1.5" fill="var(--teal)"/>
+      <rect x="230" y="36" width="8" height="36" rx="1.5" fill="var(--copper)"/>
+      <rect x="254" y="24" width="90" height="44" rx="5" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.2"/>
+      <text x="299" y="44" text-anchor="middle" fill="var(--text)" font-size="8.5" font-family="var(--font-mono)">40 MFCC BANDS</text>
+      <text x="299" y="57" text-anchor="middle" fill="var(--teal)" font-size="7.5" font-family="var(--font-mono)">SVM / MLP CLASS</text>
+    </svg>`,
+  'prakash-jewellers': `
+    <svg viewBox="0 0 360 92" aria-hidden="true" class="schematic-svg">
+      <rect x="22" y="18" width="66" height="56" rx="6" fill="var(--surface)" stroke="var(--copper)" stroke-width="1.4"/>
+      <rect x="30" y="26" width="50" height="10" rx="2" fill="var(--copper)" opacity="0.35"/>
+      <rect x="30" y="42" width="22" height="22" rx="2" fill="var(--teal)" opacity="0.35"/>
+      <rect x="58" y="42" width="22" height="22" rx="2" fill="var(--copper)" opacity="0.25"/>
+      <line x1="88" y1="46" x2="132" y2="46" stroke="var(--teal)" stroke-width="1.6"/>
+      <rect x="132" y="24" width="96" height="44" rx="5" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.3"/>
+      <text x="180" y="44" text-anchor="middle" fill="var(--text)" font-size="8.5" font-family="var(--font-mono)">VERCEL EDGE</text>
+      <text x="180" y="57" text-anchor="middle" fill="var(--teal)" font-size="7.5" font-family="var(--font-mono)">STATIC CDN</text>
+      <line x1="228" y1="46" x2="262" y2="46" stroke="var(--copper)" stroke-width="1.6"/>
+      <rect x="262" y="28" width="80" height="36" rx="5" fill="var(--surface)" stroke="var(--copper)" stroke-width="1.3"/>
+      <text x="302" y="49" text-anchor="middle" fill="var(--copper)" font-size="8.5" font-family="var(--font-mono)">WHATSAPP CTA</text>
+    </svg>`
+};
+
+function getProjectSchematicSvg(projectId) {
+  return PROJECT_SCHEMATICS[projectId] || '';
+}
+
 // ---------- Projects Filter & Render ----------
 function renderProjects(filter = 'all') {
   const projectsEl = document.getElementById('projectsGrid');
@@ -815,13 +960,14 @@ function renderProjects(filter = 'all') {
   projectsEl.innerHTML = items.map(p => {
     const canShowMedia = window.canRenderProjectImg ? window.canRenderProjectImg(p.image, p.imageFallback) : Boolean(p.image);
     const mediaSrc = window.resolveProjectImgSrc ? window.resolveProjectImgSrc(p.image, p.imageFallback) : p.image;
+    const schematicSvg = getProjectSchematicSvg(p.id);
     return `
     <article class="project-card ${p.featured ? 'is-featured' : ''}" id="${escapeHtml(p.id)}">
       ${canShowMedia && mediaSrc ? `
         <div class="project-card-media">
           <img src="${escapeHtml(mediaSrc)}" alt="${escapeHtml(p.title)} visual preview" class="project-card-img" ${p.imageFallback && mediaSrc !== p.imageFallback ? `data-fallback-src="${escapeHtml(p.imageFallback)}"` : ''} onerror="handleProjectImageError(this)" />
         </div>
-      ` : ''}
+      ` : (schematicSvg ? `<div class="project-schematic-preview">${schematicSvg}</div>` : '')}
       <div class="project-card-top">
         <span class="badge badge-neutral">${escapeHtml(p.category)}</span>
         <span class="badge ${p.id === 'hybrid-ann-pid-pmsm' || p.status.includes('PROGRESS') ? 'badge-teal' : (p.status === 'PRODUCTION' ? 'badge-copper' : 'badge-neutral')}">${escapeHtml(p.status)}</span>
@@ -1089,6 +1235,7 @@ async function fetchLiveTelemetry() {
     // 1. Ticker
     const tickerMsg = document.getElementById('tickerMsg');
     const tickerTime = document.getElementById('tickerTime');
+    const isLiveGithub = Boolean(data.sources && data.sources.github === 'ok');
     if (tickerMsg && data.latestActivity) {
       const act = data.latestActivity;
       if (act.title && act.description) {
@@ -1100,11 +1247,13 @@ async function fetchLiveTelemetry() {
       } else if (act.description) {
         tickerMsg.textContent = act.description;
       } else {
-        tickerMsg.textContent = 'Live GitHub & LinkedIn telemetry active.';
+        tickerMsg.textContent = isLiveGithub
+          ? 'GitHub & LinkedIn activity synced.'
+          : 'Cached engineering & GitHub activity snapshot.';
       }
     }
     if (tickerTime) {
-      tickerTime.textContent = 'Live Synced';
+      tickerTime.textContent = isLiveGithub ? 'Live Synced' : 'Cached Snapshot';
     }
 
     // 2. GitHub Stats
@@ -1236,6 +1385,8 @@ function loadFallbackTelemetry() {
 
   const tickerMsg = document.getElementById('tickerMsg');
   if (tickerMsg) tickerMsg.textContent = 'Completed capstone: Hybrid ANN-PID PMSM motor speed regulation in MATLAB/Simulink.';
+  const tickerTime = document.getElementById('tickerTime');
+  if (tickerTime) tickerTime.textContent = 'Static Snapshot';
 }
 
 // ---------- Master Static Sections Renderer ----------
@@ -1255,6 +1406,40 @@ function escapeHtml(str) {
 function isProjectRepoUploaded(url) {
   if (typeof url !== 'string') return false;
   return /^https?:\/\/(www\.)?github\.com\/[^/\s?#]+\/[^/\s?#]+/i.test(url.trim());
+}
+
+// Helper: Shared mobile pill-tab switcher for multi-card grids (desktop displays full grid unchanged)
+function setupMobileTabs({ barId, containerId, itemSelector, shortLabels }) {
+  const bar = document.getElementById(barId);
+  const container = document.getElementById(containerId);
+  if (!bar || !container) return;
+  const items = Array.from(container.querySelectorAll(itemSelector));
+  if (items.length <= 1) {
+    bar.innerHTML = '';
+    return;
+  }
+
+  bar.innerHTML = items.map((_, idx) => {
+    const label = (shortLabels && shortLabels[idx]) ? shortLabels[idx] : `Item ${idx + 1}`;
+    return `<button type="button" class="mobile-tab-btn${idx === 0 ? ' active' : ''}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" data-tab-index="${idx}">${escapeHtml(label)}</button>`;
+  }).join('');
+
+  const activate = (activeIdx) => {
+    items.forEach((item, idx) => item.classList.toggle('mobile-tab-active', idx === activeIdx));
+    bar.querySelectorAll('.mobile-tab-btn').forEach((btn, idx) => {
+      const active = idx === activeIdx;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  };
+
+  activate(0);
+  bar.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.getAttribute('data-tab-index') || '0', 10);
+      activate(idx);
+    });
+  });
 }
 
 // Helper: Format Date
