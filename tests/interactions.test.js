@@ -91,6 +91,30 @@ async function fetchStatus(urlPath) {
   });
 }
 
+function postJson(urlPath, payload) {
+  return new Promise((resolve, reject) => {
+    const bodyStr = JSON.stringify(payload);
+    const req = http.request(`${BASE_URL}${urlPath}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(bodyStr)
+      }
+    }, res => {
+      const chunks = [];
+      res.on('data', c => chunks.push(c));
+      res.on('end', () => resolve({
+        status: res.statusCode,
+        headers: res.headers,
+        body: Buffer.concat(chunks).toString('utf8')
+      }));
+    });
+    req.on('error', reject);
+    req.write(bodyStr);
+    req.end();
+  });
+}
+
 async function shot(page, name) {
   if (!SCREENSHOT_DIR) return;
   fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
@@ -151,6 +175,43 @@ async function test(name, fn) {
       assert.ok(Array.isArray(certsJson.certifications) && certsJson.certifications.length === 12);
     });
 
+    await test('Modular CSS/JS assets and optimized WebP certificates serve cleanly', async () => {
+      for (const asset of ['/css/main.css', '/css/features.css', '/js/main.js', '/js/features.js', '/data/profile-data.js']) {
+        const res = await fetchStatus(asset);
+        assert.strictEqual(res.status, 200, `${asset} returned ${res.status}`);
+      }
+      const webpRes = await fetchStatus('/Certificate/matlab%20onramp.webp');
+      assert.strictEqual(webpRes.status, 200);
+      assert.strictEqual(webpRes.headers['content-type'], 'image/webp');
+    });
+
+    await test('API /api/contact validates payloads, filters honeypot, and provides honest fallback when unconfigured', async () => {
+      const badRes = await postJson('/api/contact', { name: 'A', email: 'bad', message: 'short' });
+      assert.strictEqual(badRes.status, 400);
+      assert.strictEqual(JSON.parse(badRes.body).ok, false);
+
+      const spamRes = await postJson('/api/contact', {
+        name: 'Bot',
+        email: 'bot@example.com',
+        message: 'Testing spam honeypot rejection path.',
+        website: 'https://spam.invalid'
+      });
+      assert.strictEqual(spamRes.status, 200);
+      assert.strictEqual(JSON.parse(spamRes.body).mode, 'filtered');
+
+      const unconfRes = await postJson('/api/contact', {
+        name: 'Recruiter Test',
+        email: 'recruiter@example.com',
+        topic: 'Engineering Internship / Hiring',
+        message: 'Hello Sarthak, checking direct contact endpoint behavior.'
+      });
+      assert.strictEqual(unconfRes.status, 200);
+      const unconfJson = JSON.parse(unconfRes.body);
+      assert.strictEqual(unconfJson.ok, false);
+      assert.strictEqual(unconfJson.configured, false);
+      assert.strictEqual(unconfJson.mode, 'mailto-fallback');
+    });
+
     console.log('\nRunning Desktop (1440x900) Light & Dark Theme tests...');
     const context = await browser.newContext({
       viewport: { width: 1440, height: 900 },
@@ -203,11 +264,74 @@ async function test(name, fn) {
       assert.strictEqual(await page.locator('#footerLastUpdated').count(), 0);
       assert.strictEqual(await page.locator('footer a[href="/sync"]').count(), 0);
       const bodyText = await page.locator('body').innerText();
-      for (const forbidden of ['8.39', 'SIMULATION IN PROGRESS', '4 FEEDS', 'TECHNICAL SPECIFICATION', 'Formspree', 'MPPT Solar Boost Converter', 'System Readiness']) {
+      for (const forbidden of [
+        '8.39',
+        'SIMULATION IN PROGRESS',
+        '4 FEEDS',
+        'TECHNICAL SPECIFICATION',
+        'Formspree',
+        'MPPT Solar Boost Converter',
+        'System Readiness',
+        'Google Gemini Campus Ambassador',
+        'Ayush Thakur',
+        'InterviewGen',
+        '854 followers',
+        '69 profile views'
+      ]) {
         assert.ok(!bodyText.includes(forbidden), `Forbidden text found: ${forbidden}`);
       }
       assert.ok(bodyText.includes('8.11 CGPA'));
       assert.ok(bodyText.includes('COMPLETED PROJECT'));
+    });
+
+    await test('LinkedIn profile audit enhancements render accurately across About, Workflow, Skills, Leadership, Certs & Activity', async () => {
+      assert.strictEqual(await page.locator('#aboutLead p').count(), 3, 'About lead should contain 3 concise paragraphs');
+      assert.strictEqual(await page.locator('#workflowGrid .workflow-pillar-card').count(), 5, 'Engineering Workflow should display 5 pillars');
+      const wfText = await page.locator('#engineering-workflow').innerText();
+      for (const term of ['Engineering Workflow & Applied AI', 'Google Gemini', 'C++ Debugging', 'Hardware Concept Visualisation']) {
+        assert.ok(wfText.includes(term), `Missing workflow term: ${term}`);
+      }
+
+      const skillCats = await page.locator('#skillsGrid .skill-cat-title span:first-child').evaluateAll(els => els.map(el => el.textContent.trim()));
+      assert.deepStrictEqual(
+        skillCats,
+        ['Electrical Engineering', 'Embedded & Software', 'AI & Analytics', 'Management & Communication']
+      );
+
+      await page.locator('#engineering-workflow').scrollIntoViewIfNeeded();
+      await page.waitForTimeout(200);
+      await shot(page, 'workflow_about.png');
+
+      assert.strictEqual(await page.locator('#experienceList .exp-card').count(), 8, 'Experience should include 8 verified roles');
+      assert.strictEqual(await page.locator('#leadershipOpsGrid .leadership-ops-card').count(), 4, 'Leadership & Operations should have 4 mapped cards');
+      const expOpsText = await page.locator('#experience').innerText();
+      for (const term of ['Google Student Ambassador 2026', 'Susamskriti Cultural Club', 'O3 Events Management Company', 'Aero India 2025', 'Sponsorship Coordination', 'Event Logistics', 'Stakeholder Communication']) {
+        assert.ok(expOpsText.includes(term), `Missing experience/leadership term: ${term}`);
+      }
+
+      const certTitles = await page.locator('#certsGrid .cert-title').allInnerTexts();
+      for (const expectedCert of [
+        'Deloitte Australia - Data Analytics Job Simulation',
+        'Siemens — Project Manager Job Simulation',
+        'MATLAB Onramp',
+        'Power Systems Simulation Onramp',
+        'Simulation & Analysis of EV using MATLAB'
+      ]) {
+        assert.ok(certTitles.some(t => t.includes(expectedCert)), `Missing Phase 4 certificate: ${expectedCert}`);
+      }
+
+      const liCards = await page.locator('#linkedinCards .li-card').count();
+      assert.strictEqual(liCards, 7, 'LinkedIn showcase should display 7 curated milestones');
+      const liHrefs = await page.locator('#linkedinCards .li-card a').evaluateAll(els => els.map(a => a.getAttribute('href')));
+      for (const href of liHrefs) {
+        assert.ok(/^https:\/\/www\.linkedin\.com\//.test(href || ''), `Invalid LinkedIn URL: ${href}`);
+      }
+      const firstLiText = await page.locator('#linkedinCards .li-card').first().innerText();
+      assert.ok(firstLiText.includes('Deloitte Australia'), 'Most recent Deloitte milestone should be first');
+
+      await page.locator('#linkedin').scrollIntoViewIfNeeded();
+      await page.waitForTimeout(250);
+      await shot(page, 'experience_linkedin.png');
     });
 
     await test('Header navigation has 8 consolidated links and zero desktop wrapping/overflow', async () => {
@@ -269,6 +393,17 @@ async function test(name, fn) {
       await page.click('.filter-btn[data-filter="all"]');
     });
 
+    await test('Projects without uploaded GitHub repos hide GitHub buttons on cards and in modal', async () => {
+      const cardGithubLinks = await page.locator('#projectsGrid .project-card .project-actions a[href*="github.com"]').count();
+      assert.strictEqual(cardGithubLinks, 0, 'Project cards should not display GitHub buttons when files are not on GitHub');
+
+      const liveDemoCount = await page.locator('#prakash-jewellers .project-actions a[href="https://prakashjewellers.vercel.app/"]').count();
+      assert.strictEqual(liveDemoCount, 1, 'Prakash Jewellers Live Demo button should remain visible');
+
+      const repoSectionLinks = await page.locator('#github a[href*="github.com/sarthak1778/"]').count();
+      assert.ok(repoSectionLinks >= 3, 'Real uploaded repositories in #github section should remain intact');
+    });
+
     await test('Case study modal opens, navigates Next/Prev, closes on Escape & restores focus', async () => {
       const trigger = page.locator('#pmsm-major .case-study-trigger');
       await trigger.focus();
@@ -277,11 +412,13 @@ async function test(name, fn) {
       assert.strictEqual(await page.locator('#caseStudyModal').evaluate(el => el.classList.contains('open')), true);
       assert.strictEqual(await page.locator('#modalTitle').innerText(), 'Hybrid ANN-PID PMSM Speed Control');
       assert.strictEqual(await page.locator('#modalBadge').innerText(), 'COMPLETED PROJECT');
+      assert.strictEqual(await page.locator('#modalFooter a[href*="github.com"]').count(), 0, 'Modal footer should hide GitHub button when project has no GitHub repo');
       await shot(page, 'case_study_modal.png');
 
       await page.click('#modalNextProjectBtn');
       await page.waitForTimeout(150);
       assert.strictEqual(await page.locator('#modalTitle').innerText(), 'Smart Plant Monitoring & Automated Irrigation');
+      assert.strictEqual(await page.locator('#modalFooter a[href*="github.com"]').count(), 0);
       await page.click('#modalPrevProjectBtn');
       await page.waitForTimeout(150);
       assert.strictEqual(await page.locator('#modalTitle').innerText(), 'Hybrid ANN-PID PMSM Speed Control');
@@ -291,6 +428,14 @@ async function test(name, fn) {
       assert.strictEqual(await page.locator('#caseStudyModal').evaluate(el => el.classList.contains('open')), false);
       const focusReturned = await trigger.evaluate(el => document.activeElement === el);
       assert.strictEqual(focusReturned, true, 'Focus did not return to case study trigger');
+
+      // Verify Prakash Jewellers modal retains Live Demo without a GitHub button
+      await page.click('#prakash-jewellers .case-study-trigger');
+      await page.waitForTimeout(200);
+      assert.strictEqual(await page.locator('#modalFooter a[href="https://prakashjewellers.vercel.app/"]').count(), 1);
+      assert.strictEqual(await page.locator('#modalFooter a[href*="github.com"]').count(), 0);
+      await page.click('#modalFooterCloseBtn');
+      await page.waitForTimeout(150);
     });
 
     await test('Search (Ctrl+K) searches, filters, keyboard-navigates, handles empty state, and closes', async () => {
@@ -460,6 +605,30 @@ async function test(name, fn) {
       assert.strictEqual(await page.locator('#directContactForm').isVisible(), true);
       assert.strictEqual(await page.locator('#formSuccessCard').isVisible(), false);
       assert.strictEqual(await page.locator('#contactSenderName').inputValue(), '');
+    });
+
+    await test('Contact form switches cleanly to direct API delivery confirmation when /api/contact succeeds', async () => {
+      await page.evaluate(() => { window.__capturedMailto = []; });
+      await page.route('**/api/contact', route => route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: true, configured: true, mode: 'email-api', id: 'mock-msg-1' })
+      }));
+
+      await page.fill('#contactSenderName', 'API Recruiter');
+      await page.fill('#contactSenderEmail', 'hiring@example.com');
+      await page.fill('#contactBodyText', 'Direct API delivery test message with valid length.');
+      await page.click('#contactFormSubmitBtn');
+      await page.waitForTimeout(250);
+
+      assert.strictEqual(await page.evaluate(() => window.__capturedMailto.length), 0, 'Direct API delivery should not open mailto fallback');
+      assert.strictEqual(await page.locator('#formSuccessCard').isVisible(), true);
+      assert.strictEqual(await page.locator('#formSuccessTitle').innerText(), 'Message Delivered Directly');
+      assert.strictEqual(await page.locator('#mailtoFallbackLink').isVisible(), false);
+
+      await page.unroute('**/api/contact');
+      await page.click('#resetFormBtn');
+      await page.waitForTimeout(150);
     });
 
     await test('Floating Quick Actions menu opens cleanly with 4 streamlined actions and closes on Escape', async () => {

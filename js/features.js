@@ -139,12 +139,15 @@
       const sections = [
         { title: '01 / Introduction & Hero', desc: 'Profile summary, positioning statement, 8.11 CGPA academic record, Google Student Ambassador 2026', target: '#hero', type: 'sections' },
         { title: '01A / Overview & Highlights', desc: 'At a glance engineering highlights, completed PMSM capstone summary, GitHub & roles', target: '#overview', type: 'sections' },
-        { title: '01B / About Sarthak', desc: 'Embedded firmware, IoT hardware, MATLAB/Simulink, and engineering background', target: '#about', type: 'sections' },
+        { title: '01B / About Sarthak', desc: 'EEE at Sir MVIT, embedded hardware, MATLAB/Simulink, Google Gemini workflows, leadership & photography', target: '#about', type: 'sections' },
+        { title: '01C / Engineering Workflow & Applied AI', desc: 'Google Gemini, C++ debugging, AI-assisted problem-solving, hardware concept visualisation & validation discipline', target: '#engineering-workflow', type: 'sections' },
         { title: '02 / Selected Engineering Work', desc: 'PMSM Hybrid ANN-PID capstone, IoT Smart Irrigation, Radar, Smart Fan, Voice ML, Commercial Web', target: '#projects', type: 'projects' },
-        { title: '03 / Technical Capabilities', desc: 'Electrical/control, embedded/IoT, software, AI/ML competencies & traceability table', target: '#skills', type: 'skills' },
+        { title: '03 / Technical Capabilities', desc: 'Electrical engineering, embedded & software, AI & analytics, management & communication competencies', target: '#skills', type: 'skills' },
         { title: '03B / GitHub Repositories', desc: 'Public GitHub repositories, codebases, and commit activity', target: '#github', type: 'projects' },
-        { title: '04 / Experience & Leadership', desc: 'Google Student Ambassador 2026, Kreo, Susamskriti, Quillz, Team Electrimo, Aero India 2025', target: '#experience', type: 'experience' },
-        { title: '05 / Education & Credentials', desc: 'Sir MVIT 8.11 CGPA, MathWorks, Coursera, DeepLearning.AI, Siemens, Deloitte certificates', target: '#certificates', type: 'certificates' },
+        { title: '04 / Experience & Leadership', desc: 'Google Student Ambassador 2026, Susamskriti Cultural Club, O3 Events, Aero India 2025, Team Electrimo', target: '#experience', type: 'experience' },
+        { title: '04B / Leadership & Operations', desc: 'Sponsorship coordination, event logistics, stakeholder communication, and team collaboration records', target: '#leadership-operations', type: 'experience' },
+        { title: '05 / Education & Credentials', desc: 'Sir MVIT 8.11 CGPA, MathWorks, Coursera, Siemens, Deloitte, EV MATLAB certificates', target: '#certificates', type: 'certificates' },
+        { title: '05D / LinkedIn Milestones & Activity', desc: 'Curated LinkedIn announcements covering certifications, Google Gemini workflows, and GSA 2026', target: '#linkedin', type: 'sections' },
         { title: '06 / Beyond Engineering & Photography', desc: 'Nature and macro photography portfolio (@_nature_156) and visual storytelling', target: '#creative-photography', type: 'sections' },
         { title: '06B / Work With Me', desc: 'Engineering internships, embedded IoT prototyping, web showcases, visual media', target: '#work-with-me', type: 'sections' },
         { title: '06C / Frequently Asked Questions', desc: 'Internships, 2027 graduating batch availability, PMSM simulations, embedded hardware', target: '#faq', type: 'sections' },
@@ -476,15 +479,20 @@
   }
 
   // =========================================================================
-  // 06. CONTACT FORM VALIDATION & HONEST EMAIL-CLIENT HANDOFF
+  // 06. CONTACT FORM VALIDATION, API DISPATCH & EMAIL-CLIENT FALLBACK
   // =========================================================================
   function initEnhancedForm() {
     const form = $('#directContactForm');
     const successCard = $('#formSuccessCard');
+    const successIcon = $('#formSuccessIcon');
+    const successTitle = $('#formSuccessTitle');
+    const successDesc = $('#formSuccessDesc');
+    const submitBtn = $('#contactFormSubmitBtn');
     const resetFormBtn = $('#resetFormBtn');
     const clearFormBtn = $('#clearFormBtn');
     const mailtoFallbackLink = $('#mailtoFallbackLink');
     const copyDraftBtn = $('#copyDraftBtn');
+    const honeypotInput = $('#contactWebsiteField');
 
     if (!form) return;
 
@@ -494,8 +502,63 @@
     const topicInput = $('#contactTopic');
     const alertBox = $('#contactFormAlert');
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     let lastPreparedDraftText = '';
+    const originalSubmitLabel = submitBtn ? submitBtn.textContent.trim() : 'Send Message ↗';
+
+    function launchMailtoFallback(mailtoUrl) {
+      if (typeof window.__interceptMailto === 'function') {
+        window.__interceptMailto(mailtoUrl);
+        return;
+      }
+      const tempLink = document.createElement('a');
+      tempLink.href = mailtoUrl;
+      tempLink.style.display = 'none';
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      document.body.removeChild(tempLink);
+    }
+
+    function showSuccessState({ name, topic, mode, mailtoUrl }) {
+      const safeName = safeEscape(name);
+      const safeTopic = safeEscape(topic);
+      if (!successCard) {
+        showFormAlert(
+          mode === 'email-api'
+            ? '<strong>✓ Message delivered directly</strong> to sarthakchoudhary1778@gmail.com.'
+            : '<strong>✉ Email draft prepared</strong> — complete sending in your email application.',
+          false
+        );
+        return;
+      }
+
+      if (mailtoFallbackLink) {
+        mailtoFallbackLink.href = mailtoUrl;
+        mailtoFallbackLink.style.display = mode === 'email-api' ? 'none' : 'inline-flex';
+      }
+      if (successIcon) {
+        successIcon.textContent = mode === 'email-api' ? '✓' : '✉';
+      }
+      if (successTitle) {
+        successTitle.textContent = mode === 'email-api'
+          ? 'Message Delivered Directly'
+          : 'Email Draft Prepared for Your Mail App';
+      }
+      if (successDesc) {
+        successDesc.innerHTML = mode === 'email-api'
+          ? `Thank you, <strong id="successSenderName">${safeName}</strong>! Your message regarding <strong id="successTopic">${safeTopic}</strong> has been sent directly to <strong>sarthakchoudhary1778@gmail.com</strong>.`
+          : `Thank you, <strong id="successSenderName">${safeName}</strong>! Your email app has been prompted to open a pre-filled draft for <strong id="successTopic">${safeTopic}</strong> addressed to <strong>sarthakchoudhary1778@gmail.com</strong>. Complete sending in your email app—or use the options below if no mail client opened.`;
+      } else {
+        const senderNameEl = $('#successSenderName');
+        if (senderNameEl) senderNameEl.textContent = name;
+        const topicEl = $('#successTopic');
+        if (topicEl) topicEl.textContent = topic;
+      }
+
+      form.style.display = 'none';
+      successCard.style.display = 'block';
+      if (resetFormBtn) resetFormBtn.focus();
+    }
 
     function showFormAlert(htmlMsg, isError = true) {
       if (!alertBox) return;
@@ -581,7 +644,7 @@
       });
     }
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       hideFormAlert();
 
@@ -593,7 +656,7 @@
         form.classList.remove('form-shake');
         void form.offsetWidth;
         form.classList.add('form-shake');
-        showFormAlert('<strong>✕ Please check the highlighted fields</strong> before preparing your email draft.', true);
+        showFormAlert('<strong>✕ Please check the highlighted fields</strong> before sending your inquiry.', true);
         if (!isNameValid && nameInput) nameInput.focus();
         else if (!isEmailValid && emailInput) emailInput.focus();
         else if (!isMsgValid && msgInput) msgInput.focus();
@@ -608,6 +671,7 @@
       const email = emailInput.value.trim();
       const topic = topicInput ? topicInput.value : 'General Inquiry';
       const message = msgInput.value.trim();
+      const website = honeypotInput ? honeypotInput.value.trim() : '';
 
       const subjectText = `[Portfolio Inquiry] ${topic} - from ${name}`;
       const bodyText = `Hi Sarthak,\n\nName: ${name}\nEmail: ${email}\nTopic: ${topic}\n\nMessage:\n${message}\n\n---\nPrepared via sarthak-choudhary.vercel.app contact form.`;
@@ -616,36 +680,59 @@
       const mailtoUrl = `mailto:sarthakchoudhary1778@gmail.com?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
       window.__lastPreparedMailto = mailtoUrl;
 
-      if (mailtoFallbackLink) {
-        mailtoFallbackLink.href = mailtoUrl;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
       }
 
-      // Trigger email client handoff safely via anchor element
-      if (typeof window.__interceptMailto === 'function') {
-        window.__interceptMailto(mailtoUrl);
-      } else {
-        const tempLink = document.createElement('a');
-        tempLink.href = mailtoUrl;
-        tempLink.style.display = 'none';
-        document.body.appendChild(tempLink);
-        tempLink.click();
-        document.body.removeChild(tempLink);
-      }
+      try {
+        let deliveredViaApi = false;
+        if (window.location.protocol !== 'file:') {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 4000);
+          try {
+            const res = await fetch('/api/contact', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name, email, topic, message, website }),
+              signal: controller.signal
+            });
+            clearTimeout(timer);
+            const json = await res.json().catch(() => ({}));
 
-      if (successCard) {
-        form.style.display = 'none';
-        successCard.style.display = 'block';
-        const senderNameEl = $('#successSenderName');
-        if (senderNameEl) senderNameEl.textContent = name;
-        const topicEl = $('#successTopic');
-        if (topicEl) topicEl.textContent = topic;
-        if (resetFormBtn) resetFormBtn.focus();
-      } else {
-        showFormAlert('<strong>✉ Email draft prepared</strong> — complete sending in your email application.', false);
-      }
+            if (res.ok && json && json.ok && (json.mode === 'email-api' || json.mode === 'filtered')) {
+              deliveredViaApi = true;
+              showSuccessState({ name, topic, mode: 'email-api', mailtoUrl });
+              if (typeof window.showToast === 'function') {
+                window.showToast('Message delivered directly to Sarthak!', 'success');
+              }
+              return;
+            }
 
-      if (typeof window.showToast === 'function') {
-        window.showToast('Email draft prepared! Opening your email client...', 'success');
+            if ((res.status === 400 || res.status === 429) && json && json.error && json.mode !== 'mailto-fallback') {
+              showFormAlert(`<strong>✕ Unable to send:</strong> ${safeEscape(json.error)}`, true);
+              if (typeof window.showToast === 'function') {
+                window.showToast(json.error, 'error');
+              }
+              return;
+            }
+          } catch (_) {
+            clearTimeout(timer);
+          }
+        }
+
+        if (!deliveredViaApi) {
+          launchMailtoFallback(mailtoUrl);
+          showSuccessState({ name, topic, mode: 'mailto-fallback', mailtoUrl });
+          if (typeof window.showToast === 'function') {
+            window.showToast('Email draft prepared! Opening your email client...', 'success');
+          }
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalSubmitLabel;
+        }
       }
     });
 

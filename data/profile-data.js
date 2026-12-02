@@ -6,9 +6,14 @@ const PROFILE_DATA = {
     "name": "Sarthak Choudhary",
     "handle": "sarthak1778",
     "headline": "Google Student Ambassador 2026 | B.E Student | EEE Dept | Sir M Visvesvaraya Institute Of Technology",
-    "subheadline": "Embedded Systems • IoT • Control Systems • AI",
-    "positioning": "Building intelligent hardware-software systems that connect sensing, control, automation, and AI.",
-    "bio": "Final-year Electrical & Electronics Engineering undergraduate at Sir M Visvesvaraya Institute of Technology, Bengaluru (8.11 CGPA, 2027 batch) and a Google Student Ambassador 2026. I design and build embedded hardware on Arduino, ESP8266, and ESP32 alongside MATLAB/Simulink motor control simulations and applied ML pipelines. I am seeking engineering internships and entry-level roles in embedded systems, IoT, and control engineering.",
+    "subheadline": "Embedded Systems • IoT Hardware • Control Systems • Google Gemini & Applied AI",
+    "positioning": "Building intelligent systems at the intersection of electrical engineering, embedded hardware, software, and applied AI.",
+    "bio": "I am an Electrical & Electronics Engineering undergraduate at Sir M. Visvesvaraya Institute of Technology, Bengaluru (8.11 CGPA, 2027 batch) and a Google Student Ambassador 2026, interested in building intelligent systems across electrical engineering, embedded technologies, software, and artificial intelligence.",
+    "aboutParagraphs": [
+      "I am an Electrical & Electronics Engineering student at Sir M. Visvesvaraya Institute of Technology, Bengaluru (8.11 CGPA, 2027 batch) and a Google Student Ambassador 2026, interested in building intelligent systems at the intersection of electrical engineering, embedded technologies, software, and artificial intelligence.",
+      "My work spans MATLAB/Simulink-based engineering simulations, microcontroller-driven IoT prototypes, software development, and applied AI. Alongside engineering fundamentals, I explore how intelligent tools such as Google Gemini improve problem-solving, C++ debugging, and concept exploration without replacing hardware or mathematical validation.",
+      "Beyond the engineering lab, I contribute to student leadership, corporate sponsorship coordination, large-scale event logistics, and observational nature photography (@_nature_156)."
+    ],
     "email": "sarthakchoudhary1778@gmail.com",
     "phone": "+91 93416 64156",
     "location": "Greater Bengaluru Area, India",
@@ -18,8 +23,6 @@ const PROFILE_DATA = {
     "githubUrl": "https://github.com/sarthak1778",
     "linkedinUrl": "https://www.linkedin.com/in/sarthak-choudhary-455098293/",
     "linkedinHandle": "@sarthak-choudhary",
-    "linkedinFollowers": "854",
-    "linkedinConnections": "500+",
     "topSkills": [
       "Photography",
       "Event Management",
@@ -31,7 +34,40 @@ const PROFILE_DATA = {
     "instagramHandle": "@sarthakchoudhary_21",
     "livePortfolioUrl": "https://sarthak-choudhary.vercel.app/",
     "avatarUrl": "/apple-touch-icon.png",
-    "resumeObjective": "Electrical & Electronics Engineering undergraduate at Sir M Visvesvaraya Institute of Technology (8.11 CGPA) specializing in embedded firmware, IoT architectures, motor control simulations, and technical software. Demonstrated experience building working physical prototypes (ESP8266/Arduino), neural network adaptive motor simulations (MATLAB/Simulink), and production web applications. Active Google Student Ambassador 2026 (GID: 4918) experienced in AI-accelerated engineering workflows."
+    "resumeObjective": "Electrical & Electronics Engineering undergraduate at Sir M Visvesvaraya Institute of Technology (8.11 CGPA, 2027 batch) specializing in embedded firmware, IoT architectures, motor control simulations, and technical software. Demonstrated experience building working physical prototypes (ESP8266/Arduino), neural network adaptive motor simulations (MATLAB/Simulink), and production web applications. Active Google Student Ambassador 2026 (GID: 4918) experienced in AI-assisted engineering workflows and student developer enablement."
+  },
+  "engineeringWorkflow": {
+    "title": "Engineering Workflow & Applied AI",
+    "eyebrow": "01C // Applied AI Workflow",
+    "description": "I use AI-assisted development tools to accelerate technical exploration, debug programming challenges, refine engineering logic, and visualise implementation concepts. My approach combines engineering fundamentals with intelligent development workflows.",
+    "validationNote": "AI tools accelerate exploration and debugging—they never replace circuit analysis, MATLAB/Simulink verification, or physical prototype testing, and are presented strictly as development workflow practices rather than standalone engineering projects.",
+    "pillars": [
+      {
+        "title": "Google Gemini",
+        "tag": "AI TOOLING",
+        "summary": "Applied across campus workshops and daily technical workflows to explore API patterns, structure design notes, and clarify system trade-offs."
+      },
+      {
+        "title": "C++ Debugging",
+        "tag": "FIRMWARE WORKFLOW",
+        "summary": "Rapidly isolate microcontroller logic errors, timing bugs, and serial state-machine issues in embedded C++ before bench verification."
+      },
+      {
+        "title": "AI-Assisted Problem-Solving",
+        "tag": "ITERATIVE LOGIC",
+        "summary": "Brainstorm algorithmic approaches and evaluate edge cases across Python signal processing, control scripts, and responsive web utilities."
+      },
+      {
+        "title": "Hardware Concept Visualisation",
+        "tag": "PRE-BUILD EXPLORATION",
+        "summary": "Map sensor-actuator wiring layouts, pin budgets, and enclosure concepts ahead of breadboard wiring and physical component assembly."
+      },
+      {
+        "title": "Applied AI Experimentation",
+        "tag": "WORKFLOW ADVOCACY",
+        "summary": "Explore structured prompting and LLM developer tools responsibly as an engineering multiplier alongside empirical measurement."
+      }
+    ]
   },
   "photography": {
     "displayName": "Nature Photography",
@@ -148,230 +184,175 @@ const PROFILE_DATA = {
   ],
   "technicalSkills": {
     "electrical": {
-      "category": "Electrical & Control Engineering",
+      "category": "Electrical Engineering",
       "skills": [
         {
+          "name": "Power Systems",
+          "project": "Simscape & Microgrid Onramp",
+          "link": "#certificates"
+        },
+        {
           "name": "Power Electronics",
-          "project": "PMSM Inverter Stages",
+          "project": "SVPWM Inverter Stages",
           "link": "#hybrid-ann-pid-pmsm"
         },
         {
-          "name": "PMSM Motor Drives",
-          "project": "PMSM Speed Control",
-          "link": "#hybrid-ann-pid-pmsm"
+          "name": "Electric Vehicle Simulation",
+          "project": "5-Day EV MATLAB Program",
+          "link": "#certificates"
         },
         {
-          "name": "PWM / SVPWM Generation",
-          "project": "Inverter Gating Signals",
+          "name": "Motor Drives",
+          "project": "Hybrid ANN-PID PMSM Control",
           "link": "#hybrid-ann-pid-pmsm"
         },
         {
           "name": "Control Systems",
-          "project": "Transfer Function Modeling",
-          "link": "#hybrid-ann-pid-pmsm"
-        },
-        {
-          "name": "PID Tuning",
-          "project": "Dynamic Closed-Loop",
-          "link": "#hybrid-ann-pid-pmsm"
-        },
-        {
-          "name": "ANN-Based Control",
-          "project": "Adaptive Neural PID",
+          "project": "Dynamic Closed-Loop & Simulink",
           "link": "#hybrid-ann-pid-pmsm"
         }
       ]
     },
-    "embedded": {
-      "category": "Embedded Systems & IoT",
+    "embeddedSoftware": {
+      "category": "Embedded & Software",
       "skills": [
         {
-          "name": "Arduino Uno",
-          "project": "Ultrasonic Radar & Smart Plant",
-          "link": "#ultrasonic-radar"
-        },
-        {
-          "name": "ESP8266",
-          "project": "Smart Plant Monitoring",
+          "name": "C++",
+          "project": "Embedded Firmware & Debugging",
           "link": "#smart-plant-monitoring"
         },
         {
-          "name": "ESP32",
-          "project": "IoT Prototypes",
-          "link": "#skills"
-        },
-        {
-          "name": "Raspberry Pi",
-          "project": "Embedded Linux",
-          "link": "#skills"
-        },
-        {
-          "name": "Sensors (DHT11, Soil, HC-SR04)",
-          "project": "Hardware Builds",
-          "link": "#smart-plant-monitoring"
-        },
-        {
-          "name": "Relay Modules & Actuators",
-          "project": "Temp Controlled Fan",
-          "link": "#temp-controlled-fan"
-        },
-        {
-          "name": "OLED & I2C LCD",
-          "project": "Sensor Displays",
+          "name": "Embedded Systems",
+          "project": "Arduino, ESP8266 & Sensors",
           "link": "#ultrasonic-radar"
         },
         {
-          "name": "Servo Systems (SG90)",
-          "project": "Radar Sweep Mechanism",
-          "link": "#ultrasonic-radar"
-        }
-      ]
-    },
-    "languages": {
-      "category": "Programming & Software",
-      "skills": [
+          "name": "Hardware Visualisation",
+          "project": "Pre-Build Concept Mapping",
+          "link": "#engineering-workflow"
+        },
         {
-          "name": "C++ (Embedded)",
-          "project": "Smart Plant Monitoring",
+          "name": "IoT",
+          "project": "ThingSpeak Cloud HTTP Telemetry",
           "link": "#smart-plant-monitoring"
         },
         {
-          "name": "Python",
-          "project": "Voice Emotion Recognition",
-          "link": "#voice-emotion-recognition"
-        },
-        {
-          "name": "Java",
-          "project": "Object-Oriented Systems",
-          "link": "#skills"
-        },
-        {
-          "name": "JavaScript & HTML5/CSS3",
-          "project": "Prakash Jewellers Portal",
+          "name": "Software Development",
+          "project": "Python, JS & Commercial Web",
           "link": "#prakash-jewellers"
-        },
-        {
-          "name": "SQL",
-          "project": "Coursera Data Analytics",
-          "link": "#certifications"
         }
       ]
     },
-    "ai": {
-      "category": "AI & Intelligent Systems",
+    "aiAnalytics": {
+      "category": "AI & Analytics",
       "skills": [
         {
-          "name": "Machine Learning (Scikit-Learn)",
-          "project": "Voice Emotion Recognition",
-          "link": "#voice-emotion-recognition"
-        },
-        {
-          "name": "ANN (Neural Networks)",
-          "project": "Hybrid ANN-PID PMSM",
-          "link": "#hybrid-ann-pid-pmsm"
-        },
-        {
-          "name": "Audio Processing / MFCC",
-          "project": "Voice Emotion Recognition",
-          "link": "#voice-emotion-recognition"
-        },
-        {
-          "name": "LLM Integration",
-          "project": "DocMind-AI",
-          "link": "#github"
-        },
-        {
-          "name": "Google Gemini & Prompting",
-          "project": "Google Student Ambassador",
+          "name": "Google Gemini",
+          "project": "Google Student Ambassador 2026",
           "link": "#experience"
+        },
+        {
+          "name": "AI-Assisted Development",
+          "project": "Gemini Workflows & Prototyping",
+          "link": "#engineering-workflow"
+        },
+        {
+          "name": "Data Analytics",
+          "project": "Deloitte & Coursera Credentials",
+          "link": "#certificates"
+        },
+        {
+          "name": "Forensic Technology",
+          "project": "Deloitte Analytics Simulation",
+          "link": "#certificates"
+        },
+        {
+          "name": "Problem-Solving",
+          "project": "MFCC ML & Control Tuning",
+          "link": "#voice-emotion-recognition"
         }
       ]
     },
-    "simulation": {
-      "category": "Simulation & Engineering Tools",
+    "management": {
+      "category": "Management & Communication",
       "skills": [
         {
-          "name": "MATLAB",
-          "project": "Mathematical Modeling",
-          "link": "#hybrid-ann-pid-pmsm"
+          "name": "Project Management",
+          "project": "Siemens Project Manager Simulation",
+          "link": "#certificates"
         },
         {
-          "name": "Simulink & Simscape",
-          "project": "Drive System Architecture",
-          "link": "#hybrid-ann-pid-pmsm"
+          "name": "KPI Development",
+          "project": "Siemens Dashboards & Metrics",
+          "link": "#certificates"
         },
         {
-          "name": "Arduino IDE",
-          "project": "Firmware Compilation",
-          "link": "#smart-plant-monitoring"
+          "name": "Event Management",
+          "project": "O3 Events, Aero India & Chess Open",
+          "link": "#leadership-operations"
         },
         {
-          "name": "Git & GitHub",
-          "project": "Version Control & Repositories",
-          "link": "#github"
+          "name": "Sponsorship Coordination",
+          "project": "Susamskriti Cultural Club Lead",
+          "link": "#leadership-operations"
         },
         {
-          "name": "Vercel Edge Deployment",
-          "project": "Prakash Jewellers & Portfolio",
-          "link": "#prakash-jewellers"
+          "name": "Stakeholder Communication",
+          "project": "Brand Partnerships & Coordination",
+          "link": "#leadership-operations"
         }
       ]
     }
   },
   "skillsGrouped": {
-    "embeddedIot": {
-      "domain": "embedded-iot",
-      "category": "Embedded Systems & IoT",
-      "skills": [
-        "Arduino Uno",
-        "ESP8266",
-        "ESP32",
-        "Raspberry Pi",
-        "Sensors (DHT11, Soil, HC-SR04)",
-        "Relay Actuators",
-        "OLED & I2C LCD",
-        "Servo Systems",
-        "ThingSpeak Cloud Telemetry"
-      ]
-    },
-    "electricalControl": {
+    "electricalEngineering": {
       "domain": "electrical-control",
-      "category": "Electrical & Control Systems",
+      "category": "Electrical Engineering",
       "skills": [
-        "MATLAB & Simulink",
+        "Power Systems",
         "Power Electronics",
-        "PMSM Motor Drives",
-        "PWM Generation",
+        "Electric Vehicle Simulation",
+        "Motor Drives",
         "Control Systems",
-        "PID Tuning",
-        "ANN-Based Control",
+        "MATLAB & Simulink",
         "Simscape Electrical"
       ]
     },
-    "aiMl": {
-      "domain": "ai-ml",
-      "category": "AI & Machine Learning",
-      "skills": [
-        "Google Gemini",
-        "Artificial Neural Networks (ANN)",
-        "Machine Learning",
-        "Audio Processing / MFCC",
-        "LLM Integration",
-        "Prompt Engineering"
-      ]
-    },
-    "softwareWeb": {
-      "domain": "software-web",
-      "category": "Software & Web Engineering",
+    "embeddedSoftware": {
+      "domain": "embedded-iot",
+      "category": "Embedded & Software",
       "skills": [
         "C++",
-        "Python",
-        "Java",
-        "JavaScript (Vanilla)",
-        "HTML5 & CSS3",
-        "Git & GitHub",
-        "REST APIs",
-        "Vercel"
+        "Embedded Systems",
+        "Hardware Visualisation",
+        "IoT",
+        "Software Development",
+        "Arduino Uno & ESP8266",
+        "Python & JavaScript"
+      ]
+    },
+    "aiAnalytics": {
+      "domain": "ai-ml",
+      "category": "AI & Analytics",
+      "skills": [
+        "Google Gemini",
+        "AI-Assisted Development",
+        "Data Analytics",
+        "Forensic Technology",
+        "Problem-Solving",
+        "Machine Learning (ANN / MFCC)"
+      ]
+    },
+    "managementCommunication": {
+      "domain": "operations-leadership",
+      "category": "Management & Communication",
+      "skills": [
+        "Project Management",
+        "KPI Development",
+        "Event Management",
+        "Sponsorship Coordination",
+        "Stakeholder Communication",
+        "Team Collaboration"
       ]
     },
     "creativeMedia": {
@@ -380,182 +361,10 @@ const PROFILE_DATA = {
       "skills": [
         "Nature Photography (_nature_156)",
         "Visual Storytelling",
-        "Digital Content Creation",
-        "AI Video Editing",
-        "AI-Assisted Content Creation"
+        "Digital Content Creation"
       ]
     }
   },
-  "services": [
-    {
-      "id": "embedded-iot",
-      "categoryKey": "embedded",
-      "title": "Embedded Systems & IoT Prototyping",
-      "scope": "Hardware Prototyping & Connected Sensors",
-      "skills": [
-        "Arduino Uno",
-        "ESP32",
-        "ESP8266",
-        "Raspberry Pi",
-        "Sensors",
-        "PIR Sensor",
-        "DHT11",
-        "LDR",
-        "Capacitive Soil Moisture Sensor",
-        "Relay Modules",
-        "IoT Architecture",
-        "ThingSpeak"
-      ],
-      "description": "Development and prototyping of Arduino and IoT-based systems including sensor integration, monitoring systems, automation and cloud-connected prototypes.",
-      "disclaimer": "Focused on functional benchtop and field-testing prototypes (non-industrial deployment).",
-      "actionText": "Discuss an IoT Prototype",
-      "actionLink": "mailto:sarthakchoudhary1778@gmail.com?subject=Inquiry:%20Embedded%20Systems%20%26%20IoT%20Prototyping",
-      "evidenceProject": "smart-plant-monitoring",
-      "evidenceLabel": "Smart Plant Monitoring System"
-    },
-    {
-      "id": "matlab-simulink",
-      "categoryKey": "engineering",
-      "title": "MATLAB & Simulink",
-      "scope": "Simulation, Modeling & Motor Control",
-      "skills": [
-        "MATLAB",
-        "Simulink",
-        "Control Systems",
-        "PID Control",
-        "ANN-PID",
-        "Motor Control",
-        "PMSM",
-        "PWM",
-        "Power Electronics"
-      ],
-      "description": "MATLAB and Simulink support for engineering simulation, control-system modelling, motor-drive studies and academic technical projects.",
-      "disclaimer": "Based on validated mathematical modeling and completed simulation research.",
-      "actionText": "Discuss Simulation Project",
-      "actionLink": "mailto:sarthakchoudhary1778@gmail.com?subject=Inquiry:%20MATLAB%20%26%20Simulink%20Project",
-      "evidenceProject": "hybrid-ann-pid-pmsm",
-      "evidenceLabel": "PMSM ANN-PID Speed Control Project"
-    },
-    {
-      "id": "engineering-development",
-      "categoryKey": "engineering",
-      "title": "Engineering Project Development",
-      "scope": "End-to-End System Development & Design",
-      "skills": [
-        "Circuit Design",
-        "Embedded Systems",
-        "Sensors",
-        "Microcontrollers",
-        "Control Systems",
-        "Power Electronics",
-        "Motor Drives",
-        "Simulation",
-        "IoT Architecture"
-      ],
-      "description": "Support for academic and prototype-level engineering projects involving embedded systems, IoT, sensors, automation, simulation and electrical/electronics applications.",
-      "disclaimer": "Ethical engineering and technical advisory support exclusively (no examination or impersonation assistance).",
-      "actionText": "Discuss Engineering Project",
-      "actionLink": "mailto:sarthakchoudhary1778@gmail.com?subject=Inquiry:%20Engineering%20Project%20Development",
-      "evidenceProject": "ultrasonic-radar",
-      "evidenceLabel": "Ultrasonic Radar & Embedded Builds"
-    },
-    {
-      "id": "python-ai",
-      "categoryKey": "softwareAi",
-      "title": "Python & AI Project Development",
-      "scope": "ML Prototypes & Signal Analysis",
-      "skills": [
-        "Python",
-        "AI",
-        "ANN",
-        "Machine Learning",
-        "LLM Integration",
-        "Prompt Engineering",
-        "Voice Emotion Recognition",
-        "Signal Processing"
-      ],
-      "description": "Development support for Python-based AI and machine-learning prototypes, data-driven experiments, signal-processing applications and AI-integrated projects.",
-      "disclaimer": "Focused on research prototypes and experimental evaluation pipelines.",
-      "actionText": "Discuss Python / AI Project",
-      "actionLink": "mailto:sarthakchoudhary1778@gmail.com?subject=Inquiry:%20Python%20%26%20AI%20Project%20Development",
-      "evidenceProject": "voice-emotion-recognition",
-      "evidenceLabel": "Voice Emotion Recognition System"
-    },
-    {
-      "id": "web-portfolio",
-      "categoryKey": "softwareAi",
-      "title": "Web Development & Portfolio Development",
-      "scope": "Performant Showcase Websites",
-      "skills": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Git",
-        "GitHub",
-        "Vercel"
-      ],
-      "description": "Development and deployment support for personal portfolios, project websites and web-based technical presentations.",
-      "disclaimer": "Lightweight, zero-bloat vanilla web architecture for maximum speed and zero hosting overhead.",
-      "actionText": "Discuss Web Project",
-      "actionLink": "mailto:sarthakchoudhary1778@gmail.com?subject=Inquiry:%20Portfolio%20%26%20Web%20Development",
-      "evidenceProject": "prakash-jewellers",
-      "evidenceLabel": "Prakash Jewellers & Personal Portfolio"
-    },
-    {
-      "id": "ai-assisted-dev",
-      "categoryKey": "softwareAi",
-      "title": "AI-Assisted Development",
-      "scope": "Workflow Acceleration & Prototyping",
-      "skills": [
-        "AI-Assisted Development",
-        "Prompt Engineering",
-        "LLM Integration"
-      ],
-      "description": "AI-assisted development workflows for prototyping, ideation, documentation, development acceleration and technical experimentation.",
-      "disclaimer": "Human-in-the-loop engineered workflows; all code and designs undergo rigorous technical verification.",
-      "actionText": "Discuss AI Workflows",
-      "actionLink": "mailto:sarthakchoudhary1778@gmail.com?subject=Inquiry:%20AI-Assisted%20Development%20Workflows",
-      "evidenceProject": "prakash-jewellers",
-      "evidenceLabel": "Google Gemini Ambassador Initiatives"
-    },
-    {
-      "id": "digital-content-video",
-      "categoryKey": "creativeDigital",
-      "title": "Digital Content & AI Video Editing",
-      "scope": "Technical & Creative Multimedia Workflows",
-      "skills": [
-        "Digital Content Creation",
-        "AI Video Editing",
-        "Prompt Engineering",
-        "AI Tools"
-      ],
-      "description": "Digital content creation and AI-assisted video workflows for technical, educational and creative content.",
-      "disclaimer": "Applied across technical workshop demonstrations and creative media presentations.",
-      "actionText": "Discuss Content Project",
-      "actionLink": "mailto:sarthakchoudhary1778@gmail.com?subject=Inquiry:%20Digital%20Content%20%26%20Video%20Editing",
-      "evidenceProject": "exp-gemini",
-      "evidenceLabel": "Campus Technical Workshops & Video Content"
-    },
-    {
-      "id": "photography-visual",
-      "categoryKey": "creativeDigital",
-      "title": "Photography & Visual Content",
-      "scope": "Nature & Visual Storytelling",
-      "skills": [
-        "Nature Photography",
-        "Visual Storytelling",
-        "Creative Content",
-        "_nature_156"
-      ],
-      "description": "Nature-focused photography and visual storytelling for creative and portfolio-oriented content.",
-      "disclaimer": "Curated nature photography and visual moments captured across field travels, available to view on the dedicated Instagram portfolio.",
-      "actionText": "View Photography Portfolio",
-      "actionLink": "https://www.instagram.com/_nature_156/",
-      "isExternal": true,
-      "evidenceProject": "_nature_156",
-      "evidenceLabel": "Instagram: @_nature_156"
-    }
-  ],
   "skillsToServices": [
     {
       "skill": "Arduino + Sensors",
@@ -583,7 +392,21 @@ const PROFILE_DATA = {
       "application": "Portfolio and web deployment",
       "evidence": "Prakash Jewellers & Personal Portfolio",
       "evidenceLink": "#prakash-jewellers",
-      "category": "Software & AI"
+      "category": "Software & Web"
+    },
+    {
+      "skill": "Google Gemini + C++ Debugging + AI Workflows",
+      "application": "Rapid problem-solving & hardware exploration",
+      "evidence": "Engineering Workflow & Google Student Ambassador 2026",
+      "evidenceLink": "#engineering-workflow",
+      "category": "Applied AI Workflow"
+    },
+    {
+      "skill": "Project Management + KPIs + Event Logistics",
+      "application": "Sponsorship coordination & operational execution",
+      "evidence": "Susamskriti, O3 Events, Aero India & Siemens",
+      "evidenceLink": "#leadership-operations",
+      "category": "Management & Operations"
     },
     {
       "skill": "Photography + Visual Storytelling",
@@ -686,7 +509,7 @@ const PROFILE_DATA = {
       "learnings": "Deepened practical understanding of d-q axis transformations (Park/Clarke), inverter commutation constraints, and the intersection of machine learning heuristics with classical control theory.",
       "futureRoadmap": "Deploy the trained ANN controller weights onto an embedded DSP (TI C2000 or STM32F4) for hardware-in-the-loop (HIL) dynamometer motor drive validation.",
       "keyResult": "Completed final-year major project simulation (report submitted): rotor speed rose smoothly to the reference and settled fast with minimal overshoot and no sustained oscillation; electromagnetic torque peaked around 80 N-m at start-up, dropped to about 35 N-m during acceleration, then held steady with small ripples from inverter switching.",
-      "githubUrl": "https://github.com/sarthak1778",
+      "githubUrl": null,
       "liveUrl": null,
       "featured": true,
       "caseStudyAvailable": true,
@@ -744,7 +567,7 @@ const PROFILE_DATA = {
       "learnings": "Hands-on experience in power distribution isolation, analog sensor calibration, asynchronous IoT communication, and firmware state-machine design.",
       "futureRoadmap": "Transition from ESP8266 AT bridge to a unified ESP32 SoC on a custom enclosure PCB with low-power deep sleep cycles and solar battery charging.",
       "keyResult": "Automated closed-loop watering with live soil moisture telemetry streamed continuously to cloud dashboards.",
-      "githubUrl": "https://github.com/sarthak1778",
+      "githubUrl": null,
       "liveUrl": null,
       "featured": true,
       "caseStudyAvailable": true,
@@ -800,7 +623,7 @@ const PROFILE_DATA = {
       "learnings": "Mastered hardware PWM timing, time-of-flight sensor physics, I2C protocol optimization, and multi-sensor synchronization on limited 8-bit microcontrollers.",
       "futureRoadmap": "Interface serial stream to a desktop Processing or Python visualization dashboard rendering radar blips on a PPI polar scope.",
       "keyResult": "Active 180° spatial radar station mapping obstacles with ±1 cm range accuracy and real-time I2C LCD telemetry.",
-      "githubUrl": "https://github.com/sarthak1778",
+      "githubUrl": null,
       "liveUrl": null,
       "featured": true,
       "caseStudyAvailable": true,
@@ -853,7 +676,7 @@ const PROFILE_DATA = {
       "learnings": "Understanding thermal equilibrium dynamics, relay protection circuits, hysteresis design, and lightweight I2C graphics rendering on microcontrollers.",
       "futureRoadmap": "Upgrade from binary on/off relay switching to variable-speed 4-wire PWM fan control for acoustic noise reduction.",
       "keyResult": "Automated hysteresis thermal cooling system with real-time OLED graphical monitoring.",
-      "githubUrl": "https://github.com/sarthak1778",
+      "githubUrl": null,
       "liveUrl": null,
       "featured": false,
       "caseStudyAvailable": true,
@@ -909,7 +732,7 @@ const PROFILE_DATA = {
       "learnings": "Hands-on experience in discrete Fourier transforms, Mel-scale auditory modeling, feature engineering for 1D signals, and machine learning model validation.",
       "futureRoadmap": "Port the feature extraction and model inference to an edge device (Raspberry Pi) for real-time robotic interaction.",
       "keyResult": "End-to-end speech signal processing pipeline converting raw audio waveforms into classified emotion states.",
-      "githubUrl": "https://github.com/sarthak1778",
+      "githubUrl": null,
       "liveUrl": null,
       "featured": false,
       "caseStudyAvailable": true,
@@ -963,7 +786,7 @@ const PROFILE_DATA = {
       "futureRoadmap": "Integrate live bullion market rate API ticker for automatic daily precious metal price updates.",
       "keyResult": "Live production commercial storefront deployed on Vercel Edge CDN with mobile-first catalogue browsing and direct WhatsApp inquiries.",
       "liveUrl": "https://prakashjewellers.vercel.app/",
-      "githubUrl": "https://github.com/sarthak1778",
+      "githubUrl": null,
       "featured": true,
       "caseStudyAvailable": true,
       "domain": "software-web",
@@ -981,11 +804,11 @@ const PROFILE_DATA = {
       "location": "Bengaluru, Karnataka, India",
       "type": "Technical Leadership & AI Advocacy",
       "badge": "LEADERSHIP",
-      "description": "Selected campus technical ambassador leading developer enablement initiatives, AI toolchain adoption, and Google Gemini developer workflows.",
+      "description": "Google Student Ambassador 2026 (GID: 4918) representing Google and #TeamGemini at Sir MVIT — advancing generative AI literacy, student engagement, and AI-assisted programming workflows.",
       "highlights": [
-        "Organized hands-on student workshops demonstrating modern AI workflows, prompt engineering, and developer tooling.",
-        "Created digital instructional content encouraging peer adoption of AI-accelerated programming practices.",
-        "Mentored student engineers on integrating LLM APIs and embeddings into technical projects."
+        "Hosted campus product-trial and career enablement sessions at Sir MVIT (including Career Glow Up Night) introducing peers to Google Gemini workflows.",
+        "Created #TeamGemini technical advocacy content demonstrating Gemini applications across engineering ideation, C++ debugging, hardware concept visualisation, and student career preparation.",
+        "Represented Google on campus (GID: 4918) to foster practical generative AI literacy while keeping engineering validation grounded in fundamentals."
       ],
       "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/experience/"
     },
@@ -997,41 +820,26 @@ const PROFILE_DATA = {
       "location": "Bengaluru, Karnataka, India · Remote",
       "type": "Brand Ambassadorship & Community Engagement",
       "badge": "OUTREACH",
-      "description": "Representing Kreo across campus communities to drive gaming and creator peripheral awareness and tech engagement.",
+      "description": "Representing Kreo across campus communities to support creator peripheral awareness and student tech engagement.",
       "highlights": [
-        "Coordinated student community outreach and product trial sessions for gaming and developer gear.",
-        "Gathered user feedback on hardware ergonomics and communicated feature requests directly to product teams."
+        "Coordinated student community outreach and product trial feedback sessions for developer and creator peripherals.",
+        "Shared qualitative user feedback on hardware ergonomics and product usability with outreach coordinators."
       ],
       "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/experience/"
     },
     {
       "id": "exp-susamskriti",
-      "role": "Lead Coordinator",
-      "organization": "Susamskriti_mvit",
+      "role": "Lead Coordinator & Sponsorship Lead (Verve 2026)",
+      "organization": "Susamskriti Cultural Club (Susamskriti_mvit)",
       "period": "Jan 2025 – Present",
       "location": "Sir MVIT, Bengaluru",
-      "type": "Student Organization Leadership",
+      "type": "Student Leadership & Sponsorship Operations",
       "badge": "OPERATIONS",
-      "description": "Heading corporate sponsorship outreach, brand partnerships, and operational logistics for major campus festivals and cultural conventions.",
+      "description": "Coordinating sponsorship outreach, external partner communication, and stage/event logistics for Susamskriti Cultural Club and Verve 2026 at Sir MVIT.",
       "highlights": [
-        "Negotiated sponsorship partnerships with external brands to fund college festival operations.",
-        "Coordinated event execution, stage timelines, and delegate logistics across large-scale campus events.",
-        "Managed cross-functional student teams overseeing hospitality, publicity, and stage coordination."
-      ],
-      "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/experience/"
-    },
-    {
-      "id": "exp-quillz",
-      "role": "Administrative Assistant",
-      "organization": "MVIT Quillz - The Literary Club",
-      "period": "Aug 2024 – Present",
-      "location": "Sir MVIT, Bengaluru",
-      "type": "Administrative & Literary Coordination",
-      "badge": "ADMINISTRATION",
-      "description": "Managing administrative records, communication schedules, and debate competition logistics for the college literary society.",
-      "highlights": [
-        "Coordinated inter-college literary debates, writing workshops, and documentation records.",
-        "Handled official correspondence, club member rosters, and activity schedules."
+        "Led sponsorship coordination and brand partner communication as accredited Sponsorship Lead for Verve 2026 (Susamskriti).",
+        "Coordinated event logistics, schedule sequencing, and cross-functional team handoffs across college cultural programs.",
+        "Collaborated across student organizing committees covering partner onboarding, stage flow, and on-ground operations."
       ],
       "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/experience/"
     },
@@ -1043,29 +851,27 @@ const PROFILE_DATA = {
       "location": "Sir MVIT, Bengaluru",
       "type": "Electric Mobility Engineering",
       "badge": "ENGINEERING",
-      "description": "Contributing to electrical and powertrain activities within the college electric kart racing and EV development team.",
+      "description": "Contributing to electrical and powertrain discussions within the college electric kart racing and EV development team.",
       "highlights": [
-        "Involved in electrical sub-system assessments, battery monitoring considerations, and motor drive discussions.",
-        "Collaborated with interdisciplinary engineering students on vehicle safety interlocks and wiring harness layout.",
-        "Gained direct exposure to electric powertrain components, high-current switching, and EV regulations."
+        "Participated in electrical sub-system reviews covering battery monitoring, motor drive architecture, and safety interlocks.",
+        "Collaborated with interdisciplinary student engineers on wiring harness layout and electric powertrain fundamentals."
       ],
       "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/experience/"
     },
     {
-      "id": "exp-aero-india",
-      "role": "Operations Volunteer",
-      "organization": "Aero India 2025",
-      "period": "Feb 2025",
-      "location": "Yelahanka Air Force Station, Bengaluru",
-      "type": "International Aerospace Operations",
-      "badge": "SCALE OPERATIONS",
-      "description": "Selected volunteer coordinating ground operations and delegate logistics at Asia's premier aerospace exposition.",
+      "id": "exp-quillz",
+      "role": "Administrative Assistant",
+      "organization": "MVIT Quillz - The Literary Club",
+      "period": "Aug 2024 – Present",
+      "location": "Sir MVIT, Bengaluru",
+      "type": "Administrative & Event Coordination",
+      "badge": "ADMINISTRATION",
+      "description": "Managing club records, internal communication schedules, and debate/event logistics for the college literary society.",
       "highlights": [
-        "Assisted in crowd management, delegate routing, and logistics for international visitors.",
-        "Maintained calm, reliable protocol adherence in a high-security, mission-critical international aviation environment.",
-        "Recognized by event coordinators for dependability and swift problem resolution under pressure."
+        "Coordinated inter-college literary events, schedules, and administrative documentation records.",
+        "Supported member communication and cross-club scheduling at Sir MVIT."
       ],
-      "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/volunteering/"
+      "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/experience/"
     },
     {
       "id": "exp-chess-grandmasters-2025",
@@ -1075,14 +881,71 @@ const PROFILE_DATA = {
       "location": "Koramangala Indoor Stadium, Bengaluru",
       "type": "International Sports Operations (AICF / KSCA / Govt. of Karnataka)",
       "badge": "INTERNATIONAL EVENT",
-      "description": "Contributed as an accredited volunteer/intern supporting international tournament operations organized under FIDE, AICF, SAI, and KSCA.",
+      "description": "Accredited volunteer/intern supporting international tournament logistics, player registration, hospitality, and coordination under FIDE, AICF, SAI, and KSCA.",
       "highlights": [
-        "Supported logistics, participant registration, hospitality, media, and on-ground coordination across the 9-day international tournament.",
-        "Accredited via official Certificate of Appreciation (AICF Event Code: 395652/KA/2025 · KSCA Event Code: KSCA/G078/2425)."
+        "Executed on-ground logistics, participant registration, hospitality, and media coordination over the 9-day tournament.",
+        "Recognized via official Certificate of Appreciation (AICF Event Code: 395652/KA/2025 · KSCA Event Code: KSCA/G078/2425)."
       ],
-      "url": "Certificate/Screenshot_2026_1012_150552.png"
+      "url": "Certificate/Screenshot_2026_1012_150552.webp"
+    },
+    {
+      "id": "exp-aero-india",
+      "role": "Operations Volunteer",
+      "organization": "Aero India 2025",
+      "period": "Feb 2025",
+      "location": "Yelahanka Air Force Station, Bengaluru",
+      "type": "International Aerospace Operations",
+      "badge": "OPERATIONS",
+      "description": "Selected volunteer supporting ground operations, delegate routing, and logistics coordination at Aero India 2025.",
+      "highlights": [
+        "Assisted with delegate routing, crowd movement, and hospitality logistics coordination for exposition visitors.",
+        "Maintained disciplined communication and protocol adherence in a structured aerospace venue environment."
+      ],
+      "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/volunteering/"
+    },
+    {
+      "id": "exp-o3-events",
+      "role": "Event Volunteer & Coordinator",
+      "organization": "O3 Events Management Company",
+      "period": "2024",
+      "location": "Bengaluru, India",
+      "type": "Event Operations & Production Support",
+      "badge": "COORDINATION",
+      "description": "Supported on-site logistical execution and schedule coordination for corporate and educational events.",
+      "highlights": [
+        "Assisted with venue setup checklists, vendor point-of-contact coordination, and stage schedule adherence.",
+        "Collaborated with operations staff on real-time issue resolution and guest/delegate movement."
+      ],
+      "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/experience/"
     }
   ],
+  "leadershipOperations": {
+    "title": "Leadership & Operations",
+    "eyebrow": "04B // Leadership & Operations",
+    "subtitle": "Event coordination, sponsorship outreach, and stakeholder management grounded in verified student and external operations roles.",
+    "records": [
+      {
+        "competency": "Sponsorship Coordination & Stakeholder Communication",
+        "organization": "Susamskriti Cultural Club — Verve 2026",
+        "scope": "Accredited Sponsorship Lead handling external partner pitches, sponsor onboarding, and organizing-team coordination at Sir MVIT."
+      },
+      {
+        "competency": "Large-Scale Event Logistics & Protocol Discipline",
+        "organization": "Aero India 2025 (Yelahanka AFS) & 2nd International Grandmasters Chess Open 2025",
+        "scope": "Volunteer logistics across delegate routing, participant registration, hospitality desks, and multi-day venue coordination."
+      },
+      {
+        "competency": "Commercial Production Support & Vendor Coordination",
+        "organization": "O3 Events Management Company (2024)",
+        "scope": "On-ground operational coordination covering pre-event checklists, vendor handoffs, and stage timeline adherence."
+      },
+      {
+        "competency": "Team Collaboration & Peer Enablement",
+        "organization": "Google Student Ambassador 2026 & MVIT Campus Clubs (ELECTROGREEEN'23 / Kalanjali-2023)",
+        "scope": "Cross-functional student collaboration across technical workshops, campus career events, and inter-collegiate fests."
+      }
+    ]
+  },
   "achievements": [
     {
       "metric": "8.11",
@@ -1141,7 +1004,7 @@ const PROFILE_DATA = {
       "issueDate": "Oct 2026",
       "credentialUrl": null,
       "credentialId": "6ac78a6adf2921627562e8ad",
-      "image": "Certificate/DATA Analytics JOb simulation.png",
+      "image": "Certificate/DATA Analytics JOb simulation.webp",
       "category": "Technical & AI/ML",
       "categoryFilter": "technical",
       "domain": "ai-ml",
@@ -1149,22 +1012,21 @@ const PROFILE_DATA = {
       "skills": [
         "Data Analysis",
         "Forensic Technology",
-        "Analytics",
-        "Problem Solving"
+        "Analytical Problem-Solving"
       ],
       "source": "Deloitte Australia / Forage",
       "verified": true,
-      "description": "Completed practical job simulation authorized by Deloitte Australia on Forage (October 2026). Hands-on tasks in practical data analysis, investigation, and forensic technology."
+      "description": "Completed practical job simulation authorized by Deloitte Australia via Forage (13 October 2026). Hands-on tasks in practical data analysis, forensic technology investigation, and analytical problem-solving."
     },
     {
       "id": "cert-siemens-pm-2026",
-      "title": "Project Manager Job Simulation",
+      "title": "Siemens — Project Manager Job Simulation",
       "issuer": "Siemens",
       "issuerIcon": "briefcase",
       "issueDate": "Oct 2026",
       "credentialUrl": null,
       "credentialId": "6ac777ec5970c17a53b29ffd",
-      "image": "Certificate/Project manager job simulation.png",
+      "image": "Certificate/Project manager job simulation.webp",
       "category": "Workshops & Leadership",
       "categoryFilter": "workshops",
       "domain": "operations-leadership",
@@ -1173,11 +1035,11 @@ const PROFILE_DATA = {
         "Project Management",
         "Key Performance Indicators (KPIs)",
         "Project Dashboards",
-        "Operational Leadership"
+        "Operational Planning"
       ],
       "source": "Siemens / Forage",
       "verified": true,
-      "description": "Completed practical job simulation authorized by Siemens on Forage (October 2026). Practical tasks in developing key performance indicators (KPIs) and managing project dashboards."
+      "description": "Completed practical job simulation authorized by Siemens via Forage (8 October 2026). Practical tasks in developing key performance indicators (KPIs), managing project dashboards, and operational planning."
     },
     {
       "id": "cert-matlab-onramp-2026",
@@ -1187,69 +1049,67 @@ const PROFILE_DATA = {
       "issueDate": "17 Sep 2026",
       "credentialUrl": null,
       "credentialId": "MATHWORKS-MATLAB-ONRAMP",
-      "image": "Certificate/matlab onramp.png",
+      "image": "Certificate/matlab onramp.webp",
       "category": "Technical & Engineering",
       "categoryFilter": "technical",
       "domain": "electrical-control",
       "domainLabel": "Electrical & Control Systems",
       "skills": [
-        "MATLAB",
-        "Computational Programming",
+        "MATLAB Programming",
         "Matrix Operations",
+        "Computational Problem-Solving",
         "Data Visualization"
       ],
       "source": "MathWorks / Training Services",
       "verified": true,
-      "description": "Official course completion certificate by MathWorks Training Services (17 September 2026) for successfully completing 100% of the self-paced MATLAB Onramp training course."
+      "description": "Official course completion certificate by MathWorks Training Services (17 September 2026) for completing 100% of the self-paced MATLAB Onramp course covering MATLAB programming, matrix operations, computational problem-solving, and data visualization."
     },
     {
       "id": "cert-matlab-ev-sim",
       "title": "Simulation & Analysis of EV using MATLAB",
       "issuer": "Dept. of EEE, Sir M. Visvesvaraya Institute of Technology",
       "issuerIcon": "academic",
-      "issueDate": "Sep 2026",
+      "issueDate": "Jul 2026 (Shared Sep 2026)",
       "credentialUrl": null,
       "credentialId": "SMVIT-EEE-EV-MATLAB",
-      "image": "Certificate/IMG_20261013_021959_1.jpg",
+      "image": "Certificate/IMG_20261013_021959_1.webp",
       "category": "Technical & Engineering",
       "categoryFilter": "technical",
       "domain": "electrical-control",
       "domainLabel": "Electrical & Control Systems",
       "skills": [
-        "MATLAB",
-        "Simulink",
-        "Electric Vehicles",
+        "Electric Vehicle Simulation",
+        "Motor Performance Analysis",
         "Powertrain Modeling",
-        "Motor Dynamics"
+        "MATLAB/Simulink"
       ],
-      "source": "Sir MVIT / Dept of EEE",
+      "source": "Sir MVIT / Dept. of EEE",
       "verified": true,
-      "description": "5-Day Skill Development Program on Electric Vehicle simulation, dynamic motor torque analysis, powertrain kinematics, and battery pack behavior organized by the Department of Electrical & Electronics Engineering."
+      "description": "Completed the 5-Day Skill Development Program on 'Simulation and Analysis of EV using MATLAB' organized by the Department of Electrical & Electronics Engineering, Sir MVIT (27–31 July 2026; shared on LinkedIn September 2026), covering EV system simulation, motor performance analysis, and powertrain modeling."
     },
     {
       "id": "cert-mathworks-powersystems-2026",
       "title": "Power Systems Simulation Onramp",
-      "issuer": "MathWorks / MATLAB Academy",
+      "issuer": "MATLAB Academy / MathWorks",
       "issuerIcon": "academic",
       "issueDate": "17 Aug 2026",
       "credentialUrl": null,
       "credentialId": "MATHWORKS-POWERSYS-ONRAMP",
-      "image": "Certificate/power system onramp.png",
+      "image": "Certificate/power system onramp.webp",
       "category": "Technical & Engineering",
       "categoryFilter": "technical",
       "domain": "electrical-control",
       "domainLabel": "Electrical & Control Systems",
       "skills": [
-        "MATLAB",
         "Simscape Electrical",
         "Microgrid Simulation",
-        "Power Systems",
+        "Three-Phase Systems",
         "Droop Control",
-        "MPPT"
+        "Maximum Power Point Tracking"
       ],
-      "source": "MathWorks / Training Services",
+      "source": "MATLAB Academy / MathWorks",
       "verified": true,
-      "description": "Official course completion certificate by MathWorks Training Services (17 August 2026) for completing 100% of the Power Systems Simulation Onramp self-paced course in Simscape Electrical."
+      "description": "Official course completion certificate by MathWorks Training Services (17 August 2026) for completing 100% of the Power Systems Simulation Onramp coursework in Simscape Electrical, covering three-phase systems, microgrid simulation, droop control, and MPPT simulation concepts."
     },
     {
       "id": "cert-data-analytics-coursera",
@@ -1259,7 +1119,7 @@ const PROFILE_DATA = {
       "issueDate": "Aug 2025",
       "credentialUrl": "https://coursera.org/verify/1QUXDU0A9C6B",
       "credentialId": "1QUXDU0A9C6B",
-      "image": "Certificate/Screenshot_2026_1012_150523.png",
+      "image": "Certificate/Screenshot_2026_1012_150523.webp",
       "category": "Technical & AI/ML",
       "categoryFilter": "technical",
       "domain": "ai-ml",
@@ -1272,7 +1132,7 @@ const PROFILE_DATA = {
       ],
       "source": "Coursera / DeepLearning.AI",
       "verified": true,
-      "description": "Official course certificate authorized by DeepLearning.AI and offered through Coursera. Practical training in exploratory data analysis, relational SQL querying, spreadsheet modeling, and analytical reporting."
+      "description": "Official course certificate authorized by DeepLearning.AI and offered through Coursera (Aug 29, 2025). Practical training in exploratory data analysis, relational SQL querying, spreadsheet modeling, and analytical reporting."
     },
     {
       "id": "cert-grandmasters-chess-2025",
@@ -1282,21 +1142,21 @@ const PROFILE_DATA = {
       "issueDate": "April 2025",
       "credentialUrl": null,
       "credentialId": "AICF-395652-KSCA-G078",
-      "image": "Certificate/Screenshot_2026_1012_150552.png",
+      "image": "Certificate/Screenshot_2026_1012_150552.webp",
       "category": "International Event Operations",
       "categoryFilter": "operations",
       "domain": "operations-leadership",
       "domainLabel": "Operations & Leadership",
       "skills": [
-        "International Event Logistics",
-        "Operations",
+        "Event Logistics",
+        "Operational Coordination",
         "Hospitality",
-        "Media Coordination",
-        "Teamwork"
+        "Stakeholder Communication",
+        "Team Collaboration"
       ],
       "source": "FIDE / KSCA / Govt of Karnataka",
       "verified": true,
-      "description": "Certificate of Appreciation for active contribution as a volunteer/intern in conducting the 2nd Namma Bengaluru International Grandmasters Open Chess Tournament 2025 at Koramangala Indoor Stadium across logistics, hospitality, registration, and coordination."
+      "description": "Certificate of Appreciation for active contribution as a volunteer/intern in conducting the 2nd Namma Bengaluru International Grandmasters Open Chess Tournament 2025 (10–18 April 2025) at Koramangala Indoor Stadium across logistics, hospitality, registration, and media coordination."
     },
     {
       "id": "cert-electrogreeen-2023",
@@ -1306,7 +1166,7 @@ const PROFILE_DATA = {
       "issueDate": "Dec 2023",
       "credentialUrl": null,
       "credentialId": "ELECTROGREEEN23-VOL",
-      "image": "Certificate/IMG_20261013_022041_1.jpg",
+      "image": "Certificate/IMG_20261013_022041_1.webp",
       "category": "Technical Leadership & Events",
       "categoryFilter": "operations",
       "domain": "operations-leadership",
@@ -1314,12 +1174,12 @@ const PROFILE_DATA = {
       "skills": [
         "Technical Fest Organization",
         "Renewable Energy",
-        "Event Operations",
-        "Coordination"
+        "Event Logistics",
+        "Operational Coordination"
       ],
       "source": "Sir MVIT / KREDL",
       "verified": true,
-      "description": "Awarded for exceptional effort as a Volunteer in organizing the National-level Technical fest ELECTROGREEEN'23, supported by Karnataka Renewable Energy Development Ltd (KREDL), CoreEL Technologies, and Bizom."
+      "description": "Awarded for volunteer contribution in organizing the National-level Technical fest ELECTROGREEEN'23 (20–21 December 2023), supported by Karnataka Renewable Energy Development Ltd (KREDL), CoreEL Technologies, and Bizom."
     },
     {
       "id": "cert-kalanjali-2023",
@@ -1329,20 +1189,20 @@ const PROFILE_DATA = {
       "issueDate": "Dec 2023",
       "credentialUrl": null,
       "credentialId": "KALANJALI-2023-VOL",
-      "image": "Certificate/IMG_20261013_022100_1.jpg",
+      "image": "Certificate/IMG_20261013_022100_1.webp",
       "category": "Operations & Leadership",
       "categoryFilter": "operations",
       "domain": "operations-leadership",
       "domainLabel": "Operations & Leadership",
       "skills": [
-        "Inter-Collegiate Operations",
-        "Crowd Coordination",
-        "Logistics",
-        "Event Management"
+        "Event Management",
+        "Stakeholder Communication",
+        "Event Logistics",
+        "Team Collaboration"
       ],
       "source": "Sir MVIT",
       "verified": true,
-      "description": "Certificate of Appreciation for dedication and teamwork as a volunteer during Kalanjali-2023, the Annual Inter-Collegiate Cultural Fest organized by Sir MVIT and powered by Kalakaustubha."
+      "description": "Certificate of Appreciation for dedication and teamwork as a volunteer during Kalanjali-2023 (15–16 December 2023), the Annual Inter-Collegiate Cultural Fest organized by Sir MVIT and powered by Kalakaustubha."
     },
     {
       "id": "cert-disha-bharat-2024",
@@ -1352,52 +1212,51 @@ const PROFILE_DATA = {
       "issueDate": "Aug 2024",
       "credentialUrl": null,
       "credentialId": "DISHABHARAT-PDP-2024",
-      "image": "Certificate/IMG_20261013_021923_1.jpg",
+      "image": "Certificate/IMG_20261013_021923_1.webp",
       "category": "Workshops & Leadership",
       "categoryFilter": "workshops",
       "domain": "operations-leadership",
       "domainLabel": "Operations & Leadership",
       "skills": [
         "Personality Development",
-        "Ethical Leadership",
-        "Team Dynamics",
-        "Cultural Values"
+        "Team Collaboration",
+        "Leadership Foundations"
       ],
       "source": "Disha Bharat",
       "verified": true,
-      "description": "Participated in the 1-Day Personality Development Program on 'Know your Self, Know your Country and Know your Culture' conducted by Disha Bharat focusing on self-leadership and personal growth."
+      "description": "Participated in the 1-Day Personality Development Program on 'Know your Self, Know your Country and Know your Culture' conducted by Disha Bharat (24 August 2024)."
     },
     {
       "id": "cert-sponsorship-lead-verve",
       "title": "Sponsorship Lead Accreditation - Verve 2026",
-      "issuer": "Susamskriti - Sir M. Visvesvaraya Institute of Technology",
+      "issuer": "Susamskriti Cultural Club — Sir MVIT",
       "issuerIcon": "leadership",
       "issueDate": "2026",
       "credentialUrl": null,
       "credentialId": "SUSAMSKRITI-VERVE26-LEAD",
-      "image": "Certificate/IMG_20261013_022312_1.jpg",
+      "image": "Certificate/IMG_20261013_022312_1.webp",
       "category": "Executive Leadership",
       "categoryFilter": "workshops",
       "domain": "operations-leadership",
       "domainLabel": "Operations & Leadership",
       "skills": [
-        "Corporate Sponsorship",
-        "Brand Pitching",
-        "Budget Planning",
-        "Vendor Relations"
+        "Sponsorship Coordination",
+        "Stakeholder Communication",
+        "Event Management",
+        "Team Collaboration"
       ],
       "source": "Sir MVIT / Susamskriti",
       "verified": true,
-      "description": "Accredited Sponsorship Lead for Verve 2026 / Susamskriti, leading corporate outreach, brand negotiations, partner onboarding, and event financial sponsorships."
+      "description": "Accredited Sponsorship Lead for Verve 2026 with Susamskriti Cultural Club (Susamskriti_mvit), leading sponsor outreach, partner coordination, and event operational planning."
     },
     {
       "id": "cert-gemini-ambassador",
-      "title": "Google Gemini Ambassador & Technical Enablement",
+      "title": "Google Student Ambassador 2026 — Gemini Enablement",
       "issuer": "Google",
       "issuerIcon": "google",
-      "issueDate": "2026",
+      "issueDate": "May 2026 – Present",
       "credentialUrl": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/certifications/",
-      "credentialId": "GOOGLE-GEMINI-AMB-2026",
+      "credentialId": "GOOGLE-GSA-2026-4918",
       "image": "",
       "category": "Technical & AI/ML",
       "categoryFilter": "technical",
@@ -1405,13 +1264,13 @@ const PROFILE_DATA = {
       "domainLabel": "AI & Machine Learning",
       "skills": [
         "Google Gemini",
-        "Generative AI",
-        "Prompt Engineering",
-        "LLM Integration"
+        "AI-Assisted Development",
+        "Generative AI Advocacy",
+        "Developer Enablement"
       ],
       "source": "Google / LinkedIn",
       "verified": true,
-      "description": "Appointed campus technical lead by Google for AI developer literacy, organizing hands-on engineering workshops on Gemini tools and prompt workflows."
+      "description": "Appointed Google Student Ambassador 2026 (GID: 4918), representing Google on campus at Sir MVIT to advance generative AI literacy, Gemini workshops, and AI-assisted programming exploration."
     }
   ],
   "contact": {
@@ -1516,29 +1375,23 @@ const PROFILE_DATA = {
       "source": "linkedin",
       "sourceType": "verified-feed",
       "type": "milestone",
-      "title": "Deloitte Australia - Data Analytics Job Simulation Certification",
-      "description": "I’m happy to share that I’ve obtained a new certification: Deloitte Australia - Data Analytics Job Simulation from Forage! Completed practical tasks in data analysis and forensic technology.",
+      "title": "Deloitte Australia — Data Analytics Job Simulation",
+      "description": "Completed Deloitte Australia's practical Data Analytics Job Simulation via Forage (Oct 13, 2026), working on practical data analysis, forensic technology, and structured analytical problem-solving.",
       "date": "2026-10-13T16:00:00Z",
       "timestamp": "2026-10-13T16:00:00Z",
-      "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/certifications/",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7515857189673304065/",
       "category": "achievements",
       "domain": "ai-ml",
-      "domainLabel": "AI & Machine Learning",
+      "domainLabel": "AI & Analytics",
       "technologies": [
         "Data Analytics",
         "Forensic Technology",
-        "Deloitte Australia",
         "Forage"
       ],
       "metadata": {
         "author": "Sarthak Choudhary",
         "handle": "@sarthak-choudhary",
-        "verified": true,
-        "engagement": {
-          "reactions": 5,
-          "comments": 0,
-          "impressions": 14
-        }
+        "verified": true
       }
     },
     {
@@ -1546,29 +1399,23 @@ const PROFILE_DATA = {
       "source": "linkedin",
       "sourceType": "verified-feed",
       "type": "milestone",
-      "title": "Siemens Project Manager Job Simulation Certification",
-      "description": "Completed project management job simulation authorized by Siemens via Forage. Hands-on experience developing key performance indicators (KPIs) and managing project dashboards.",
+      "title": "Siemens — Project Manager Job Simulation",
+      "description": "Completed Siemens' Project Manager Job Simulation on Forage (Oct 8, 2026), focusing on developing key performance indicators (KPIs), managing project dashboards, and operational planning.",
       "date": "2026-10-08T14:30:00Z",
       "timestamp": "2026-10-08T14:30:00Z",
       "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/certifications/",
       "category": "achievements",
       "domain": "operations-leadership",
-      "domainLabel": "Operations & Leadership",
+      "domainLabel": "Management & Operations",
       "technologies": [
         "Project Management",
-        "KPIs",
-        "Project Dashboards",
+        "KPI Development",
         "Siemens"
       ],
       "metadata": {
         "author": "Sarthak Choudhary",
         "handle": "@sarthak-choudhary",
-        "verified": true,
-        "engagement": {
-          "reactions": 42,
-          "comments": 6,
-          "impressions": 480
-        }
+        "verified": true
       }
     },
     {
@@ -1576,29 +1423,23 @@ const PROFILE_DATA = {
       "source": "linkedin",
       "sourceType": "verified-feed",
       "type": "milestone",
-      "title": "Obtained MATLAB Onramp Certification from MathWorks",
-      "description": "I’m happy to share that I’ve obtained a new certification: MATLAB Onramp from MathWorks! Demonstrating foundational proficiency in MATLAB programming, matrix computation, and visualization.",
+      "title": "MATLAB Onramp Certification — MathWorks",
+      "description": "Earned MathWorks Training Services certification in MATLAB Onramp (Sep 17, 2026), reinforcing core MATLAB programming, matrix operations, computational problem-solving, and data visualization.",
       "date": "2026-09-17T10:00:00Z",
       "timestamp": "2026-09-17T10:00:00Z",
-      "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/certifications/",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7506378265029181440/",
       "category": "achievements",
       "domain": "electrical-control",
-      "domainLabel": "Electrical & Control Systems",
+      "domainLabel": "Electrical Engineering",
       "technologies": [
         "MATLAB",
-        "MathWorks",
-        "Computation",
-        "Algorithms"
+        "Matrix Operations",
+        "MathWorks"
       ],
       "metadata": {
         "author": "Sarthak Choudhary",
         "handle": "@sarthak-choudhary",
-        "verified": true,
-        "engagement": {
-          "reactions": 10,
-          "comments": 1,
-          "impressions": 365
-        }
+        "verified": true
       }
     },
     {
@@ -1606,30 +1447,23 @@ const PROFILE_DATA = {
       "source": "linkedin",
       "sourceType": "verified-feed",
       "type": "post",
-      "title": "5-Day Skill Development Program: EV Simulation using MATLAB",
-      "description": "Glad to share that I have successfully completed a 5-Day Skill Development Program on 'Simulation and Analysis of EV using MATLAB', organized by the Department of Electrical & Electronics Engineering, Sir MVIT. Hands-on exposure to EV system simulation, motor performance, and powertrain kinematics.",
+      "title": "5-Day EV Simulation Program using MATLAB (Sir MVIT EEE)",
+      "description": "Shared completion of the 5-Day Skill Development Program on 'Simulation and Analysis of EV using MATLAB' (program held Jul 27–31, 2026 by Dept. of EEE, Sir MVIT), covering EV performance analysis and powertrain modeling.",
       "date": "2026-09-03T11:30:00Z",
       "timestamp": "2026-09-03T11:30:00Z",
-      "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7501192690265645056/",
       "category": "achievements",
       "domain": "electrical-control",
-      "domainLabel": "Electrical & Control Systems",
+      "domainLabel": "Electrical Engineering",
       "technologies": [
-        "Electric Vehicles",
-        "EV",
-        "MATLAB",
-        "Simulink",
-        "Power Electronics"
+        "EV Simulation",
+        "MATLAB/Simulink",
+        "Motor Drives"
       ],
       "metadata": {
         "author": "Sarthak Choudhary",
         "handle": "@sarthak-choudhary",
-        "verified": true,
-        "engagement": {
-          "reactions": 8,
-          "comments": 0,
-          "impressions": 374
-        }
+        "verified": true
       }
     },
     {
@@ -1637,152 +1471,71 @@ const PROFILE_DATA = {
       "source": "linkedin",
       "sourceType": "verified-feed",
       "type": "post",
-      "title": "Power Systems Simulation Onramp: Simscape Electrical & Microgrids",
-      "description": "Excited to share that I've completed the 'Power Systems Simulation Onramp' course by MATLAB Academy (MathWorks)! Covered simulating a simple microgrid using Simscape Electrical — three-phase circuits, droop control for load sharing, and MPPT for renewable sources.",
+      "title": "Power Systems Simulation Onramp — MATLAB Academy",
+      "description": "Completed MathWorks' Power Systems Simulation Onramp (Aug 17, 2026) coursework in Simscape Electrical, modeling three-phase circuits, microgrids, droop control, and MPPT concepts.",
       "date": "2026-08-17T09:15:00Z",
       "timestamp": "2026-08-17T09:15:00Z",
-      "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7495164226718814209/",
       "category": "projects",
       "domain": "electrical-control",
-      "domainLabel": "Electrical & Control Systems",
+      "domainLabel": "Electrical Engineering",
       "technologies": [
-        "MATLAB",
         "Power Systems",
-        "Microgrid",
         "Simscape Electrical",
-        "Renewable Energy"
+        "Microgrids"
       ],
       "metadata": {
         "author": "Sarthak Choudhary",
         "handle": "@sarthak-choudhary",
-        "verified": true,
-        "engagement": {
-          "reactions": 12,
-          "comments": 2,
-          "impressions": 412
-        }
+        "verified": true
       }
     },
     {
-      "id": "li-google-ambassador-announcement",
+      "id": "li-gemini-workflow-2026",
+      "source": "linkedin",
+      "sourceType": "verified-feed",
+      "type": "post",
+      "title": "Engineering Applications of Google Gemini: C++ & Hardware Exploration",
+      "description": "Documented how I use Google Gemini to brainstorm logic, debug C++ on the fly, and visualise hardware concepts before physical implementation alongside systematic verification. [GID: 4918]",
+      "date": "2026-06-19T14:00:00Z",
+      "timestamp": "2026-06-19T14:00:00Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7473703626029309952/",
+      "category": "projects",
+      "domain": "ai-ml",
+      "domainLabel": "Applied AI Workflow",
+      "technologies": [
+        "Google Gemini",
+        "C++ Debugging",
+        "Hardware Visualisation"
+      ],
+      "metadata": {
+        "author": "Sarthak Choudhary",
+        "handle": "@sarthak-choudhary",
+        "verified": true
+      }
+    },
+    {
+      "id": "li-google-ambassador-welcome-2026",
       "source": "linkedin",
       "sourceType": "verified-feed",
       "type": "milestone",
-      "title": "Officially Appointed Google Student Ambassador 2026",
-      "description": "Honored to be selected as a Google Student Ambassador 2026! Thrilled to represent Google on campus at Sir MVIT, championing developer tooling, applied generative AI workflows with Google Gemini, and empowering student engineers. [GID: 4918]",
-      "date": "2026-08-01T12:00:00Z",
-      "timestamp": "2026-08-01T12:00:00Z",
-      "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/",
+      "title": "Google Student Ambassador 2026 Selection & Welcome Kit",
+      "description": "Appointed as a Google Student Ambassador 2026 representing Google and #TeamGemini at Sir MVIT — organizing peer workshops on generative AI, Career Glow Up Night, and developer workflows. [GID: 4918]",
+      "date": "2026-06-11T12:00:00Z",
+      "timestamp": "2026-06-11T12:00:00Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7470881694062010368/",
       "category": "achievements",
       "domain": "ai-ml",
-      "domainLabel": "AI & Machine Learning",
+      "domainLabel": "AI Advocacy",
       "technologies": [
-        "Google Student Ambassador",
+        "Google Student Ambassador 2026",
         "Google Gemini",
-        "Generative AI",
-        "Developer Community",
         "Sir MVIT"
       ],
       "metadata": {
         "author": "Sarthak Choudhary",
         "handle": "@sarthak-choudhary",
-        "verified": true,
-        "engagement": {
-          "reactions": 95,
-          "comments": 18,
-          "impressions": 1420
-        }
-      }
-    },
-    {
-      "id": "li-gemini-intro-workshop-2026",
-      "source": "linkedin",
-      "sourceType": "verified-feed",
-      "type": "post",
-      "title": "Conducted Practical Google Gemini Engineering Tools Workshop",
-      "description": "Led a hands-on campus enablement session at Sir MVIT demonstrating how engineers leverage Google Gemini for rapid code prototyping, technical documentation synthesis, and debugging complex hardware-software pipelines. [GID: 4918]",
-      "date": "2026-07-15T16:00:00Z",
-      "timestamp": "2026-07-15T16:00:00Z",
-      "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/",
-      "category": "projects",
-      "domain": "ai-ml",
-      "domainLabel": "AI & Machine Learning",
-      "technologies": [
-        "Google Gemini",
-        "AI Enablement",
-        "Prompt Engineering",
-        "Developer Tools"
-      ],
-      "metadata": {
-        "author": "Sarthak Choudhary",
-        "handle": "@sarthak-choudhary",
-        "verified": true,
-        "engagement": {
-          "reactions": 19,
-          "comments": 0,
-          "impressions": 683
-        }
-      }
-    },
-    {
-      "id": "li-career-glowup-2026",
-      "source": "linkedin",
-      "sourceType": "verified-feed",
-      "type": "post",
-      "title": "Hosted Career Glow Up Night for Sir MVIT Campus Community",
-      "description": "Successfully hosted Career Glow Up Night for my campus community at Sir MVIT! Guided peers through personal branding, interactive pitch trials, and showcasing how AI assists complex embedded systems and HCI drone control. [GID: 4918]",
-      "date": "2026-05-31T18:00:00Z",
-      "timestamp": "2026-05-31T18:00:00Z",
-      "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/",
-      "category": "achievements",
-      "domain": "operations-leadership",
-      "domainLabel": "Operations & Leadership",
-      "technologies": [
-        "Google Gemini",
-        "Embedded Systems",
-        "Drone Control",
-        "Personal Branding",
-        "Sir MVIT"
-      ],
-      "metadata": {
-        "author": "Sarthak Choudhary",
-        "handle": "@sarthak-choudhary",
-        "verified": true,
-        "engagement": {
-          "reactions": 14,
-          "comments": 0,
-          "impressions": 547
-        }
-      }
-    },
-    {
-      "id": "li-student-ai-reel-2026",
-      "source": "linkedin",
-      "sourceType": "verified-feed",
-      "type": "post",
-      "title": "Exploring How AI Supports Students: CV, Interview & Productivity Reel",
-      "description": "Created a student-focused guide and Reel exploring real Gemini workflows for CV improvement, interview preparation, career guidance, and academic productivity support. [GID: 4918]",
-      "date": "2026-05-23T15:30:00Z",
-      "timestamp": "2026-05-23T15:30:00Z",
-      "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/",
-      "category": "projects",
-      "domain": "ai-ml",
-      "domainLabel": "AI & Machine Learning",
-      "technologies": [
-        "Google Gemini",
-        "AI Productivity",
-        "Career Prep",
-        "Student Community"
-      ],
-      "metadata": {
-        "author": "Sarthak Choudhary",
-        "handle": "@sarthak-choudhary",
-        "verified": true,
-        "engagement": {
-          "reactions": 2,
-          "comments": 1,
-          "impressions": 186
-        }
+        "verified": true
       }
     }
   ]

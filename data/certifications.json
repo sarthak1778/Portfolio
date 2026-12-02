@@ -5,9 +5,9 @@
     "issuer": "Deloitte Australia",
     "issuerIcon": "analytics",
     "issueDate": "Oct 2026",
-    "credentialUrl": "Certificate/DATA Analytics JOb simulation.png",
+    "credentialUrl": null,
     "credentialId": "6ac78a6adf2921627562e8ad",
-    "image": "Certificate/DATA Analytics JOb simulation.png",
+    "image": "Certificate/DATA Analytics JOb simulation.webp",
     "category": "Technical & AI/ML",
     "categoryFilter": "technical",
     "domain": "ai-ml",
@@ -15,22 +15,21 @@
     "skills": [
       "Data Analysis",
       "Forensic Technology",
-      "Analytics",
-      "Problem Solving"
+      "Analytical Problem-Solving"
     ],
     "source": "Deloitte Australia / Forage",
     "verified": true,
-    "description": "Completed practical job simulation authorized by Deloitte Australia on Forage (October 2026). Hands-on tasks in practical data analysis, investigation, and forensic technology."
+    "description": "Completed practical job simulation authorized by Deloitte Australia via Forage (13 October 2026). Hands-on tasks in practical data analysis, forensic technology investigation, and analytical problem-solving."
   },
   {
     "id": "cert-siemens-pm-2026",
-    "title": "Project Manager Job Simulation",
+    "title": "Siemens — Project Manager Job Simulation",
     "issuer": "Siemens",
     "issuerIcon": "briefcase",
     "issueDate": "Oct 2026",
-    "credentialUrl": "Certificate/Project manager job simulation.png",
+    "credentialUrl": null,
     "credentialId": "6ac777ec5970c17a53b29ffd",
-    "image": "Certificate/Project manager job simulation.png",
+    "image": "Certificate/Project manager job simulation.webp",
     "category": "Workshops & Leadership",
     "categoryFilter": "workshops",
     "domain": "operations-leadership",
@@ -39,11 +38,11 @@
       "Project Management",
       "Key Performance Indicators (KPIs)",
       "Project Dashboards",
-      "Operational Leadership"
+      "Operational Planning"
     ],
     "source": "Siemens / Forage",
     "verified": true,
-    "description": "Completed practical job simulation authorized by Siemens on Forage (October 2026). Practical tasks in developing key performance indicators (KPIs) and managing project dashboards."
+    "description": "Completed practical job simulation authorized by Siemens via Forage (8 October 2026). Practical tasks in developing key performance indicators (KPIs), managing project dashboards, and operational planning."
   },
   {
     "id": "cert-matlab-onramp-2026",
@@ -51,71 +50,69 @@
     "issuer": "MathWorks",
     "issuerIcon": "academic",
     "issueDate": "17 Sep 2026",
-    "credentialUrl": "Certificate/matlab onramp.png",
+    "credentialUrl": null,
     "credentialId": "MATHWORKS-MATLAB-ONRAMP",
-    "image": "Certificate/matlab onramp.png",
+    "image": "Certificate/matlab onramp.webp",
     "category": "Technical & Engineering",
     "categoryFilter": "technical",
     "domain": "electrical-control",
     "domainLabel": "Electrical & Control Systems",
     "skills": [
-      "MATLAB",
-      "Computational Programming",
+      "MATLAB Programming",
       "Matrix Operations",
+      "Computational Problem-Solving",
       "Data Visualization"
     ],
     "source": "MathWorks / Training Services",
     "verified": true,
-    "description": "Official course completion certificate by MathWorks Training Services (17 September 2026) for successfully completing 100% of the self-paced MATLAB Onramp training course."
+    "description": "Official course completion certificate by MathWorks Training Services (17 September 2026) for completing 100% of the self-paced MATLAB Onramp course covering MATLAB programming, matrix operations, computational problem-solving, and data visualization."
   },
   {
     "id": "cert-matlab-ev-sim",
     "title": "Simulation & Analysis of EV using MATLAB",
     "issuer": "Dept. of EEE, Sir M. Visvesvaraya Institute of Technology",
     "issuerIcon": "academic",
-    "issueDate": "Sep 2026",
-    "credentialUrl": "Certificate/IMG_20261013_021959_1.jpg",
+    "issueDate": "Jul 2026 (Shared Sep 2026)",
+    "credentialUrl": null,
     "credentialId": "SMVIT-EEE-EV-MATLAB",
-    "image": "Certificate/IMG_20261013_021959_1.jpg",
+    "image": "Certificate/IMG_20261013_021959_1.webp",
     "category": "Technical & Engineering",
     "categoryFilter": "technical",
     "domain": "electrical-control",
     "domainLabel": "Electrical & Control Systems",
     "skills": [
-      "MATLAB",
-      "Simulink",
-      "Electric Vehicles",
+      "Electric Vehicle Simulation",
+      "Motor Performance Analysis",
       "Powertrain Modeling",
-      "Motor Dynamics"
+      "MATLAB/Simulink"
     ],
-    "source": "Sir MVIT / Dept of EEE",
+    "source": "Sir MVIT / Dept. of EEE",
     "verified": true,
-    "description": "5-Day Skill Development Program on Electric Vehicle simulation, dynamic motor torque analysis, powertrain kinematics, and battery pack behavior organized by the Department of Electrical & Electronics Engineering."
+    "description": "Completed the 5-Day Skill Development Program on 'Simulation and Analysis of EV using MATLAB' organized by the Department of Electrical & Electronics Engineering, Sir MVIT (27–31 July 2026; shared on LinkedIn September 2026), covering EV system simulation, motor performance analysis, and powertrain modeling."
   },
   {
     "id": "cert-mathworks-powersystems-2026",
     "title": "Power Systems Simulation Onramp",
-    "issuer": "MathWorks / MATLAB Academy",
+    "issuer": "MATLAB Academy / MathWorks",
     "issuerIcon": "academic",
     "issueDate": "17 Aug 2026",
-    "credentialUrl": "Certificate/power system onramp.png",
+    "credentialUrl": null,
     "credentialId": "MATHWORKS-POWERSYS-ONRAMP",
-    "image": "Certificate/power system onramp.png",
+    "image": "Certificate/power system onramp.webp",
     "category": "Technical & Engineering",
     "categoryFilter": "technical",
     "domain": "electrical-control",
     "domainLabel": "Electrical & Control Systems",
     "skills": [
-      "MATLAB",
       "Simscape Electrical",
       "Microgrid Simulation",
-      "Power Systems",
+      "Three-Phase Systems",
       "Droop Control",
-      "MPPT"
+      "Maximum Power Point Tracking"
     ],
-    "source": "MathWorks / Training Services",
+    "source": "MATLAB Academy / MathWorks",
     "verified": true,
-    "description": "Official course completion certificate by MathWorks Training Services (17 August 2026) for completing 100% of the Power Systems Simulation Onramp self-paced course in Simscape Electrical."
+    "description": "Official course completion certificate by MathWorks Training Services (17 August 2026) for completing 100% of the Power Systems Simulation Onramp coursework in Simscape Electrical, covering three-phase systems, microgrid simulation, droop control, and MPPT simulation concepts."
   },
   {
     "id": "cert-data-analytics-coursera",
@@ -125,7 +122,7 @@
     "issueDate": "Aug 2025",
     "credentialUrl": "https://coursera.org/verify/1QUXDU0A9C6B",
     "credentialId": "1QUXDU0A9C6B",
-    "image": "Certificate/Screenshot_2026_1012_150523.png",
+    "image": "Certificate/Screenshot_2026_1012_150523.webp",
     "category": "Technical & AI/ML",
     "categoryFilter": "technical",
     "domain": "ai-ml",
@@ -138,7 +135,7 @@
     ],
     "source": "Coursera / DeepLearning.AI",
     "verified": true,
-    "description": "Official course certificate authorized by DeepLearning.AI and offered through Coursera. Practical training in exploratory data analysis, relational SQL querying, spreadsheet modeling, and analytical reporting."
+    "description": "Official course certificate authorized by DeepLearning.AI and offered through Coursera (Aug 29, 2025). Practical training in exploratory data analysis, relational SQL querying, spreadsheet modeling, and analytical reporting."
   },
   {
     "id": "cert-grandmasters-chess-2025",
@@ -146,23 +143,23 @@
     "issuer": "Govt of Karnataka, FIDE, AICF, SAI & KSCA",
     "issuerIcon": "sports",
     "issueDate": "April 2025",
-    "credentialUrl": "Certificate/Screenshot_2026_1012_150552.png",
+    "credentialUrl": null,
     "credentialId": "AICF-395652-KSCA-G078",
-    "image": "Certificate/Screenshot_2026_1012_150552.png",
+    "image": "Certificate/Screenshot_2026_1012_150552.webp",
     "category": "International Event Operations",
     "categoryFilter": "operations",
     "domain": "operations-leadership",
     "domainLabel": "Operations & Leadership",
     "skills": [
-      "International Event Logistics",
-      "Operations",
+      "Event Logistics",
+      "Operational Coordination",
       "Hospitality",
-      "Media Coordination",
-      "Teamwork"
+      "Stakeholder Communication",
+      "Team Collaboration"
     ],
     "source": "FIDE / KSCA / Govt of Karnataka",
     "verified": true,
-    "description": "Certificate of Appreciation for active contribution as a volunteer/intern in conducting the 2nd Namma Bengaluru International Grandmasters Open Chess Tournament 2025 at Koramangala Indoor Stadium across logistics, hospitality, registration, and coordination."
+    "description": "Certificate of Appreciation for active contribution as a volunteer/intern in conducting the 2nd Namma Bengaluru International Grandmasters Open Chess Tournament 2025 (10–18 April 2025) at Koramangala Indoor Stadium across logistics, hospitality, registration, and media coordination."
   },
   {
     "id": "cert-electrogreeen-2023",
@@ -170,9 +167,9 @@
     "issuer": "Dept. of EEE, Sir MVIT & KREDL",
     "issuerIcon": "academic",
     "issueDate": "Dec 2023",
-    "credentialUrl": "Certificate/IMG_20261013_022041_1.jpg",
+    "credentialUrl": null,
     "credentialId": "ELECTROGREEEN23-VOL",
-    "image": "Certificate/IMG_20261013_022041_1.jpg",
+    "image": "Certificate/IMG_20261013_022041_1.webp",
     "category": "Technical Leadership & Events",
     "categoryFilter": "operations",
     "domain": "operations-leadership",
@@ -180,12 +177,12 @@
     "skills": [
       "Technical Fest Organization",
       "Renewable Energy",
-      "Event Operations",
-      "Coordination"
+      "Event Logistics",
+      "Operational Coordination"
     ],
     "source": "Sir MVIT / KREDL",
     "verified": true,
-    "description": "Awarded for exceptional effort as a Volunteer in organizing the National-level Technical fest ELECTROGREEEN'23, supported by Karnataka Renewable Energy Development Ltd (KREDL), CoreEL Technologies, and Bizom."
+    "description": "Awarded for volunteer contribution in organizing the National-level Technical fest ELECTROGREEEN'23 (20–21 December 2023), supported by Karnataka Renewable Energy Development Ltd (KREDL), CoreEL Technologies, and Bizom."
   },
   {
     "id": "cert-kalanjali-2023",
@@ -193,22 +190,22 @@
     "issuer": "Sir M. Visvesvaraya Institute of Technology & Kalakaustubha",
     "issuerIcon": "academic",
     "issueDate": "Dec 2023",
-    "credentialUrl": "Certificate/IMG_20261013_022100_1.jpg",
+    "credentialUrl": null,
     "credentialId": "KALANJALI-2023-VOL",
-    "image": "Certificate/IMG_20261013_022100_1.jpg",
+    "image": "Certificate/IMG_20261013_022100_1.webp",
     "category": "Operations & Leadership",
     "categoryFilter": "operations",
     "domain": "operations-leadership",
     "domainLabel": "Operations & Leadership",
     "skills": [
-      "Inter-Collegiate Operations",
-      "Crowd Coordination",
-      "Logistics",
-      "Event Management"
+      "Event Management",
+      "Stakeholder Communication",
+      "Event Logistics",
+      "Team Collaboration"
     ],
     "source": "Sir MVIT",
     "verified": true,
-    "description": "Certificate of Appreciation for dedication and teamwork as a volunteer during Kalanjali-2023, the Annual Inter-Collegiate Cultural Fest organized by Sir MVIT and powered by Kalakaustubha."
+    "description": "Certificate of Appreciation for dedication and teamwork as a volunteer during Kalanjali-2023 (15–16 December 2023), the Annual Inter-Collegiate Cultural Fest organized by Sir MVIT and powered by Kalakaustubha."
   },
   {
     "id": "cert-disha-bharat-2024",
@@ -216,54 +213,53 @@
     "issuer": "Disha Bharat & Sir MVIT",
     "issuerIcon": "leadership",
     "issueDate": "Aug 2024",
-    "credentialUrl": "Certificate/IMG_20261013_021923_1.jpg",
+    "credentialUrl": null,
     "credentialId": "DISHABHARAT-PDP-2024",
-    "image": "Certificate/IMG_20261013_021923_1.jpg",
+    "image": "Certificate/IMG_20261013_021923_1.webp",
     "category": "Workshops & Leadership",
     "categoryFilter": "workshops",
     "domain": "operations-leadership",
     "domainLabel": "Operations & Leadership",
     "skills": [
       "Personality Development",
-      "Ethical Leadership",
-      "Team Dynamics",
-      "Cultural Values"
+      "Team Collaboration",
+      "Leadership Foundations"
     ],
     "source": "Disha Bharat",
     "verified": true,
-    "description": "Participated in the 1-Day Personality Development Program on 'Know your Self, Know your Country and Know your Culture' conducted by Disha Bharat focusing on self-leadership and personal growth."
+    "description": "Participated in the 1-Day Personality Development Program on 'Know your Self, Know your Country and Know your Culture' conducted by Disha Bharat (24 August 2024)."
   },
   {
     "id": "cert-sponsorship-lead-verve",
     "title": "Sponsorship Lead Accreditation - Verve 2026",
-    "issuer": "Susamskriti - Sir M. Visvesvaraya Institute of Technology",
+    "issuer": "Susamskriti Cultural Club — Sir MVIT",
     "issuerIcon": "leadership",
     "issueDate": "2026",
-    "credentialUrl": "Certificate/IMG_20261013_022312_1.jpg",
+    "credentialUrl": null,
     "credentialId": "SUSAMSKRITI-VERVE26-LEAD",
-    "image": "Certificate/IMG_20261013_022312_1.jpg",
+    "image": "Certificate/IMG_20261013_022312_1.webp",
     "category": "Executive Leadership",
     "categoryFilter": "workshops",
     "domain": "operations-leadership",
     "domainLabel": "Operations & Leadership",
     "skills": [
-      "Corporate Sponsorship",
-      "Brand Pitching",
-      "Budget Planning",
-      "Vendor Relations"
+      "Sponsorship Coordination",
+      "Stakeholder Communication",
+      "Event Management",
+      "Team Collaboration"
     ],
     "source": "Sir MVIT / Susamskriti",
     "verified": true,
-    "description": "Accredited Sponsorship Lead for Verve 2026 / Susamskriti, leading corporate outreach, brand negotiations, partner onboarding, and event financial sponsorships."
+    "description": "Accredited Sponsorship Lead for Verve 2026 with Susamskriti Cultural Club (Susamskriti_mvit), leading sponsor outreach, partner coordination, and event operational planning."
   },
   {
     "id": "cert-gemini-ambassador",
-    "title": "Google Gemini Ambassador & Technical Enablement",
+    "title": "Google Student Ambassador 2026 — Gemini Enablement",
     "issuer": "Google",
     "issuerIcon": "google",
-    "issueDate": "2026",
+    "issueDate": "May 2026 – Present",
     "credentialUrl": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/certifications/",
-    "credentialId": "GOOGLE-GEMINI-AMB-2026",
+    "credentialId": "GOOGLE-GSA-2026-4918",
     "image": "",
     "category": "Technical & AI/ML",
     "categoryFilter": "technical",
@@ -271,12 +267,12 @@
     "domainLabel": "AI & Machine Learning",
     "skills": [
       "Google Gemini",
-      "Generative AI",
-      "Prompt Engineering",
-      "LLM Integration"
+      "AI-Assisted Development",
+      "Generative AI Advocacy",
+      "Developer Enablement"
     ],
     "source": "Google / LinkedIn",
     "verified": true,
-    "description": "Appointed campus technical lead by Google for AI developer literacy, organizing hands-on engineering workshops on Gemini tools and prompt workflows."
+    "description": "Appointed Google Student Ambassador 2026 (GID: 4918), representing Google on campus at Sir MVIT to advance generative AI literacy, Gemini workshops, and AI-assisted programming exploration."
   }
 ]

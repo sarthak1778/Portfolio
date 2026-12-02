@@ -15,6 +15,8 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.pdf': 'application/pdf',
@@ -25,8 +27,9 @@ const MIME_TYPES = {
 // Route mapping for /api
 const API_ROUTES = {
   '/api/activity': require('./api/activity'),
-  '/api/github': require('./api/github'),
   '/api/certifications': require('./api/certifications'),
+  '/api/contact': require('./api/contact'),
+  '/api/github': require('./api/github'),
   '/api/sync-linkedin': require('./api/sync-linkedin')
 };
 

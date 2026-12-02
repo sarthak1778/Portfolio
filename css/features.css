@@ -831,6 +831,204 @@
 }
 
 /* --------------------------------------------------------------------------
+   15B. APPLIED AI WORKFLOW, LEADERSHIP & OPERATIONS & LINKEDIN ACTIVITY
+   -------------------------------------------------------------------------- */
+.about-lead p {
+  margin: 0 0 12px;
+}
+
+.about-lead p:last-child {
+  margin-bottom: 0;
+}
+
+.workflow-panel,
+.leadership-ops-panel {
+  margin-top: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+.workflow-panel-head,
+.leadership-ops-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.workflow-panel-title,
+.leadership-ops-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.workflow-panel-desc,
+.leadership-ops-desc {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 780px;
+}
+
+.workflow-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.workflow-pillar-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.workflow-pillar-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--teal);
+}
+
+.workflow-pillar-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.workflow-pillar-desc {
+  font-size: 12.5px;
+  color: var(--text-dim);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.workflow-boundary-note {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--teal);
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  color: var(--text-dim);
+  line-height: 1.55;
+}
+
+.leadership-ops-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.leadership-ops-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.leadership-ops-comp {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.leadership-ops-org {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--copper);
+}
+
+.leadership-ops-scope {
+  font-size: 12.5px;
+  color: var(--text-dim);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Secondary visual weight for LinkedIn Activity section */
+.linkedin-secondary-wrap .linkedin-cards {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.linkedin-secondary-wrap .li-footer {
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.linkedin-secondary-wrap .li-card {
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.linkedin-secondary-wrap .li-title {
+  font-size: 1.02rem;
+  line-height: 1.35;
+}
+
+.linkedin-secondary-wrap .li-desc {
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+[data-theme="light"] .workflow-panel,
+[data-theme="light"] .leadership-ops-panel {
+  background: #FAF8F3;
+  border-color: #C8C2B4;
+}
+
+[data-theme="light"] .workflow-pillar-card,
+[data-theme="light"] .leadership-ops-card {
+  background: #F2F0E9;
+  border-color: #D5CFC2;
+}
+
+[data-theme="light"] .workflow-boundary-note {
+  background: #EAE6DC;
+  border-left-color: #87936A;
+  color: #252923;
+}
+
+[data-theme="light"] .workflow-pillar-tag {
+  color: #474C43;
+}
+
+[data-theme="light"] .leadership-ops-org {
+  color: #5C6643;
+}
+
+[data-theme="light"] .linkedin-secondary-wrap .li-card {
+  background: #FAF8F3;
+  border-color: #D5CFC2;
+}
+
+[data-theme="light"] .linkedin-secondary-wrap .li-card:hover {
+  border-color: #87936A;
+}
+
+/* --------------------------------------------------------------------------
    16. PRINT STYLESHEET (@media print)
    -------------------------------------------------------------------------- */
 @media print {
@@ -928,6 +1126,9 @@
   .cert-card,
   .service-card,
   .about-card,
+  .workflow-pillar-card,
+  .leadership-ops-card,
+  .li-card,
   .dimension-card,
   .faq-item {
     border: 1pt solid #D1D5DB !important;

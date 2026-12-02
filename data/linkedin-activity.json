@@ -4,29 +4,23 @@
     "source": "linkedin",
     "sourceType": "verified-feed",
     "type": "milestone",
-    "title": "Deloitte Australia - Data Analytics Job Simulation Certification",
-    "description": "I’m happy to share that I’ve obtained a new certification: Deloitte Australia - Data Analytics Job Simulation from Forage! Completed practical tasks in data analysis and forensic technology.",
+    "title": "Deloitte Australia — Data Analytics Job Simulation",
+    "description": "Completed Deloitte Australia's practical Data Analytics Job Simulation via Forage (Oct 13, 2026), working on practical data analysis, forensic technology, and structured analytical problem-solving.",
     "date": "2026-10-13T16:00:00Z",
     "timestamp": "2026-10-13T16:00:00Z",
-    "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/certifications/",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7515857189673304065/",
     "category": "achievements",
     "domain": "ai-ml",
-    "domainLabel": "AI & Machine Learning",
+    "domainLabel": "AI & Analytics",
     "technologies": [
       "Data Analytics",
       "Forensic Technology",
-      "Deloitte Australia",
       "Forage"
     ],
     "metadata": {
       "author": "Sarthak Choudhary",
       "handle": "@sarthak-choudhary",
-      "verified": true,
-      "engagement": {
-        "reactions": 5,
-        "comments": 0,
-        "impressions": 14
-      }
+      "verified": true
     }
   },
   {
@@ -34,29 +28,23 @@
     "source": "linkedin",
     "sourceType": "verified-feed",
     "type": "milestone",
-    "title": "Siemens Project Manager Job Simulation Certification",
-    "description": "Completed project management job simulation authorized by Siemens via Forage. Hands-on experience developing key performance indicators (KPIs) and managing project dashboards.",
+    "title": "Siemens — Project Manager Job Simulation",
+    "description": "Completed Siemens' Project Manager Job Simulation on Forage (Oct 8, 2026), focusing on developing key performance indicators (KPIs), managing project dashboards, and operational planning.",
     "date": "2026-10-08T14:30:00Z",
     "timestamp": "2026-10-08T14:30:00Z",
     "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/certifications/",
     "category": "achievements",
     "domain": "operations-leadership",
-    "domainLabel": "Operations & Leadership",
+    "domainLabel": "Management & Operations",
     "technologies": [
       "Project Management",
-      "KPIs",
-      "Project Dashboards",
+      "KPI Development",
       "Siemens"
     ],
     "metadata": {
       "author": "Sarthak Choudhary",
       "handle": "@sarthak-choudhary",
-      "verified": true,
-      "engagement": {
-        "reactions": 42,
-        "comments": 6,
-        "impressions": 480
-      }
+      "verified": true
     }
   },
   {
@@ -64,29 +52,23 @@
     "source": "linkedin",
     "sourceType": "verified-feed",
     "type": "milestone",
-    "title": "Obtained MATLAB Onramp Certification from MathWorks",
-    "description": "I’m happy to share that I’ve obtained a new certification: MATLAB Onramp from MathWorks! Demonstrating foundational proficiency in MATLAB programming, matrix computation, and visualization.",
+    "title": "MATLAB Onramp Certification — MathWorks",
+    "description": "Earned MathWorks Training Services certification in MATLAB Onramp (Sep 17, 2026), reinforcing core MATLAB programming, matrix operations, computational problem-solving, and data visualization.",
     "date": "2026-09-17T10:00:00Z",
     "timestamp": "2026-09-17T10:00:00Z",
-    "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/details/certifications/",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7506378265029181440/",
     "category": "achievements",
     "domain": "electrical-control",
-    "domainLabel": "Electrical & Control Systems",
+    "domainLabel": "Electrical Engineering",
     "technologies": [
       "MATLAB",
-      "MathWorks",
-      "Computation",
-      "Algorithms"
+      "Matrix Operations",
+      "MathWorks"
     ],
     "metadata": {
       "author": "Sarthak Choudhary",
       "handle": "@sarthak-choudhary",
-      "verified": true,
-      "engagement": {
-        "reactions": 10,
-        "comments": 1,
-        "impressions": 365
-      }
+      "verified": true
     }
   },
   {
@@ -94,30 +76,23 @@
     "source": "linkedin",
     "sourceType": "verified-feed",
     "type": "post",
-    "title": "5-Day Skill Development Program: EV Simulation using MATLAB",
-    "description": "Glad to share that I have successfully completed a 5-Day Skill Development Program on 'Simulation and Analysis of EV using MATLAB', organized by the Department of Electrical & Electronics Engineering, Sir MVIT. Hands-on exposure to EV system simulation, motor performance, and powertrain kinematics.",
+    "title": "5-Day EV Simulation Program using MATLAB (Sir MVIT EEE)",
+    "description": "Shared completion of the 5-Day Skill Development Program on 'Simulation and Analysis of EV using MATLAB' (program held Jul 27–31, 2026 by Dept. of EEE, Sir MVIT), covering EV performance analysis and powertrain modeling.",
     "date": "2026-09-03T11:30:00Z",
     "timestamp": "2026-09-03T11:30:00Z",
-    "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7501192690265645056/",
     "category": "achievements",
     "domain": "electrical-control",
-    "domainLabel": "Electrical & Control Systems",
+    "domainLabel": "Electrical Engineering",
     "technologies": [
-      "Electric Vehicles",
-      "EV",
-      "MATLAB",
-      "Simulink",
-      "Power Electronics"
+      "EV Simulation",
+      "MATLAB/Simulink",
+      "Motor Drives"
     ],
     "metadata": {
       "author": "Sarthak Choudhary",
       "handle": "@sarthak-choudhary",
-      "verified": true,
-      "engagement": {
-        "reactions": 8,
-        "comments": 0,
-        "impressions": 374
-      }
+      "verified": true
     }
   },
   {
@@ -125,152 +100,71 @@
     "source": "linkedin",
     "sourceType": "verified-feed",
     "type": "post",
-    "title": "Power Systems Simulation Onramp: Simscape Electrical & Microgrids",
-    "description": "Excited to share that I've completed the 'Power Systems Simulation Onramp' course by MATLAB Academy (MathWorks)! Covered simulating a simple microgrid using Simscape Electrical — three-phase circuits, droop control for load sharing, and MPPT for renewable sources.",
+    "title": "Power Systems Simulation Onramp — MATLAB Academy",
+    "description": "Completed MathWorks' Power Systems Simulation Onramp (Aug 17, 2026) coursework in Simscape Electrical, modeling three-phase circuits, microgrids, droop control, and MPPT concepts.",
     "date": "2026-08-17T09:15:00Z",
     "timestamp": "2026-08-17T09:15:00Z",
-    "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7495164226718814209/",
     "category": "projects",
     "domain": "electrical-control",
-    "domainLabel": "Electrical & Control Systems",
+    "domainLabel": "Electrical Engineering",
     "technologies": [
-      "MATLAB",
       "Power Systems",
-      "Microgrid",
       "Simscape Electrical",
-      "Renewable Energy"
+      "Microgrids"
     ],
     "metadata": {
       "author": "Sarthak Choudhary",
       "handle": "@sarthak-choudhary",
-      "verified": true,
-      "engagement": {
-        "reactions": 12,
-        "comments": 2,
-        "impressions": 412
-      }
+      "verified": true
     }
   },
   {
-    "id": "li-google-ambassador-announcement",
+    "id": "li-gemini-workflow-2026",
+    "source": "linkedin",
+    "sourceType": "verified-feed",
+    "type": "post",
+    "title": "Engineering Applications of Google Gemini: C++ & Hardware Exploration",
+    "description": "Documented how I use Google Gemini to brainstorm logic, debug C++ on the fly, and visualise hardware concepts before physical implementation alongside systematic verification. [GID: 4918]",
+    "date": "2026-06-19T14:00:00Z",
+    "timestamp": "2026-06-19T14:00:00Z",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7473703626029309952/",
+    "category": "projects",
+    "domain": "ai-ml",
+    "domainLabel": "Applied AI Workflow",
+    "technologies": [
+      "Google Gemini",
+      "C++ Debugging",
+      "Hardware Visualisation"
+    ],
+    "metadata": {
+      "author": "Sarthak Choudhary",
+      "handle": "@sarthak-choudhary",
+      "verified": true
+    }
+  },
+  {
+    "id": "li-google-ambassador-welcome-2026",
     "source": "linkedin",
     "sourceType": "verified-feed",
     "type": "milestone",
-    "title": "Officially Appointed Google Student Ambassador 2026",
-    "description": "Honored to be selected as a Google Student Ambassador 2026! Thrilled to represent Google on campus at Sir MVIT, championing developer tooling, applied generative AI workflows with Google Gemini, and empowering student engineers. [GID: 4918]",
-    "date": "2026-08-01T12:00:00Z",
-    "timestamp": "2026-08-01T12:00:00Z",
-    "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/",
+    "title": "Google Student Ambassador 2026 Selection & Welcome Kit",
+    "description": "Appointed as a Google Student Ambassador 2026 representing Google and #TeamGemini at Sir MVIT — organizing peer workshops on generative AI, Career Glow Up Night, and developer workflows. [GID: 4918]",
+    "date": "2026-06-11T12:00:00Z",
+    "timestamp": "2026-06-11T12:00:00Z",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7470881694062010368/",
     "category": "achievements",
     "domain": "ai-ml",
-    "domainLabel": "AI & Machine Learning",
+    "domainLabel": "AI Advocacy",
     "technologies": [
-      "Google Student Ambassador",
+      "Google Student Ambassador 2026",
       "Google Gemini",
-      "Generative AI",
-      "Developer Community",
       "Sir MVIT"
     ],
     "metadata": {
       "author": "Sarthak Choudhary",
       "handle": "@sarthak-choudhary",
-      "verified": true,
-      "engagement": {
-        "reactions": 95,
-        "comments": 18,
-        "impressions": 1420
-      }
-    }
-  },
-  {
-    "id": "li-gemini-intro-workshop-2026",
-    "source": "linkedin",
-    "sourceType": "verified-feed",
-    "type": "post",
-    "title": "Conducted Practical Google Gemini Engineering Tools Workshop",
-    "description": "Led a hands-on campus enablement session at Sir MVIT demonstrating how engineers leverage Google Gemini for rapid code prototyping, technical documentation synthesis, and debugging complex hardware-software pipelines. [GID: 4918]",
-    "date": "2026-07-15T16:00:00Z",
-    "timestamp": "2026-07-15T16:00:00Z",
-    "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/",
-    "category": "projects",
-    "domain": "ai-ml",
-    "domainLabel": "AI & Machine Learning",
-    "technologies": [
-      "Google Gemini",
-      "AI Enablement",
-      "Prompt Engineering",
-      "Developer Tools"
-    ],
-    "metadata": {
-      "author": "Sarthak Choudhary",
-      "handle": "@sarthak-choudhary",
-      "verified": true,
-      "engagement": {
-        "reactions": 19,
-        "comments": 0,
-        "impressions": 683
-      }
-    }
-  },
-  {
-    "id": "li-career-glowup-2026",
-    "source": "linkedin",
-    "sourceType": "verified-feed",
-    "type": "post",
-    "title": "Hosted Career Glow Up Night for Sir MVIT Campus Community",
-    "description": "Successfully hosted Career Glow Up Night for my campus community at Sir MVIT! Guided peers through personal branding, interactive pitch trials, and showcasing how AI assists complex embedded systems and HCI drone control. [GID: 4918]",
-    "date": "2026-05-31T18:00:00Z",
-    "timestamp": "2026-05-31T18:00:00Z",
-    "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/",
-    "category": "achievements",
-    "domain": "operations-leadership",
-    "domainLabel": "Operations & Leadership",
-    "technologies": [
-      "Google Gemini",
-      "Embedded Systems",
-      "Drone Control",
-      "Personal Branding",
-      "Sir MVIT"
-    ],
-    "metadata": {
-      "author": "Sarthak Choudhary",
-      "handle": "@sarthak-choudhary",
-      "verified": true,
-      "engagement": {
-        "reactions": 14,
-        "comments": 0,
-        "impressions": 547
-      }
-    }
-  },
-  {
-    "id": "li-student-ai-reel-2026",
-    "source": "linkedin",
-    "sourceType": "verified-feed",
-    "type": "post",
-    "title": "Exploring How AI Supports Students: CV, Interview & Productivity Reel",
-    "description": "Created a student-focused guide and Reel exploring real Gemini workflows for CV improvement, interview preparation, career guidance, and academic productivity support. [GID: 4918]",
-    "date": "2026-05-23T15:30:00Z",
-    "timestamp": "2026-05-23T15:30:00Z",
-    "url": "https://www.linkedin.com/in/sarthak-choudhary-455098293/recent-activity/all/",
-    "category": "projects",
-    "domain": "ai-ml",
-    "domainLabel": "AI & Machine Learning",
-    "technologies": [
-      "Google Gemini",
-      "AI Productivity",
-      "Career Prep",
-      "Student Community"
-    ],
-    "metadata": {
-      "author": "Sarthak Choudhary",
-      "handle": "@sarthak-choudhary",
-      "verified": true,
-      "engagement": {
-        "reactions": 2,
-        "comments": 1,
-        "impressions": 186
-      }
+      "verified": true
     }
   }
 ]
