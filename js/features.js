@@ -1,11 +1,8 @@
 /**
- * PORTFOLIO ENHANCEMENT ENGINE
- * 20 Interactive UX/UI, Accessibility, and Tracking Features
+ * PORTFOLIO INTERACTIVE FEATURES ENGINE
+ * Accessibility, Search, FAQ, Form Validation & Email Handoff, Quick Actions, Print
  * Sarthak Choudhary Portfolio
  */
-
-// Paste your Formspree Form ID here (e.g., 'xyzwabcd')
-const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
 
 (function () {
   'use strict';
@@ -29,6 +26,34 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  async function copyToClipboard(text) {
+    if (typeof window.copyTextWithFallback === 'function') {
+      return window.copyTextWithFallback(text);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {
+        // fallback below
+      }
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return Boolean(ok);
+    } catch (_) {
+      return false;
+    }
   }
 
   // =========================================================================
@@ -84,88 +109,20 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
       if (stored === 'light' || stored === 'dark') {
         preferred = stored;
       }
-    } catch (e) { }
+    } catch (_) { }
     document.documentElement.setAttribute('data-theme', preferred);
     document.documentElement.style.colorScheme = preferred;
   }
 
   // =========================================================================
-  // 04. SIMPLE COOKIE BANNER
-  // =========================================================================
-  function initCookieBanner() {
-    const banner = $('#cookieBanner');
-    const acceptBtn = $('#cookieAcceptBtn');
-    const declineBtn = $('#cookieDeclineBtn');
-    const prefsBtn = $('#cookiePreferencesBtn');
-    const footerLink = $('#footerCookieSettings');
-
-    if (!banner) return;
-
-    const consent = localStorage.getItem('sarthak_cookie_consent');
-    if (!consent) {
-      setTimeout(() => {
-        banner.classList.add('show');
-      }, 1200);
-    }
-
-    if (acceptBtn) {
-      acceptBtn.addEventListener('click', () => {
-        localStorage.setItem('sarthak_cookie_consent', 'all');
-        banner.classList.remove('show');
-        if (typeof window.showToast === 'function') {
-          window.showToast('Preferences saved: All cookies & local storage enabled', 'success');
-        }
-      });
-    }
-
-    if (declineBtn) {
-      declineBtn.addEventListener('click', () => {
-        localStorage.setItem('sarthak_cookie_consent', 'essential');
-        banner.classList.remove('show');
-        if (typeof window.showToast === 'function') {
-          window.showToast('Preferences saved: Essential storage only', 'info');
-        }
-      });
-    }
-
-    if (prefsBtn) {
-      prefsBtn.addEventListener('click', () => {
-        if (window.showConfirmModal) {
-          window.showConfirmModal({
-            title: 'Privacy & Storage Settings',
-            message: 'Choose your storage preference. Essential storage remembers theme choice and search preferences. Analytics helps calculate anonymous visit counts without tracking identity.',
-            confirmText: 'Accept All',
-            cancelText: 'Essential Only',
-            icon: '🔒',
-            onConfirm: () => {
-              localStorage.setItem('sarthak_cookie_consent', 'all');
-              banner.classList.remove('show');
-            },
-            onCancel: () => {
-              localStorage.setItem('sarthak_cookie_consent', 'essential');
-              banner.classList.remove('show');
-            }
-          });
-        }
-      });
-    }
-
-    if (footerLink) {
-      footerLink.addEventListener('click', (e) => {
-        e.preventDefault();
-        banner.classList.add('show');
-      });
-    }
-  }
-
-  // =========================================================================
-  // 05. SITE SEARCH & COMMAND PALETTE
+  // 04. SITE SEARCH & COMMAND PALETTE
   // =========================================================================
   function initSiteSearch() {
     const searchModal = $('#searchModal');
     const searchInput = $('#siteSearchInput');
     const searchResults = $('#searchResultsList');
     const clearBtn = $('#searchClearBtn');
+    const closeBtn = $('#searchCloseBtn');
     const openBtns = $$('#siteSearchBtn, #mobileSearchBtn');
     const filterChips = $$('.search-chip');
 
@@ -174,60 +131,61 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
     let activeFilter = 'all';
     let selectedIndex = -1;
     let currentMatches = [];
+    let lastSearchFocusEl = null;
 
-    // Build Search Index from DOM + PROFILE_DATA
     function buildSearchIndex() {
       const items = [];
 
-      // 1. Page Sections
       const sections = [
-        { title: '01 / Introduction', desc: 'Profile summary, positioning statement, academic record, Google Student Ambassador 2026', target: '#hero', type: 'sections' },
-        { title: 'Overview & Highlights', desc: 'At a glance engineering highlights, core capstone summary, credentials', target: '#overview', type: 'sections' },
-        { title: 'About Sarthak', desc: 'Embedded firmware, IoT hardware, MATLAB/Simulink, and engineering background', target: '#about', type: 'sections' },
-        { title: '03 / Technical Capabilities', desc: 'Grouped electrical/control, embedded/IoT, software, AI/ML competencies & evidence table', target: '#skills', type: 'skills' },
+        { title: '01 / Introduction & Hero', desc: 'Profile summary, positioning statement, 8.11 CGPA academic record, Google Student Ambassador 2026', target: '#hero', type: 'sections' },
+        { title: '01A / Overview & Highlights', desc: 'At a glance engineering highlights, completed PMSM capstone summary, GitHub & roles', target: '#overview', type: 'sections' },
+        { title: '01B / About Sarthak', desc: 'Embedded firmware, IoT hardware, MATLAB/Simulink, and engineering background', target: '#about', type: 'sections' },
         { title: '02 / Selected Engineering Work', desc: 'PMSM Hybrid ANN-PID capstone, IoT Smart Irrigation, Radar, Smart Fan, Voice ML, Commercial Web', target: '#projects', type: 'projects' },
-        { title: 'Repositories & Code', desc: 'GitHub active repositories, source code commits, hardware schemas', target: '#github', type: 'projects' },
-        { title: '04 / Experience & Leadership', desc: 'Google Student Ambassador 2026, Kreo, Susamskriti, Quillz, Team Electrimo, Aero India', target: '#experience', type: 'experience' },
-        { title: '05 / Education & Credentials', desc: 'Sir MVIT 8.11 CGPA, MathWorks, Coursera, DeepLearning.AI, Postman certificates', target: '#certificates', type: 'certificates' },
-        { title: '06 / Beyond Engineering', desc: 'Nature and macro photography portfolio (@_nature_156) and creative storytelling', target: '#creative-photography', type: 'sections' },
-        { title: 'Frequently Asked Questions', desc: 'Internships, 2027 graduating batch availability, PMSM simulations, embedded hardware', target: '#faq', type: 'sections' },
-        { title: 'Collaboration & Roles', desc: 'Engineering internships, embedded IoT prototyping, motor control consulting', target: '#work-with-me', type: 'sections' },
-        { title: '07 / Contact & Inquiries', desc: 'Send structured inquiry via Formspree, call +91 93416 64156, direct email', target: '#contact', type: 'sections' }
+        { title: '03 / Technical Capabilities', desc: 'Electrical/control, embedded/IoT, software, AI/ML competencies & traceability table', target: '#skills', type: 'skills' },
+        { title: '03B / GitHub Repositories', desc: 'Public GitHub repositories, codebases, and commit activity', target: '#github', type: 'projects' },
+        { title: '04 / Experience & Leadership', desc: 'Google Student Ambassador 2026, Kreo, Susamskriti, Quillz, Team Electrimo, Aero India 2025', target: '#experience', type: 'experience' },
+        { title: '05 / Education & Credentials', desc: 'Sir MVIT 8.11 CGPA, MathWorks, Coursera, DeepLearning.AI, Siemens, Deloitte certificates', target: '#certificates', type: 'certificates' },
+        { title: '06 / Beyond Engineering & Photography', desc: 'Nature and macro photography portfolio (@_nature_156) and visual storytelling', target: '#creative-photography', type: 'sections' },
+        { title: '06B / Work With Me', desc: 'Engineering internships, embedded IoT prototyping, web showcases, visual media', target: '#work-with-me', type: 'sections' },
+        { title: '06C / Frequently Asked Questions', desc: 'Internships, 2027 graduating batch availability, PMSM simulations, embedded hardware', target: '#faq', type: 'sections' },
+        { title: '07 / Contact & Direct Inquiry', desc: 'Email draft handoff, call +91 93416 64156, WhatsApp, LinkedIn, Resume PDF', target: '#contact', type: 'sections' }
       ];
       items.push(...sections);
 
-      // 2. Profile Data (if available)
       if (window.PROFILE_DATA) {
         const pd = window.PROFILE_DATA;
-        if (pd.projects) {
+        if (Array.isArray(pd.projects)) {
           pd.projects.forEach(p => {
             items.push({
               title: p.title,
-              desc: p.summary || p.description || p.category,
-              target: '#projects',
+              desc: p.cardSummary || p.problem || p.category,
+              target: '#' + p.id,
+              projectId: p.id,
               type: 'projects',
               extra: p.technologies ? p.technologies.join(', ') : ''
             });
           });
         }
-        if (pd.certifications) {
+        if (Array.isArray(pd.certifications)) {
           pd.certifications.forEach(c => {
             items.push({
               title: c.name || c.title,
               desc: `Issued by ${c.issuer || c.organization} (${c.issueDate || c.year || 'Verified'})`,
               target: '#certificates',
-              type: 'certificates'
+              certId: c.id,
+              type: 'certificates',
+              extra: Array.isArray(c.skills) ? c.skills.join(', ') : ''
             });
           });
         }
         if (pd.technicalSkills) {
           Object.values(pd.technicalSkills).forEach(cat => {
-            if (cat.skills) {
+            if (Array.isArray(cat.skills)) {
               cat.skills.forEach(s => {
                 items.push({
                   title: s.name,
-                  desc: `${cat.category} • Related project: ${s.project || 'Embedded Architecture'}`,
-                  target: '#skills',
+                  desc: `${cat.category} • Related project: ${s.project || 'Engineering Architecture'}`,
+                  target: s.link || '#skills',
                   type: 'skills'
                 });
               });
@@ -252,26 +210,42 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
     const searchIndex = buildSearchIndex();
 
     function openSearch() {
+      if (typeof window.closeMobileNav === 'function') {
+        window.closeMobileNav();
+      }
+      if (!searchModal.classList.contains('open')) {
+        lastSearchFocusEl = document.activeElement;
+      }
       searchModal.classList.add('open');
       searchModal.removeAttribute('inert');
       searchModal.setAttribute('aria-hidden', 'false');
       searchInput.value = '';
       selectedIndex = -1;
       renderResults('');
-      setTimeout(() => searchInput.focus(), 50);
+      setTimeout(() => searchInput.focus(), 40);
       document.body.style.overflow = 'hidden';
     }
 
-    function closeSearch() {
+    function closeSearch(restoreFocus = true) {
+      if (!searchModal.classList.contains('open')) return;
+      if (document.activeElement && searchModal.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
       searchModal.classList.remove('open');
       searchModal.setAttribute('inert', '');
       searchModal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (restoreFocus && lastSearchFocusEl && typeof lastSearchFocusEl.focus === 'function') {
+        lastSearchFocusEl.focus();
+      }
+      lastSearchFocusEl = null;
     }
 
     function renderResults(query) {
       const q = query.trim().toLowerCase();
-      clearBtn.style.display = q ? 'block' : 'none';
+      if (clearBtn) {
+        clearBtn.style.display = q ? 'inline-flex' : 'none';
+      }
 
       let filtered = searchIndex;
       if (activeFilter !== 'all') {
@@ -300,20 +274,22 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
       }
 
       searchResults.innerHTML = currentMatches.map((item, idx) => `
-        <div class="search-result-item ${idx === selectedIndex ? 'selected' : ''}" data-index="${idx}" data-target="${item.target}">
+        <div class="search-result-item ${idx === selectedIndex ? 'selected' : ''}" role="option" aria-selected="${idx === selectedIndex ? 'true' : 'false'}" data-index="${idx}" data-target="${safeEscape(item.target)}">
           <div>
             <div class="search-result-title">${highlightMatch(item.title, q)}</div>
             <div class="search-result-snippet">${highlightMatch(item.desc, q)}</div>
           </div>
-          <span class="search-result-badge">${item.type}</span>
+          <span class="search-result-badge">${safeEscape(item.type)}</span>
         </div>
       `).join('');
 
-      // Click listener for items
       $$('.search-result-item').forEach(el => {
         el.addEventListener('click', () => {
-          const target = el.getAttribute('data-target');
-          selectItem(target);
+          const idx = parseInt(el.getAttribute('data-index') || '-1', 10);
+          const item = currentMatches[idx];
+          if (item) {
+            selectItem(item);
+          }
         });
       });
     }
@@ -326,39 +302,73 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
       return safeText.replace(regex, '<mark style="background:var(--copper-soft); color:var(--copper); border-radius:2px; padding:0 2px;">$1</mark>');
     }
 
-    function selectItem(target) {
-      closeSearch();
+    function selectItem(item) {
+      closeSearch(false);
+      if (!item) return;
+
+      // If item belongs to a project, reset filter to 'all' so the card is visible
+      if (item.projectId && typeof window.setProjectFilter === 'function') {
+        window.setProjectFilter('all');
+      }
+
+      // If item belongs to a certificate, reset cert filter to 'all'
+      if (item.certId) {
+        const allCertPill = $('#certFilterBar .cert-filter-pill[data-filter="all"]');
+        if (allCertPill && !allCertPill.classList.contains('active')) {
+          allCertPill.click();
+        }
+        const certCard = document.querySelector(`.cert-card[data-cert-id="${CSS.escape(item.certId)}"]`);
+        if (certCard) {
+          certCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const viewBtn = certCard.querySelector('.cert-view-btn');
+          if (viewBtn) viewBtn.focus({ preventScroll: true });
+          return;
+        }
+      }
+
+      const target = item.target;
       if (target && target.startsWith('#')) {
         const dest = $(target);
         if (dest) {
-          dest.scrollIntoView({ behavior: 'smooth' });
-          if (dest.tabIndex < 0) dest.tabIndex = -1;
-          dest.focus();
+          dest.scrollIntoView({ behavior: 'smooth', block: item.projectId ? 'center' : 'start' });
+          const trigger = item.projectId ? dest.querySelector('.case-study-trigger') : null;
+          if (trigger) {
+            trigger.focus({ preventScroll: true });
+          } else {
+            if (dest.tabIndex < 0) dest.tabIndex = -1;
+            dest.focus({ preventScroll: true });
+          }
         }
       }
     }
 
-    // Open events
     openBtns.forEach(btn => btn.addEventListener('click', openSearch));
+    if (closeBtn) closeBtn.addEventListener('click', () => closeSearch(true));
 
-    // Global keyboard shortcut: Ctrl+K, Cmd+K, or "/"
     window.addEventListener('keydown', (e) => {
+      const otherModalOpen = Boolean($('.modal-overlay.open, .cert-modal-overlay.open'));
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      const isTyping = ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag) || Boolean(document.activeElement && document.activeElement.isContentEditable);
+
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         if (searchModal.classList.contains('open')) {
-          closeSearch();
-        } else {
+          closeSearch(true);
+        } else if (!otherModalOpen) {
           openSearch();
         }
-      } else if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+      } else if (e.key === '/' && !isTyping && !otherModalOpen && !searchModal.classList.contains('open')) {
         e.preventDefault();
         openSearch();
-      } else if (e.key === 'Escape' && searchModal.classList.contains('open')) {
-        closeSearch();
+      } else if (searchModal.classList.contains('open')) {
+        if (e.key === 'Escape') {
+          closeSearch(true);
+        } else if (e.key === 'Tab' && typeof window.__trapModalFocus === 'function') {
+          window.__trapModalFocus(searchModal, e);
+        }
       }
     });
 
-    // Modal navigation via arrow keys
     searchInput.addEventListener('keydown', (e) => {
       if (currentMatches.length === 0) return;
 
@@ -373,7 +383,7 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
       } else if (e.key === 'Enter') {
         e.preventDefault();
         if (selectedIndex >= 0 && currentMatches[selectedIndex]) {
-          selectItem(currentMatches[selectedIndex].target);
+          selectItem(currentMatches[selectedIndex]);
         }
       }
     });
@@ -381,8 +391,10 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
     function updateSelectedVisual() {
       const items = $$('.search-result-item');
       items.forEach((item, idx) => {
-        item.classList.toggle('selected', idx === selectedIndex);
-        if (idx === selectedIndex) {
+        const isSelected = idx === selectedIndex;
+        item.classList.toggle('selected', isSelected);
+        item.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        if (isSelected) {
           item.scrollIntoView({ block: 'nearest' });
         }
       });
@@ -392,64 +404,87 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
       renderResults(e.target.value);
     });
 
-    clearBtn.addEventListener('click', () => {
-      searchInput.value = '';
-      searchInput.focus();
-      renderResults('');
-    });
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchInput.focus();
+        renderResults('');
+      });
+    }
 
-    // Filter bar chips
     filterChips.forEach(chip => {
       chip.addEventListener('click', () => {
-        filterChips.forEach(c => c.classList.remove('active'));
+        filterChips.forEach(c => {
+          c.classList.remove('active');
+          c.setAttribute('aria-pressed', 'false');
+        });
         chip.classList.add('active');
+        chip.setAttribute('aria-pressed', 'true');
         activeFilter = chip.getAttribute('data-filter') || 'all';
         renderResults(searchInput.value);
       });
     });
 
-    // Click outside search container to close
     searchModal.addEventListener('click', (e) => {
       if (e.target === searchModal) {
-        closeSearch();
+        closeSearch(true);
       }
     });
   }
 
   // =========================================================================
-  // 06. EXPANDABLE FAQ ACCORDION
+  // 05. EXPANDABLE FAQ ACCORDION
   // =========================================================================
   function initFAQ() {
     const faqItems = $$('.faq-item');
     faqItems.forEach(item => {
       const btn = item.querySelector('.faq-question-btn');
+      const answer = item.querySelector('.faq-answer');
       if (!btn) return;
+
+      const initiallyOpen = item.classList.contains('active');
+      btn.setAttribute('aria-expanded', initiallyOpen ? 'true' : 'false');
+      if (answer) {
+        answer.toggleAttribute('inert', !initiallyOpen);
+        answer.setAttribute('aria-hidden', initiallyOpen ? 'false' : 'true');
+      }
 
       btn.addEventListener('click', () => {
         const isOpen = item.classList.contains('active');
-        // Close other accordion items for clean accordion behavior
         faqItems.forEach(other => {
           if (other !== item) {
             other.classList.remove('active');
             const otherBtn = other.querySelector('.faq-question-btn');
+            const otherAns = other.querySelector('.faq-answer');
             if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+            if (otherAns) {
+              otherAns.setAttribute('inert', '');
+              otherAns.setAttribute('aria-hidden', 'true');
+            }
           }
         });
 
-        item.classList.toggle('active', !isOpen);
-        btn.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
+        const nextOpen = !isOpen;
+        item.classList.toggle('active', nextOpen);
+        btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        if (answer) {
+          answer.toggleAttribute('inert', !nextOpen);
+          answer.setAttribute('aria-hidden', nextOpen ? 'false' : 'true');
+        }
       });
     });
   }
 
   // =========================================================================
-  // 08. FORM SUCCESS & ERROR STATES
+  // 06. CONTACT FORM VALIDATION & HONEST EMAIL-CLIENT HANDOFF
   // =========================================================================
   function initEnhancedForm() {
     const form = $('#directContactForm');
     const successCard = $('#formSuccessCard');
     const resetFormBtn = $('#resetFormBtn');
     const clearFormBtn = $('#clearFormBtn');
+    const mailtoFallbackLink = $('#mailtoFallbackLink');
+    const copyDraftBtn = $('#copyDraftBtn');
 
     if (!form) return;
 
@@ -458,7 +493,9 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
     const msgInput = $('#contactBodyText');
     const topicInput = $('#contactTopic');
     const alertBox = $('#contactFormAlert');
-    const submitBtn = $('#contactFormSubmitBtn');
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let lastPreparedDraftText = '';
 
     function showFormAlert(htmlMsg, isError = true) {
       if (!alertBox) return;
@@ -482,19 +519,30 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
       }
     }
 
+    function clearFieldErrors() {
+      $$('.field-error-msg').forEach(el => { el.style.display = 'none'; });
+      $$('.input-has-error').forEach(el => {
+        el.classList.remove('input-has-error');
+        el.removeAttribute('aria-invalid');
+      });
+    }
+
     function validateField(input, errorId, validator, message) {
+      if (!input) return true;
       const errorEl = $(errorId);
       const val = (input.value || '').trim();
       const isValid = validator(val);
 
       if (!isValid) {
         input.classList.add('input-has-error');
+        input.setAttribute('aria-invalid', 'true');
         if (errorEl) {
           errorEl.textContent = message;
           errorEl.style.display = 'block';
         }
       } else {
         input.classList.remove('input-has-error');
+        input.removeAttribute('aria-invalid');
         if (errorEl) {
           errorEl.style.display = 'none';
         }
@@ -502,40 +550,54 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
       return isValid;
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const nameValidator = v => v.length >= 2;
+    const emailValidator = v => emailRegex.test(v);
+    const msgValidator = v => v.length >= 10;
 
-    // Real-time blur validation
     if (nameInput) {
-      nameInput.addEventListener('blur', () => {
-        validateField(nameInput, '#nameErrorMsg', v => v.length >= 2, 'Please enter your name (at least 2 characters)');
+      nameInput.addEventListener('blur', () => validateField(nameInput, '#nameErrorMsg', nameValidator, 'Please enter your name (at least 2 characters)'));
+      nameInput.addEventListener('input', () => {
+        if (nameInput.classList.contains('input-has-error')) {
+          validateField(nameInput, '#nameErrorMsg', nameValidator, 'Please enter your name (at least 2 characters)');
+        }
       });
     }
 
     if (emailInput) {
-      emailInput.addEventListener('blur', () => {
-        validateField(emailInput, '#emailErrorMsg', v => emailRegex.test(v), 'Please enter a valid email address');
+      emailInput.addEventListener('blur', () => validateField(emailInput, '#emailErrorMsg', emailValidator, 'Please enter a valid email address'));
+      emailInput.addEventListener('input', () => {
+        if (emailInput.classList.contains('input-has-error')) {
+          validateField(emailInput, '#emailErrorMsg', emailValidator, 'Please enter a valid email address');
+        }
       });
     }
 
     if (msgInput) {
-      msgInput.addEventListener('blur', () => {
-        validateField(msgInput, '#msgErrorMsg', v => v.length >= 10, 'Please enter a message of at least 10 characters');
+      msgInput.addEventListener('blur', () => validateField(msgInput, '#msgErrorMsg', msgValidator, 'Please enter a message of at least 10 characters'));
+      msgInput.addEventListener('input', () => {
+        if (msgInput.classList.contains('input-has-error')) {
+          validateField(msgInput, '#msgErrorMsg', msgValidator, 'Please enter a message of at least 10 characters');
+        }
       });
     }
 
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
       hideFormAlert();
 
-      const isNameValid = validateField(nameInput, '#nameErrorMsg', v => v.length >= 2, 'Please enter your name (at least 2 characters)');
-      const isEmailValid = validateField(emailInput, '#emailErrorMsg', v => emailRegex.test(v), 'Please enter a valid email address');
-      const isMsgValid = validateField(msgInput, '#msgErrorMsg', v => v.length >= 10, 'Please enter a message of at least 10 characters');
+      const isNameValid = validateField(nameInput, '#nameErrorMsg', nameValidator, 'Please enter your name (at least 2 characters)');
+      const isEmailValid = validateField(emailInput, '#emailErrorMsg', emailValidator, 'Please enter a valid email address');
+      const isMsgValid = validateField(msgInput, '#msgErrorMsg', msgValidator, 'Please enter a message of at least 10 characters');
 
       if (!isNameValid || !isEmailValid || !isMsgValid) {
         form.classList.remove('form-shake');
-        void form.offsetWidth; // Force reflow
+        void form.offsetWidth;
         form.classList.add('form-shake');
-        showFormAlert('<strong>✕ Please check the highlighted fields</strong> before sending your message.', true);
+        showFormAlert('<strong>✕ Please check the highlighted fields</strong> before preparing your email draft.', true);
+        if (!isNameValid && nameInput) nameInput.focus();
+        else if (!isEmailValid && emailInput) emailInput.focus();
+        else if (!isMsgValid && msgInput) msgInput.focus();
+
         if (typeof window.showToast === 'function') {
           window.showToast('Please correct the highlighted fields in the form', 'error');
         }
@@ -547,183 +609,95 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
       const topic = topicInput ? topicInput.value : 'General Inquiry';
       const message = msgInput.value.trim();
 
-      const originalBtnText = submitBtn ? submitBtn.textContent : 'Send Message';
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending...';
+      const subjectText = `[Portfolio Inquiry] ${topic} - from ${name}`;
+      const bodyText = `Hi Sarthak,\n\nName: ${name}\nEmail: ${email}\nTopic: ${topic}\n\nMessage:\n${message}\n\n---\nPrepared via sarthak-choudhary.vercel.app contact form.`;
+      lastPreparedDraftText = `To: sarthakchoudhary1778@gmail.com\nSubject: ${subjectText}\n\n${bodyText}`;
+
+      const mailtoUrl = `mailto:sarthakchoudhary1778@gmail.com?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+      window.__lastPreparedMailto = mailtoUrl;
+
+      if (mailtoFallbackLink) {
+        mailtoFallbackLink.href = mailtoUrl;
       }
 
-      try {
-        const res = await fetch(`https://formspree.io/f/${FORMSPREE_FORM_ID.trim()}`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({ name, email, topic, message })
-        });
+      // Trigger email client handoff safely via anchor element
+      if (typeof window.__interceptMailto === 'function') {
+        window.__interceptMailto(mailtoUrl);
+      } else {
+        const tempLink = document.createElement('a');
+        tempLink.href = mailtoUrl;
+        tempLink.style.display = 'none';
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        document.body.removeChild(tempLink);
+      }
 
-        let payload = null;
-        try {
-          payload = await res.json();
-        } catch (_) {
-          payload = null;
-        }
+      if (successCard) {
+        form.style.display = 'none';
+        successCard.style.display = 'block';
+        const senderNameEl = $('#successSenderName');
+        if (senderNameEl) senderNameEl.textContent = name;
+        const topicEl = $('#successTopic');
+        if (topicEl) topicEl.textContent = topic;
+        if (resetFormBtn) resetFormBtn.focus();
+      } else {
+        showFormAlert('<strong>✉ Email draft prepared</strong> — complete sending in your email application.', false);
+      }
 
-        if (!res.ok) {
-          const detail = payload && Array.isArray(payload.errors) && payload.errors.length
-            ? payload.errors.map(err => safeEscape(err.message || '')).filter(Boolean).join(', ')
-            : `Submission failed (HTTP ${res.status}).`;
-          throw new Error(detail);
-        }
-
-        form.reset();
-        $$('.field-error-msg').forEach(el => { el.style.display = 'none'; });
-        $$('.input-has-error').forEach(el => el.classList.remove('input-has-error'));
-
-        if (successCard) {
-          form.style.display = 'none';
-          successCard.style.display = 'block';
-          const senderNameEl = $('#successSenderName');
-          if (senderNameEl) senderNameEl.textContent = name;
-          const topicEl = $('#successTopic');
-          if (topicEl) topicEl.textContent = topic;
-        } else {
-          showFormAlert('<strong>✓ Message sent - I reply within 12-24 hours.</strong>', false);
-        }
-
-        if (typeof window.showToast === 'function') {
-          window.showToast('Message sent - I reply within 12-24 hours', 'success');
-        }
-      } catch (err) {
-        const errMsg = err && err.message ? safeEscape(err.message) : 'Unable to send message right now.';
-        showFormAlert(
-          `<strong>✕ Could not send message:</strong> ${errMsg} You can reach me directly at <a href="mailto:sarthakchoudhary1778@gmail.com" style="color:var(--copper); font-weight:700;">sarthakchoudhary1778@gmail.com</a>.`,
-          true
-        );
-        if (typeof window.showToast === 'function') {
-          window.showToast('Failed to send message. Please try again.', 'error');
-        }
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalBtnText;
-        }
+      if (typeof window.showToast === 'function') {
+        window.showToast('Email draft prepared! Opening your email client...', 'success');
       }
     });
+
+    if (copyDraftBtn) {
+      copyDraftBtn.addEventListener('click', async () => {
+        if (!lastPreparedDraftText) return;
+        const copied = await copyToClipboard(lastPreparedDraftText);
+        if (copied) {
+          const orig = copyDraftBtn.textContent;
+          copyDraftBtn.textContent = '✓ Draft Copied!';
+          if (typeof window.showToast === 'function') {
+            window.showToast('Formatted message copied to clipboard!', 'success');
+          }
+          setTimeout(() => { copyDraftBtn.textContent = orig; }, 2200);
+        } else if (typeof window.showToast === 'function') {
+          window.showToast('Could not copy automatically. Email: sarthakchoudhary1778@gmail.com', 'error');
+        }
+      });
+    }
 
     if (resetFormBtn) {
       resetFormBtn.addEventListener('click', () => {
         form.reset();
         hideFormAlert();
+        clearFieldErrors();
+        lastPreparedDraftText = '';
         form.style.display = 'block';
         if (successCard) successCard.style.display = 'none';
-        $$('.field-error-msg').forEach(el => el.style.display = 'none');
-        $$('.input-has-error').forEach(el => el.classList.remove('input-has-error'));
+        if (nameInput) nameInput.focus();
       });
     }
 
     if (clearFormBtn) {
       clearFormBtn.addEventListener('click', () => {
-        if (nameInput.value || emailInput.value || msgInput.value) {
-          if (window.showConfirmModal) {
-            window.showConfirmModal({
-              title: 'Clear inquiry form?',
-              message: 'Are you sure you want to discard your entered message? This cannot be undone.',
-              confirmText: 'Yes, clear form',
-              cancelText: 'Keep writing',
-              icon: '🗑️',
-              onConfirm: () => {
-                form.reset();
-                hideFormAlert();
-                $$('.field-error-msg').forEach(el => el.style.display = 'none');
-                $$('.input-has-error').forEach(el => el.classList.remove('input-has-error'));
-              }
-            });
-          } else {
-            form.reset();
-            hideFormAlert();
-          }
+        form.reset();
+        hideFormAlert();
+        clearFieldErrors();
+        if (nameInput) nameInput.focus();
+        if (typeof window.showToast === 'function') {
+          window.showToast('Inquiry form cleared', 'info');
         }
       });
     }
   }
 
   // =========================================================================
-  // 09. REUSABLE CONFIRMATION MODALS
-  // =========================================================================
-  function initConfirmModal() {
-    const modal = $('#confirmModal');
-    const titleEl = $('#confirmModalTitle');
-    const descEl = $('#confirmModalDesc');
-    const iconEl = $('#confirmModalIcon');
-    const confirmBtn = $('#confirmModalConfirmBtn');
-    const cancelBtn = $('#confirmModalCancelBtn');
-
-    if (!modal) return;
-
-    let activeConfirmCallback = null;
-    let activeCancelCallback = null;
-
-    window.showConfirmModal = function (opts) {
-      if (titleEl) titleEl.textContent = opts.title || 'Confirm Action';
-      if (descEl) descEl.textContent = opts.message || 'Are you sure you want to proceed?';
-      if (iconEl) iconEl.textContent = opts.icon || '⚠️';
-      if (confirmBtn) confirmBtn.textContent = opts.confirmText || 'Confirm';
-      if (cancelBtn) cancelBtn.textContent = opts.cancelText || 'Cancel';
-
-      activeConfirmCallback = opts.onConfirm || null;
-      activeCancelCallback = opts.onCancel || null;
-
-      modal.classList.add('open');
-      modal.removeAttribute('inert');
-      modal.setAttribute('aria-hidden', 'false');
-      if (confirmBtn) confirmBtn.focus();
-    };
-
-    function closeModal() {
-      modal.classList.remove('open');
-      modal.setAttribute('inert', '');
-      modal.setAttribute('aria-hidden', 'true');
-    }
-
-    if (confirmBtn) {
-      confirmBtn.addEventListener('click', () => {
-        closeModal();
-        if (activeConfirmCallback) activeConfirmCallback();
-      });
-    }
-
-    if (cancelBtn) {
-      cancelBtn.addEventListener('click', () => {
-        closeModal();
-        if (activeCancelCallback) activeCancelCallback();
-      });
-    }
-
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        closeModal();
-        if (activeCancelCallback) activeCancelCallback();
-      }
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('open')) {
-        closeModal();
-        if (activeCancelCallback) activeCancelCallback();
-      }
-    });
-  }
-
-  // =========================================================================
-  // 10. FLOATING CONTACT BUTTON & QUICK MENU
+  // 07. FLOATING CONTACT BUTTON & QUICK ACTIONS MENU
   // =========================================================================
   function initFloatingContact() {
     const wrap = $('#floatingContactWrap');
     const menu = $('#floatingContactMenu');
     const btn = $('#floatingContactBtn');
-    const copyBtn = $('#floatingCopyEmailBtn');
     const formLink = $('#floatingJumpForm');
 
     if (!wrap || !btn) return;
@@ -744,14 +718,20 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
       setFloatingMenuOpen(!wrap.classList.contains('open'));
     });
 
-    // Close on outside click
+    if (menu) {
+      menu.querySelectorAll('.floating-menu-item').forEach(item => {
+        item.addEventListener('click', () => {
+          setFloatingMenuOpen(false);
+        });
+      });
+    }
+
     document.addEventListener('click', (e) => {
       if (wrap.classList.contains('open') && !wrap.contains(e.target)) {
         setFloatingMenuOpen(false);
       }
     });
 
-    // Close on ESC
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && wrap.classList.contains('open')) {
         setFloatingMenuOpen(false);
@@ -759,138 +739,65 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
       }
     });
 
-    if (copyBtn) {
-      copyBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText('sarthakchoudhary1778@gmail.com').then(() => {
-          if (typeof window.showToast === 'function') {
-            window.showToast('Copied sarthakchoudhary1778@gmail.com to clipboard!', 'success');
-          }
-          setFloatingMenuOpen(false);
-        });
-      });
-    }
-
     if (formLink) {
       formLink.addEventListener('click', () => {
         setFloatingMenuOpen(false);
         setTimeout(() => {
           const nameInput = $('#contactSenderName');
           if (nameInput) nameInput.focus();
-        }, 600);
+        }, 450);
       });
     }
   }
 
   // =========================================================================
-  // 11. UTM TRACKING ENGINE & SHARE LINK
-  // =========================================================================
-  function initUTMTracking() {
-    const params = new URLSearchParams(window.location.search);
-    const utmData = {};
-
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'ref'].forEach(key => {
-      if (params.has(key)) {
-        utmData[key] = params.get(key);
-      }
-    });
-
-    if (Object.keys(utmData).length > 0) {
-      sessionStorage.setItem('portfolio_utm', JSON.stringify(utmData));
-      window.__utmTrackingData = utmData;
-
-      // Show welcome pill in hero if arrived from a campaign
-      const source = utmData.utm_source || utmData.ref;
-      if (source) {
-        const heroActions = $('.hero-actions');
-        if (heroActions && !$('#utmWelcomeBadge')) {
-          const badge = document.createElement('div');
-          badge.id = 'utmWelcomeBadge';
-          badge.className = 'utm-welcome-badge';
-          badge.innerHTML = `<span>👋 Welcome visitor via <strong>${safeEscape(source)}</strong></span>`;
-          heroActions.parentNode.insertBefore(badge, heroActions);
-        }
-      }
-    } else {
-      const stored = sessionStorage.getItem('portfolio_utm');
-      if (stored) {
-        try {
-          window.__utmTrackingData = JSON.parse(stored);
-        } catch (e) { }
-      }
-    }
-
-    // Share Portfolio Button with UTM parameters
-    const shareBtns = $$('.btn-share-portfolio, #sharePortfolioBtn');
-    shareBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const shareUrl = new URL('https://sarthak-choudhary.vercel.app/');
-        shareUrl.searchParams.set('utm_source', 'shared_link');
-        shareUrl.searchParams.set('utm_medium', 'direct_share');
-        shareUrl.searchParams.set('utm_campaign', 'peer_network');
-
-        if (navigator.share) {
-          navigator.share({
-            title: 'Sarthak Choudhary | EEE & Embedded Systems Portfolio',
-            text: 'Explore the engineering portfolio of Sarthak Choudhary (Sir MVIT 8.11 CGPA, Google Student Ambassador 2026, PMSM simulations & IoT prototypes).',
-            url: shareUrl.toString()
-          }).catch(() => { });
-        } else {
-          navigator.clipboard.writeText(shareUrl.toString()).then(() => {
-            if (typeof window.showToast === 'function') {
-              window.showToast('Shareable portfolio link with tracking copied to clipboard!', 'success');
-            }
-          });
-        }
-      });
-    });
-  }
-
-  // =========================================================================
-  // 12. LAST UPDATED DATE FORMATTER
-  // =========================================================================
-  function initLastUpdated() {
-    const lastUpdatedElements = $$('.last-updated-text, #footerLastUpdated, #heroLastUpdated');
-    const now = new Date();
-    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    const formatted = `${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
-
-    lastUpdatedElements.forEach(el => {
-      el.textContent = `Updated: ${formatted} • v2.4 Verified`;
-    });
-  }
-
-  // =========================================================================
-  // 13. LOADING ANIMATIONS & SCROLL REVEAL
+  // 08. SCROLL REVEAL
   // =========================================================================
   function initScrollReveal() {
-    // Add reveal-on-scroll class to main sections and cards
-    const targets = $$('.section-pad, .project-card, .cert-card, .service-card, .about-card, .faq-item');
+    const targets = $$('.section-pad, .project-card, .cert-card, .about-card, .faq-item');
+    const revealVisibleOrPassed = () => {
+      const vh = window.innerHeight || 900;
+      targets.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= vh) {
+          el.classList.add('revealed');
+        }
+      });
+    };
+
     targets.forEach(el => el.classList.add('reveal-on-scroll'));
+    revealVisibleOrPassed();
 
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top <= (window.innerHeight || 900)) {
             entry.target.classList.add('revealed');
             obs.unobserve(entry.target);
           }
         });
       }, {
-        threshold: 0.1,
-        rootMargin: '0px 0px -40px 0px'
+        threshold: 0.08,
+        rootMargin: '0px 0px -20px 0px'
       });
 
-      targets.forEach(el => observer.observe(el));
+      targets.forEach(el => {
+        if (!el.classList.contains('revealed')) {
+          observer.observe(el);
+        }
+      });
+      window.addEventListener('hashchange', () => setTimeout(revealVisibleOrPassed, 80));
+      window.addEventListener('load', () => setTimeout(revealVisibleOrPassed, 80));
     } else {
       targets.forEach(el => el.classList.add('revealed'));
     }
   }
 
   // =========================================================================
-  // 14. GENERIC COPY BUTTON HANDLER
+  // 09. GENERIC COPY BUTTON HANDLER
   // =========================================================================
   function initCopyButtons() {
-    document.addEventListener('click', (e) => {
+    document.addEventListener('click', async (e) => {
       const btn = e.target.closest('[data-copy-text], [data-copy-target]');
       if (!btn) return;
 
@@ -903,7 +810,8 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
 
       if (!textToCopy) return;
 
-      navigator.clipboard.writeText(textToCopy).then(() => {
+      const copied = await copyToClipboard(textToCopy);
+      if (copied) {
         const originalText = btn.innerHTML;
         btn.classList.add('copied');
         btn.innerHTML = '<span>✓ Copied!</span>';
@@ -914,14 +822,14 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
           btn.innerHTML = originalText;
           btn.classList.remove('copied');
         }, 2200);
-      }).catch(err => {
-        console.error('Copy failed:', err);
-      });
+      } else if (typeof window.showToast === 'function') {
+        window.showToast('Copy failed. Please copy manually.', 'error');
+      }
     });
   }
 
   // =========================================================================
-  // 15. PRINT STYLESHEET TRIGGER
+  // 10. PRINT STYLESHEET TRIGGER
   // =========================================================================
   function initPrintTrigger() {
     const printBtns = $$('#printPortfolioBtn, .btn-print-portfolio');
@@ -934,20 +842,16 @@ const FORMSPREE_FORM_ID = '<FORMSPREE_FORM_ID>';
   }
 
   // =========================================================================
-  // INITIALIZE ALL 20 FEATURES ON DOM READY
+  // INITIALIZE ALL FEATURES ON DOM READY
   // =========================================================================
   document.addEventListener('DOMContentLoaded', () => {
     initSkipToContent();
     initScrollProgressBar();
     initDarkMode();
-    initCookieBanner();
     initSiteSearch();
     initFAQ();
     initEnhancedForm();
-    initConfirmModal();
     initFloatingContact();
-    initUTMTracking();
-    initLastUpdated();
     initScrollReveal();
     initCopyButtons();
     initPrintTrigger();

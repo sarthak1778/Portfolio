@@ -1,7 +1,19 @@
 /* ==========================================================================
-   PORTFOLIO ENHANCEMENT SUITE - 20 CORE UX/UI FEATURES
+   PORTFOLIO INTERACTIVE & ACCESSIBILITY STYLES
    Sarthak Choudhary Portfolio
    ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 /* --------------------------------------------------------------------------
    01. SKIP TO CONTENT ACCESSIBILITY LINK
@@ -298,23 +310,41 @@
   border: none;
   color: var(--text-dim);
   cursor: pointer;
-  padding: 4px;
+  padding: 4px 8px;
   border-radius: 4px;
   display: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
 }
 
 .search-clear-btn:hover {
   color: var(--text);
+  background: var(--surface);
 }
 
-.search-kbd-hint {
-  font-family: var(--font-mono);
-  font-size: 10px;
+.search-close-btn {
   background: var(--bg);
   border: 1px solid var(--border);
-  padding: 2px 6px;
-  border-radius: 4px;
-  color: var(--text-faint);
+  color: var(--text-dim);
+  cursor: pointer;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.search-close-btn:hover {
+  color: var(--copper);
+  border-color: var(--copper);
+  background: var(--copper-soft);
 }
 
 .search-filter-bar {
@@ -437,85 +467,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   07. SIMPLE COOKIE BANNER & PREFERENCES
-   -------------------------------------------------------------------------- */
-.cookie-banner {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  max-width: 420px;
-  width: calc(100% - 48px);
-  background: var(--surface);
-  border: 1px solid var(--border-bright);
-  border-radius: var(--radius-md);
-  padding: 18px 20px;
-  box-shadow: var(--shadow-lg);
-  z-index: 99990;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  transform: translateY(120%);
-  opacity: 0;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.cookie-banner.show {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.cookie-banner-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.cookie-banner-icon {
-  font-size: 20px;
-}
-
-.cookie-banner-title {
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text);
-  margin: 0;
-}
-
-.cookie-banner-body {
-  font-size: 12.5px;
-  color: var(--text-dim);
-  line-height: 1.5;
-  margin: 0;
-}
-
-.cookie-banner-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-
-.cookie-banner-actions button {
-  font-size: 11.5px;
-  padding: 6px 12px;
-}
-
-@media (max-width: 480px) {
-  .cookie-banner {
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    width: auto;
-    padding: 14px;
-    gap: 10px;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   08. EXPANDABLE FAQ ACCORDION
+   07. EXPANDABLE FAQ ACCORDION
    -------------------------------------------------------------------------- */
 .faq-grid {
   display: flex;
@@ -584,12 +536,15 @@
 .faq-answer {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  visibility: hidden;
+  transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, visibility 0s linear 0.35s;
   opacity: 0;
 }
 
 .faq-item.active .faq-answer {
   max-height: 400px;
+  visibility: visible;
+  transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, visibility 0s linear 0s;
   opacity: 1;
 }
 
@@ -713,80 +668,13 @@
 }
 
 /* --------------------------------------------------------------------------
-   11. CONFIRMATION MODAL DIALOG
-   -------------------------------------------------------------------------- */
-.confirm-modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(3, 7, 18, 0.8);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  z-index: 100020;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
-}
-
-.confirm-modal-overlay.open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.confirm-modal-dialog {
-  background: var(--surface);
-  border: 1px solid var(--border-bright);
-  border-radius: var(--radius-md);
-  max-width: 440px;
-  width: 100%;
-  padding: 24px;
-  box-shadow: var(--shadow-lg);
-  transform: scale(0.95);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  text-align: center;
-}
-
-.confirm-modal-overlay.open .confirm-modal-dialog {
-  transform: scale(1);
-}
-
-.confirm-modal-icon {
-  font-size: 32px;
-  margin-bottom: 12px;
-}
-
-.confirm-modal-title {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text);
-  margin: 0 0 8px;
-}
-
-.confirm-modal-desc {
-  font-size: 13.5px;
-  color: var(--text-dim);
-  margin: 0 0 20px;
-  line-height: 1.5;
-}
-
-.confirm-modal-actions {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-}
-
-/* --------------------------------------------------------------------------
    12. FLOATING CONTACT BUTTON & QUICK MENU
    -------------------------------------------------------------------------- */
 .floating-contact-wrap {
   position: fixed;
   bottom: 24px;
   right: 24px;
-  z-index: 99980;
+  z-index: 95;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -910,49 +798,16 @@
   bottom: 84px !important;
 }
 
-/* --------------------------------------------------------------------------
-   13. UTM TRACKING BADGE & SHARE BUTTON
-   -------------------------------------------------------------------------- */
-.utm-welcome-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--teal-soft);
-  border: 1px solid var(--teal);
-  color: var(--teal);
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  margin-bottom: 12px;
-  animation: fadeIn 0.4s ease;
-}
+@media (max-width: 768px) {
+  .floating-contact-wrap {
+    right: 16px;
+    bottom: 16px;
+  }
 
-.btn-share-portfolio {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12.5px;
-}
-
-/* --------------------------------------------------------------------------
-   14. LAST UPDATED BADGES
-   -------------------------------------------------------------------------- */
-.last-updated-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-dim);
-}
-
-.last-updated-dot {
-  width: 7px;
-  height: 7px;
-  background: var(--teal);
-  border-radius: 50%;
-  box-shadow: 0 0 6px var(--teal);
+  .back-to-top {
+    right: 16px !important;
+    bottom: 76px !important;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -983,25 +838,49 @@
   .skip-to-content,
   .scroll-progress-bar,
   .topbar,
+  .nav-backdrop,
   .live-ticker,
-  .cookie-banner,
   .floating-contact-wrap,
   .back-to-top,
   .search-modal-overlay,
-  .confirm-modal-overlay,
   .modal-overlay,
   .cert-modal-overlay,
   .toast,
   .builder-intro-overlay,
   .topbar-actions,
   .menu-toggle,
+  .hero-actions,
+  .project-filter-bar,
+  .project-actions,
+  .cert-filter-bar,
+  .cert-actions,
+  .cert-thumb-overlay,
+  .work-action-paths,
+  .contact-actions,
   .resume-export-btn,
   .copy-btn,
+  .scroll-indicator-badge,
+  .footer,
   #contactFormAlert,
   #directContactForm,
+  #formSuccessCard,
   iframe,
   video {
     display: none !important;
+  }
+
+  /* Ensure scroll-reveal sections and cards are fully visible in print */
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  /* Expand FAQ answers in print */
+  .faq-answer {
+    max-height: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
 
   /* Reset layout, background and typography for clean paper print */

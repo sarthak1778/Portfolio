@@ -692,8 +692,8 @@ const PROFILE_DATA = {
       "caseStudyAvailable": true,
       "domain": "electrical-control",
       "domainLabel": "Electrical & Control Systems",
-      "image": "/public/projects/pmsm.png",
-      "imageFallback": "/projects/pmsm.png"
+      "image": null,
+      "imageFallback": null
     },
     {
       "id": "smart-plant-monitoring",
@@ -750,8 +750,8 @@ const PROFILE_DATA = {
       "caseStudyAvailable": true,
       "domain": "embedded-iot",
       "domainLabel": "Embedded Systems & IoT",
-      "image": "/public/projects/smart-plant.png",
-      "imageFallback": "/projects/smart-plant.png"
+      "image": null,
+      "imageFallback": null
     },
     {
       "id": "ultrasonic-radar",
@@ -806,8 +806,8 @@ const PROFILE_DATA = {
       "caseStudyAvailable": true,
       "domain": "embedded-iot",
       "domainLabel": "Embedded Systems & IoT",
-      "image": "/public/projects/ultrasonic-radar.png",
-      "imageFallback": "/projects/ultrasonic-radar.png"
+      "image": null,
+      "imageFallback": null
     },
     {
       "id": "temp-controlled-fan",
@@ -859,8 +859,8 @@ const PROFILE_DATA = {
       "caseStudyAvailable": true,
       "domain": "embedded-iot",
       "domainLabel": "Embedded Systems & IoT",
-      "image": "/public/projects/smart-fan.png",
-      "imageFallback": "/projects/smart-fan.png"
+      "image": null,
+      "imageFallback": null
     },
     {
       "id": "voice-emotion-recognition",
@@ -915,8 +915,8 @@ const PROFILE_DATA = {
       "caseStudyAvailable": true,
       "domain": "ai-ml",
       "domainLabel": "AI & Machine Learning",
-      "image": "/public/projects/voice-emotion.png",
-      "imageFallback": "/projects/voice-emotion.png"
+      "image": null,
+      "imageFallback": null
     },
     {
       "id": "prakash-jewellers",
@@ -968,8 +968,8 @@ const PROFILE_DATA = {
       "caseStudyAvailable": true,
       "domain": "software-web",
       "domainLabel": "Software & Web Development",
-      "image": "/public/projects/prakash-jewellers.png",
-      "imageFallback": "/projects/prakash-jewellers.png"
+      "image": null,
+      "imageFallback": null
     }
   ],
   "experience": [
@@ -1139,7 +1139,7 @@ const PROFILE_DATA = {
       "issuer": "Deloitte Australia",
       "issuerIcon": "analytics",
       "issueDate": "Oct 2026",
-      "credentialUrl": "Certificate/DATA Analytics JOb simulation.png",
+      "credentialUrl": null,
       "credentialId": "6ac78a6adf2921627562e8ad",
       "image": "Certificate/DATA Analytics JOb simulation.png",
       "category": "Technical & AI/ML",
@@ -1162,7 +1162,7 @@ const PROFILE_DATA = {
       "issuer": "Siemens",
       "issuerIcon": "briefcase",
       "issueDate": "Oct 2026",
-      "credentialUrl": "Certificate/Project manager job simulation.png",
+      "credentialUrl": null,
       "credentialId": "6ac777ec5970c17a53b29ffd",
       "image": "Certificate/Project manager job simulation.png",
       "category": "Workshops & Leadership",
@@ -1185,7 +1185,7 @@ const PROFILE_DATA = {
       "issuer": "MathWorks",
       "issuerIcon": "academic",
       "issueDate": "17 Sep 2026",
-      "credentialUrl": "Certificate/matlab onramp.png",
+      "credentialUrl": null,
       "credentialId": "MATHWORKS-MATLAB-ONRAMP",
       "image": "Certificate/matlab onramp.png",
       "category": "Technical & Engineering",
@@ -1208,7 +1208,7 @@ const PROFILE_DATA = {
       "issuer": "Dept. of EEE, Sir M. Visvesvaraya Institute of Technology",
       "issuerIcon": "academic",
       "issueDate": "Sep 2026",
-      "credentialUrl": "Certificate/IMG_20261013_021959_1.jpg",
+      "credentialUrl": null,
       "credentialId": "SMVIT-EEE-EV-MATLAB",
       "image": "Certificate/IMG_20261013_021959_1.jpg",
       "category": "Technical & Engineering",
@@ -1232,7 +1232,7 @@ const PROFILE_DATA = {
       "issuer": "MathWorks / MATLAB Academy",
       "issuerIcon": "academic",
       "issueDate": "17 Aug 2026",
-      "credentialUrl": "Certificate/power system onramp.png",
+      "credentialUrl": null,
       "credentialId": "MATHWORKS-POWERSYS-ONRAMP",
       "image": "Certificate/power system onramp.png",
       "category": "Technical & Engineering",
@@ -1280,7 +1280,7 @@ const PROFILE_DATA = {
       "issuer": "Govt of Karnataka, FIDE, AICF, SAI & KSCA",
       "issuerIcon": "sports",
       "issueDate": "April 2025",
-      "credentialUrl": "Certificate/Screenshot_2026_1012_150552.png",
+      "credentialUrl": null,
       "credentialId": "AICF-395652-KSCA-G078",
       "image": "Certificate/Screenshot_2026_1012_150552.png",
       "category": "International Event Operations",
@@ -1304,7 +1304,7 @@ const PROFILE_DATA = {
       "issuer": "Dept. of EEE, Sir MVIT & KREDL",
       "issuerIcon": "academic",
       "issueDate": "Dec 2023",
-      "credentialUrl": "Certificate/IMG_20261013_022041_1.jpg",
+      "credentialUrl": null,
       "credentialId": "ELECTROGREEEN23-VOL",
       "image": "Certificate/IMG_20261013_022041_1.jpg",
       "category": "Technical Leadership & Events",
@@ -1327,7 +1327,7 @@ const PROFILE_DATA = {
       "issuer": "Sir M. Visvesvaraya Institute of Technology & Kalakaustubha",
       "issuerIcon": "academic",
       "issueDate": "Dec 2023",
-      "credentialUrl": "Certificate/IMG_20261013_022100_1.jpg",
+      "credentialUrl": null,
       "credentialId": "KALANJALI-2023-VOL",
       "image": "Certificate/IMG_20261013_022100_1.jpg",
       "category": "Operations & Leadership",
@@ -1350,7 +1350,7 @@ const PROFILE_DATA = {
       "issuer": "Disha Bharat & Sir MVIT",
       "issuerIcon": "leadership",
       "issueDate": "Aug 2024",
-      "credentialUrl": "Certificate/IMG_20261013_021923_1.jpg",
+      "credentialUrl": null,
       "credentialId": "DISHABHARAT-PDP-2024",
       "image": "Certificate/IMG_20261013_021923_1.jpg",
       "category": "Workshops & Leadership",
@@ -1373,7 +1373,7 @@ const PROFILE_DATA = {
       "issuer": "Susamskriti - Sir M. Visvesvaraya Institute of Technology",
       "issuerIcon": "leadership",
       "issueDate": "2026",
-      "credentialUrl": "Certificate/IMG_20261013_022312_1.jpg",
+      "credentialUrl": null,
       "credentialId": "SUSAMSKRITI-VERVE26-LEAD",
       "image": "Certificate/IMG_20261013_022312_1.jpg",
       "category": "Executive Leadership",
@@ -1420,7 +1420,7 @@ const PROFILE_DATA = {
     "email": "sarthakchoudhary1778@gmail.com",
     "linkedinUrl": "https://www.linkedin.com/in/sarthak-choudhary-455098293/",
     "githubUrl": "https://github.com/sarthak1778",
-    "instagramUrl": "https://www.instagram.com/sarthakchoudhary_21?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==",
+    "instagramUrl": "https://www.instagram.com/sarthakchoudhary_21/",
     "instagramHandle": "@sarthakchoudhary_21",
     "photographyInstagramUrl": "https://www.instagram.com/_nature_156/",
     "photographyInstagramHandle": "@_nature_156",

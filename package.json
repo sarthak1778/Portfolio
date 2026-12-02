@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node -e \"console.log('Build complete (static + serverless)')\""
+    "build": "node -e \"console.log('Build complete (static + serverless)')\"",
+    "test": "node tests/interactions.test.js"
   },
   "keywords": [
     "portfolio",

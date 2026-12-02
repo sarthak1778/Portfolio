@@ -53,10 +53,6 @@
   <!-- Portfolio Enhancement Suite Styles -->
   <link rel="stylesheet" href="css/features.css">
 
-  <!-- html2pdf.js for ATS Resume Export -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
-  <script src="js/resume-generator.js" defer></script>
-
   <!-- Vercel Web Analytics (First-party with graceful ad-blocker tolerance) -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -541,6 +537,7 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
       padding: 10px 18px;
+      min-height: 40px;
       border-radius: var(--radius-sm);
       display: inline-flex;
       align-items: center;
@@ -551,6 +548,40 @@
       cursor: pointer;
       text-decoration: none;
       border: 1px solid transparent;
+      line-height: 1.25;
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      min-height: 36px;
+      font-size: 11px;
+    }
+
+    .btn:focus-visible,
+    .icon-btn:focus-visible,
+    .filter-btn:focus-visible,
+    .cert-filter-pill:focus-visible,
+    .cert-view-btn:focus-visible,
+    .cert-modal-close:focus-visible,
+    .cert-nav-btn:focus-visible,
+    .modal-close-btn:focus-visible,
+    .nav-link:focus-visible,
+    .copy-btn:focus-visible,
+    .topbar-search-btn:focus-visible,
+    .menu-toggle:focus-visible,
+    .floating-contact-btn:focus-visible,
+    .floating-menu-item:focus-visible,
+    .search-close-btn:focus-visible {
+      outline: 2px solid var(--copper);
+      outline-offset: 2px;
+    }
+
+    .btn:disabled,
+    .btn[aria-disabled="true"] {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
     }
 
     .btn-primary {
@@ -596,7 +627,7 @@
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 1000;
       background: rgba(10, 13, 18, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -671,7 +702,7 @@
       white-space: nowrap;
     }
 
-    @media (min-width: 1041px) {
+    @media (min-width: 1121px) {
       .topbar-inner {
         flex-wrap: nowrap;
       }
@@ -683,7 +714,7 @@
       }
 
       .nav-links {
-        gap: clamp(12px, 1.4vw, 18px);
+        gap: clamp(10px, 1.15vw, 17px);
         flex-shrink: 0;
       }
     }
@@ -761,7 +792,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      z-index: 95;
+      z-index: 94;
       opacity: 0;
       visibility: hidden;
       transform: translateY(12px);
@@ -1505,6 +1536,15 @@
       border: 1px solid var(--border-bright);
       border-radius: var(--radius-lg);
       padding: clamp(20px, 4vw, 32px);
+    }
+
+    .major-pmsm-card .badge {
+      white-space: normal;
+      max-width: 100%;
+      line-height: 1.4;
+    }
+      border-radius: var(--radius-lg);
+      padding: clamp(20px, 4vw, 32px);
       box-shadow: var(--shadow-md);
       position: relative;
       max-width: 100%;
@@ -1955,14 +1995,24 @@
 
     .cert-thumb-container {
       position: relative;
+      width: 100%;
       height: 210px;
+      padding: 0;
+      margin: 0;
       background: #060b17;
       overflow: hidden;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      border: none;
       border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .cert-thumb-container:focus-visible {
+      outline: 2px solid var(--copper);
+      outline-offset: -2px;
     }
 
     .cert-thumb-img {
@@ -2282,7 +2332,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      overflow: auto;
       padding: 16px;
     }
 
@@ -2301,6 +2351,41 @@
       border-radius: var(--radius-sm);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
       transition: transform 0.2s ease;
+      cursor: zoom-in;
+    }
+
+    .cert-modal-stage.is-zoomed {
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+
+    .cert-modal-img.zoomed {
+      max-width: none;
+      max-height: none;
+      width: 135%;
+      height: auto;
+      transform: none;
+      cursor: zoom-out;
+    }
+
+    .cert-zoom-toggle {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      min-height: 32px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .cert-zoom-toggle:hover,
+    .cert-zoom-toggle[aria-pressed="true"] {
+      border-color: var(--copper);
+      color: var(--copper);
+      background: var(--copper-soft);
     }
 
     .cert-modal-placeholder-view {
@@ -3219,7 +3304,7 @@
       background: rgba(0, 0, 0, 0.8);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      z-index: 1000;
+      z-index: 10000;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -3351,7 +3436,16 @@
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modal-footer-links,
+    .modal-footer-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -3363,7 +3457,7 @@
       display: none;
     }
 
-    @media (max-width: 1040px) {
+    @media (max-width: 1120px) {
       #mobileSearchBtn {
         display: inline-flex;
       }
@@ -3427,7 +3521,7 @@
         background: rgba(0, 0, 0, 0.65);
         backdrop-filter: blur(4px);
         -webkit-backdrop-filter: blur(4px);
-        z-index: 1000;
+        z-index: 990;
         opacity: 0;
         visibility: hidden;
         transition: opacity 0.25s ease, visibility 0.25s ease;
@@ -4465,7 +4559,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 14px;
+      padding: 8px 16px;
+      min-height: 40px;
       background: var(--surface-2);
       border: 1px solid var(--border-bright);
       border-radius: 999px;
@@ -5604,13 +5699,17 @@
       }
     }
 
-    @media (max-width: 1180px) and (min-width: 1041px) {
+    @media (max-width: 1240px) and (min-width: 1121px) {
       #siteSearchBtn kbd {
         display: none;
       }
 
       .nav-links {
-        gap: 12px;
+        gap: 10px;
+      }
+
+      .nav-link {
+        font-size: 11px;
       }
 
       .topbar-actions {
@@ -5618,12 +5717,12 @@
       }
 
       .icon-btn {
-        width: 32px;
-        height: 32px;
+        width: 34px;
+        height: 34px;
       }
     }
 
-    @media (max-width: 1040px) {
+    @media (max-width: 1120px) {
       [data-theme="light"] nav.nav-links {
         background: #FAF8F3;
         border-bottom-color: #C8C2B4;
@@ -5652,25 +5751,44 @@
       }
 
       .topbar-actions {
-        gap: 5px;
+        gap: 6px;
       }
 
       #siteSearchBtn,
       #themeToggleBtn,
       .menu-toggle {
-        min-width: 34px;
-        width: 34px;
-        min-height: 34px;
-        height: 34px;
+        min-width: 38px;
+        width: 38px;
+        min-height: 40px;
+        height: 40px;
         padding: 0;
         justify-content: center;
       }
 
       #topbarResumeBtn {
-        padding: 6px 9px;
-        font-size: 10px;
-        min-height: 34px;
+        padding: 6px 10px;
+        font-size: 10.5px;
+        min-height: 40px;
       }
+    }
+
+    .contact-field {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 13.5px;
+      font-family: var(--font-body);
+      box-sizing: border-box;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contact-field:focus-visible {
+      outline: 2px solid var(--copper);
+      outline-offset: 1px;
+      border-color: var(--copper);
     }
   </style>
 </head>
@@ -5780,44 +5898,46 @@
         <span>SARTHAK.EEE</span>
       </a>
 
-      <nav class="nav-links" id="primaryNav">
+      <nav class="nav-links" id="primaryNav" aria-label="Primary Navigation">
         <!-- Group 01: Core Profile -->
         <div class="nav-group-header">
           <span class="nav-group-tag">// 01</span>
-          <span class="nav-group-title">CORE PROFILE</span>
+          <span class="nav-group-title">PROFILE</span>
         </div>
+        <a href="#hero" class="nav-link active" aria-current="page">Home</a>
         <a href="#about" class="nav-link">About</a>
 
-        <!-- Group 02: Work & Engineering -->
+        <!-- Group 02: Work & Capabilities -->
         <div class="nav-group-header">
           <span class="nav-group-tag">// 02</span>
-          <span class="nav-group-title">WORK &amp; CODE</span>
+          <span class="nav-group-title">ENGINEERING &amp; SKILLS</span>
         </div>
         <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
 
-        <!-- Group 03: Career & Updates -->
+        <!-- Group 03: Career & Credentials -->
         <div class="nav-group-header">
           <span class="nav-group-tag">// 03</span>
-          <span class="nav-group-title">CAREER</span>
+          <span class="nav-group-title">CAREER &amp; CREDENTIALS</span>
         </div>
         <a href="#experience" class="nav-link">Experience</a>
         <a href="#certificates" class="nav-link">Certificates</a>
 
-        <!-- Group 04: Collaboration & Contact -->
+        <!-- Group 04: Beyond & Connect -->
         <div class="nav-group-header">
           <span class="nav-group-tag">// 04</span>
-          <span class="nav-group-title">COLLABORATION</span>
+          <span class="nav-group-title">BEYOND &amp; CONNECT</span>
         </div>
+        <a href="#creative-photography" class="nav-link">Photography</a>
         <a href="#contact" class="nav-link">Contact</a>
 
-        <!-- Group 05: External Signals & Channels -->
+        <!-- Group 05: External Profiles (Mobile Menu) -->
         <div class="nav-mobile-section-header">
           <div class="nav-section-title">
             <span class="nav-pulse-dot" aria-hidden="true"></span>
             <span class="nav-section-tag">// 05</span>
-            <span class="nav-section-name">EXTERNAL CHANNELS</span>
+            <span class="nav-section-name">EXTERNAL PROFILES</span>
           </div>
-          <span class="nav-section-meta">4 FEEDS</span>
         </div>
 
         <button class="topbar-search-btn" id="mobileSearchBtn" type="button"
@@ -5854,7 +5974,7 @@
 
       <div class="topbar-actions">
         <!-- Site Search Button -->
-        <button class="topbar-search-btn" id="siteSearchBtn" type="button" aria-label="Search website"
+        <button class="topbar-search-btn" id="siteSearchBtn" type="button" aria-label="Search portfolio"
           title="Search Portfolio (Ctrl + K)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <circle cx="11" cy="11" r="8" />
@@ -5864,45 +5984,15 @@
           <kbd>Ctrl K</kbd>
         </button>
 
-        <a class="icon-btn" href="https://github.com/sarthak1778" target="_blank" rel="noopener noreferrer"
-          aria-label="GitHub Profile" title="GitHub: sarthak1778">
-          <svg viewBox="0 0 24 24">
-            <path
-              d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.41-5.27 5.69.42.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z" />
-          </svg>
-        </a>
-        <a class="icon-btn" href="https://www.linkedin.com/in/sarthak-choudhary-455098293/" target="_blank"
-          rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn: @sarthak-choudhary">
-          <svg viewBox="0 0 24 24">
-            <path
-              d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.27 2.38 4.27 5.48v6.26ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z" />
-          </svg>
-        </a>
-        <a class="icon-btn" href="https://www.instagram.com/sarthakchoudhary_21/" target="_blank"
-          rel="noopener noreferrer" aria-label="Personal Instagram Profile"
-          title="Personal Instagram: @sarthakchoudhary_21">
-          <svg viewBox="0 0 24 24">
-            <path
-              d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069Zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073Zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162Zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4Zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44Z" />
-          </svg>
-        </a>
-        <a class="icon-btn" href="https://www.instagram.com/_nature_156/" target="_blank" rel="noopener noreferrer"
-          aria-label="Photography Instagram Profile" title="Photography Instagram: @_nature_156"
-          style="border-color: var(--copper-line); color: var(--copper);">
-          <svg viewBox="0 0 24 24">
-            <path
-              d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069Zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073Zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162Zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4Zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44Z" />
-          </svg>
-        </a>
         <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Switch to dark theme"
           title="Toggle Dark / Light Theme">
           <span id="themeIcon" aria-hidden="true" style="font-size: 14px; line-height: 1;">☾</span>
         </button>
-        <a href="/Sarthak_Choudhary_Resume.pdf" download class="btn btn-secondary" id="topbarResumeBtn"
-          style="padding: 7px 14px; font-size: 11px;">
+        <a href="/Sarthak_Choudhary_Resume.pdf" download="Sarthak_Choudhary_Resume.pdf"
+          class="btn btn-secondary btn-sm" id="topbarResumeBtn">
           Resume PDF
         </a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"
           aria-controls="primaryNav">
           <svg class="icon-hamburger" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2">
@@ -5948,10 +6038,6 @@
               <span class="authority-badge-pulse"></span>
               <span>Completed: Hybrid ANN-PID PMSM</span>
             </span>
-            <span class="authority-badge">
-              <span class="authority-badge-pulse"></span>
-              <span id="heroLastUpdated">Updated: October 17, 2026 • v2.4</span>
-            </span>
           </div>
 
           <p class="hero-statement">
@@ -5962,8 +6048,8 @@
 
           <div class="hero-actions">
             <a href="#projects" class="btn btn-primary">Explore Selected Work</a>
-            <a href="/Sarthak_Choudhary_Resume.pdf" download class="btn btn-secondary resume-export-btn"
-              id="heroResumeBtn">Download Resume (PDF)</a>
+            <a href="/Sarthak_Choudhary_Resume.pdf" download="Sarthak_Choudhary_Resume.pdf"
+              class="btn btn-secondary resume-export-btn" id="heroResumeBtn">Download Resume (PDF)</a>
             <a href="https://github.com/sarthak1778" target="_blank" rel="noopener noreferrer"
               class="btn btn-ghost">GitHub ↗</a>
             <a href="https://www.linkedin.com/in/sarthak-choudhary-455098293/" target="_blank" rel="noopener noreferrer"
@@ -6142,7 +6228,7 @@
 
     <section class="section-pad wrap" id="about">
       <div class="section-head">
-        <div class="section-eyebrow">02 // About Sarthak</div>
+        <div class="section-eyebrow">01B // About Sarthak</div>
         <h2 class="section-title">About Me</h2>
       </div>
 
@@ -6172,7 +6258,7 @@
             cloud telemetry dashboards with automated threshold alerts and closed-loop actuation.</div>
           <div class="tech-pill-list">
             <span class="tech-pill">ThingSpeak API</span><span class="tech-pill">Wi-Fi Telemetry</span><span
-              class="tech-pill">MQTT/HTTP</span><span class="tech-pill">Cloud Dashboards</span>
+              class="tech-pill">HTTP/REST API</span><span class="tech-pill">Cloud Dashboards</span>
           </div>
         </div>
         <div class="about-card">
@@ -6370,12 +6456,12 @@
       </div>
 
       <!-- Filter Bar -->
-      <div class="project-filter-bar">
-        <button class="filter-btn active" data-filter="all">All Projects (6)</button>
-        <button class="filter-btn" data-filter="control">Control &amp; Simulation</button>
-        <button class="filter-btn" data-filter="embedded">IoT &amp; Embedded</button>
-        <button class="filter-btn" data-filter="ai">AI / Signal Processing</button>
-        <button class="filter-btn" data-filter="web">Commercial Web</button>
+      <div class="project-filter-bar" role="group" aria-label="Project Categories">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects (6)</button>
+        <button type="button" class="filter-btn" data-filter="control" aria-pressed="false">Control &amp; Simulation</button>
+        <button type="button" class="filter-btn" data-filter="embedded" aria-pressed="false">IoT &amp; Embedded</button>
+        <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI / Signal Processing</button>
+        <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Commercial Web</button>
       </div>
 
       <div class="projects-grid" id="projectsGrid">
@@ -6931,8 +7017,8 @@
               I typically reply within 12–24 hours via phone / WhatsApp at <a href="tel:+919341664156"
                 style="color:var(--copper); font-weight:600;">+91 93416 64156</a>, email at <a
                 href="mailto:sarthakchoudhary1778@gmail.com"
-                style="color:var(--copper); font-weight:600;">sarthakchoudhary1778@gmail.com</a>, or the Formspree
-              inquiry form below.
+                style="color:var(--copper); font-weight:600;">sarthakchoudhary1778@gmail.com</a>, or the direct inquiry
+              form below.
             </div>
           </div>
         </div>
@@ -6965,33 +7051,27 @@
 
         <div class="contact-actions">
           <div class="email-copy-wrap">
-            <a href="mailto:sarthakchoudhary1778@gmail.com" id="emailText" class="email-link"
-              title="Click to email Sarthak">sarthakchoudhary1778@gmail.com</a>
-            <button class="copy-btn" id="copyEmailBtn" aria-label="Copy email address">Copy</button>
+            <a href="mailto:sarthakchoudhary1778@gmail.com?subject=Engineering%20Portfolio%20Inquiry" id="emailText"
+              class="email-link" title="Click to email Sarthak">sarthakchoudhary1778@gmail.com</a>
+            <button type="button" class="copy-btn" id="copyEmailBtn" aria-label="Copy email address">Copy</button>
           </div>
+          <a href="mailto:sarthakchoudhary1778@gmail.com?subject=Engineering%20Portfolio%20Inquiry"
+            class="btn btn-primary" id="contactMailBtn">Send Email ↗</a>
           <a href="tel:+919341664156" class="btn btn-secondary contact-tel-btn" id="contactPhoneBtn"
             title="Call Sarthak (+91 93416 64156)">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-right: 6px;">
+              stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-right: 4px;">
               <path
                 d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
             </svg>
             +91 93416 64156
           </a>
-          <a href="mailto:sarthakchoudhary1778@gmail.com" class="btn btn-primary" id="contactMailBtn">Send Email ↗</a>
+          <a href="https://wa.me/919341664156" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"
+            id="contactWhatsappBtn" title="Message on WhatsApp">WhatsApp ↗</a>
           <a href="https://www.linkedin.com/in/sarthak-choudhary-455098293/" target="_blank" rel="noopener noreferrer"
             class="btn btn-secondary">LinkedIn ↗</a>
-          <a href="https://www.instagram.com/sarthakchoudhary_21/" target="_blank" rel="noopener noreferrer"
-            class="btn btn-secondary" title="Personal Instagram: @sarthakchoudhary_21">Personal Instagram ↗</a>
-          <a href="https://www.instagram.com/_nature_156/" target="_blank" rel="noopener noreferrer"
-            class="btn btn-secondary" title="Photography Instagram: @_nature_156"
-            style="border-color: var(--copper-line); color: var(--copper);">Photography Instagram (_nature_156) ↗</a>
-          <button type="button" class="btn btn-secondary btn-share-portfolio" id="sharePortfolioBtn"
-            title="Share portfolio with UTM tracking">
-            🔗 Share Link
-          </button>
-          <a href="/Sarthak_Choudhary_Resume.pdf" download class="btn btn-ghost resume-export-btn"
-            id="contactResumeBtn">Resume PDF</a>
+          <a href="/Sarthak_Choudhary_Resume.pdf" download="Sarthak_Choudhary_Resume.pdf"
+            class="btn btn-secondary resume-export-btn" id="contactResumeBtn">Download Resume (PDF)</a>
         </div>
 
         <!-- Quick Direct Inquiry Message Form -->
@@ -7001,26 +7081,27 @@
             style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin: 0 0 6px; color: var(--text);">
             Direct Message &amp; Project Inquiry</h3>
           <p style="font-size: 13px; color: var(--text-dim); margin: 0 0 16px;">Have a project proposal, engineering
-            internship opening, or technical query? Send a message directly.</p>
+            internship opening, or technical query? Prepare an inquiry below to open a pre-filled draft in your email
+            app.</p>
 
-          <form id="directContactForm" method="POST" novalidate>
+          <form id="directContactForm" novalidate>
             <div
               style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px;">
               <div>
                 <label for="contactSenderName"
                   style="display:block; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--text-faint); margin-bottom: 6px;">Your
                   Name *</label>
-                <input type="text" id="contactSenderName" name="name" placeholder="e.g. Rahul Sharma" required
-                  style="width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; color: var(--text); font-size: 13.5px; outline: none; box-sizing: border-box;" />
-                <div class="field-error-msg" id="nameErrorMsg">Please enter your name (at least 2 characters)</div>
+                <input type="text" id="contactSenderName" name="name" class="contact-field"
+                  placeholder="e.g. Rahul Sharma" required aria-describedby="nameErrorMsg" />
+                <div class="field-error-msg" id="nameErrorMsg" role="alert">Please enter your name (at least 2 characters)</div>
               </div>
               <div>
                 <label for="contactSenderEmail"
                   style="display:block; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--text-faint); margin-bottom: 6px;">Your
                   Email *</label>
-                <input type="email" id="contactSenderEmail" name="email" placeholder="e.g. rahul@company.com" required
-                  style="width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; color: var(--text); font-size: 13.5px; outline: none; box-sizing: border-box;" />
-                <div class="field-error-msg" id="emailErrorMsg">Please enter a valid email address</div>
+                <input type="email" id="contactSenderEmail" name="email" class="contact-field"
+                  placeholder="e.g. rahul@company.com" required aria-describedby="emailErrorMsg" />
+                <div class="field-error-msg" id="emailErrorMsg" role="alert">Please enter a valid email address</div>
               </div>
             </div>
 
@@ -7028,13 +7109,12 @@
               <label for="contactTopic"
                 style="display:block; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--text-faint); margin-bottom: 6px;">Inquiry
                 Topic *</label>
-              <select id="contactTopic" name="topic"
-                style="width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; color: var(--text); font-size: 13.5px; outline: none; box-sizing: border-box;">
+              <select id="contactTopic" name="topic" class="contact-field">
                 <option value="Engineering Internship / Hiring">Engineering Internship / Hiring Opportunity</option>
                 <option value="Embedded Systems &amp; IoT Project">Embedded Systems &amp; IoT Project Discussion
                 </option>
                 <option value="MATLAB / Simulink Motor Control">MATLAB / Simulink Motor Control Collaboration</option>
-                <option value="Google Gemini Campus Ambassador">Google Gemini Campus Ambassador Engagement</option>
+                <option value="Google Student Ambassador 2026">Google Student Ambassador 2026 Engagement</option>
                 <option value="General Technical Inquiry">General Technical Inquiry</option>
               </select>
             </div>
@@ -7043,23 +7123,23 @@
               <label for="contactBodyText"
                 style="display:block; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--text-faint); margin-bottom: 6px;">Your
                 Message *</label>
-              <textarea id="contactBodyText" name="message" rows="4"
+              <textarea id="contactBodyText" name="message" rows="4" class="contact-field"
                 placeholder="Describe your project requirements, questions, or timeline..." required
-                style="width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; color: var(--text); font-size: 13.5px; outline: none; font-family: var(--font-body); resize: vertical; box-sizing: border-box;"></textarea>
-              <div class="field-error-msg" id="msgErrorMsg">Please enter a message of at least 10 characters</div>
+                aria-describedby="msgErrorMsg" style="resize: vertical;"></textarea>
+              <div class="field-error-msg" id="msgErrorMsg" role="alert">Please enter a message of at least 10 characters</div>
             </div>
 
-            <div id="contactFormAlert" role="alert"
+            <div id="contactFormAlert" role="alert" aria-live="assertive"
               style="display: none; margin-bottom: 14px; padding: 12px 14px; border-radius: var(--radius-sm); font-size: 13px; line-height: 1.5;">
             </div>
 
-            <div style="display: flex; gap: 10px; align-items: center;">
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
               <button type="submit" id="contactFormSubmitBtn" class="btn btn-primary"
-                style="flex: 1; justify-content: center; padding: 12px; font-size: 13.5px;">
-                Send Message
+                style="flex: 1; min-width: 200px; justify-content: center; padding: 12px; font-size: 13px;">
+                Open Email Draft ↗
               </button>
-              <button type="button" id="clearFormBtn" class="btn btn-ghost" style="padding: 12px 16px; font-size: 12px;"
-                title="Reset all form fields">
+              <button type="button" id="clearFormBtn" class="btn btn-ghost" style="padding: 12px 16px;"
+                title="Reset all form fields and errors">
                 Clear
               </button>
             </div>
@@ -7067,19 +7147,24 @@
 
           <!-- Form Success State Card -->
           <div class="form-success-card" id="formSuccessCard">
-            <div class="form-success-icon">✓</div>
-            <h4 class="form-success-title">Message sent - I reply within 12-24 hours</h4>
+            <div class="form-success-icon">✉</div>
+            <h4 class="form-success-title">Email Draft Prepared for Your Mail App</h4>
             <p class="form-success-desc">
-              Thank you, <strong id="successSenderName">there</strong>! Your inquiry regarding <strong
-                id="successTopic">your topic</strong> has been received. You can also call or connect directly.
+              Thank you, <strong id="successSenderName">there</strong>! Your email app has been prompted to open a
+              pre-filled draft for <strong id="successTopic">your topic</strong> addressed to
+              <strong>sarthakchoudhary1778@gmail.com</strong>. Complete sending in your email app—or use the options
+              below if no mail client opened.
             </p>
             <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-              <button type="button" class="btn btn-primary" id="resetFormBtn" style="font-size: 12.5px;">
+              <a href="mailto:sarthakchoudhary1778@gmail.com" class="btn btn-primary btn-sm" id="mailtoFallbackLink">
+                Open Email App Again ↗
+              </a>
+              <button type="button" class="btn btn-secondary btn-sm" id="copyDraftBtn">
+                Copy Message Text
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="resetFormBtn">
                 Send Another Message
               </button>
-              <a href="tel:+919341664156" class="btn btn-secondary" style="font-size: 12.5px;">
-                📞 Call +91 93416 64156
-              </a>
             </div>
           </div>
         </div>
@@ -7113,15 +7198,12 @@
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; font-size: 13px;">
           <a href="#hero" style="color: var(--text-dim); text-decoration: none;">Home</a>
           <a href="#about" style="color: var(--text-dim); text-decoration: none;">About</a>
-          <a href="#skills" style="color: var(--text-dim); text-decoration: none;">Skills</a>
           <a href="#projects" style="color: var(--text-dim); text-decoration: none;">Projects</a>
-          <a href="#certificates" style="color: var(--text-dim); text-decoration: none;">Certificates</a>
-          <a href="#github" style="color: var(--text-dim); text-decoration: none;">Repositories</a>
+          <a href="#skills" style="color: var(--text-dim); text-decoration: none;">Skills</a>
           <a href="#experience" style="color: var(--text-dim); text-decoration: none;">Experience</a>
+          <a href="#certificates" style="color: var(--text-dim); text-decoration: none;">Certificates</a>
           <a href="#creative-photography" style="color: var(--text-dim); text-decoration: none;">Photography</a>
-          <a href="#faq" style="color: var(--text-dim); text-decoration: none;">FAQ</a>
           <a href="#contact" style="color: var(--text-dim); text-decoration: none;">Contact</a>
-          <a href="/sync" style="color: var(--teal); text-decoration: none;">Sync Engine ↗</a>
         </div>
       </div>
 
@@ -7138,7 +7220,7 @@
             style="color: var(--text-dim); text-decoration: none;">GitHub Profile ↗</a>
           <a href="https://www.linkedin.com/in/sarthak-choudhary-455098293/" target="_blank" rel="noopener noreferrer"
             style="color: var(--text-dim); text-decoration: none;">LinkedIn Profile ↗</a>
-          <a href="https://www.instagram.com/sarthakchoudhary_21" target="_blank" rel="noopener noreferrer"
+          <a href="https://www.instagram.com/sarthakchoudhary_21/" target="_blank" rel="noopener noreferrer"
             style="color: var(--text-dim); text-decoration: none;">Personal Instagram ↗</a>
           <a href="https://www.instagram.com/_nature_156/" target="_blank" rel="noopener noreferrer"
             style="color: var(--copper); text-decoration: none; font-weight: 600;">Photography (@_nature_156) ↗</a>
@@ -7148,22 +7230,12 @@
 
     <div class="wrap"
       style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; padding-top: 18px; font-size: 12.5px; color: var(--text-faint);">
-      <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-        <div>&copy; <span id="copyrightYear">2026</span> <strong style="color: var(--text);">Sarthak Choudhary</strong>.
-          All rights reserved.</div>
-        <span class="last-updated-badge"><span class="last-updated-dot"></span><span id="footerLastUpdated">Last
-            updated: October 17, 2026 • v2.4</span></span>
-      </div>
+      <div>&copy; <span id="copyrightYear">2026</span> <strong style="color: var(--text);">Sarthak Choudhary</strong>.
+        All rights reserved.</div>
       <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-        <button type="button" class="btn btn-ghost btn-print-portfolio" id="printPortfolioBtn"
-          style="padding: 4px 10px; font-size: 11px;">
-          🖨️ Print
+        <button type="button" class="btn btn-ghost btn-sm btn-print-portfolio" id="printPortfolioBtn">
+          🖨️ Print Portfolio
         </button>
-        <button type="button" class="btn btn-ghost btn-share-portfolio" style="padding: 4px 10px; font-size: 11px;">
-          🔗 Share
-        </button>
-        <a href="#cookieBanner" id="footerCookieSettings"
-          style="color: var(--text-faint); text-decoration: underline; font-size: 11.5px;">Cookie Preferences</a>
       </div>
     </div>
   </footer>
@@ -7182,13 +7254,13 @@
     <div class="modal-dialog">
       <div class="modal-header">
         <div>
-          <span class="badge badge-copper" id="modalBadge">TECHNICAL SPECIFICATION</span>
+          <span class="badge badge-copper" id="modalBadge">PROJECT CASE STUDY</span>
           <div
             style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--text); margin-top: 4px;"
             id="modalTitle"></div>
           <div style="font-family: var(--font-mono); font-size: 11px; color: var(--copper);" id="modalSubtitle"></div>
         </div>
-        <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close case study">✕</button>
+        <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close case study">✕</button>
       </div>
 
       <div class="modal-body" id="modalBody">
@@ -7213,7 +7285,10 @@
           <h2 class="cert-modal-title" id="certModalTitle">Certificate Inspection</h2>
         </div>
         <div class="cert-modal-header-right">
-          <span class="cert-modal-counter" id="certModalCounter">1 / 8</span>
+          <button type="button" class="cert-zoom-toggle" id="certZoomToggleBtn" aria-pressed="false"
+            title="Toggle image zoom">Zoom 1.35×
+          </button>
+          <span class="cert-modal-counter" id="certModalCounter">1 / 12</span>
           <button type="button" class="cert-modal-close" id="certModalCloseBtn" onclick="closeCertLightbox()"
             aria-label="Close certificate lightbox">✕</button>
         </div>
@@ -7256,14 +7331,16 @@
             <span class="cert-meta-val" id="certModalDate">—</span>
           </div>
           <div class="cert-modal-meta-item">
-            <span class="cert-meta-label">Credential Verification</span>
+            <span class="cert-meta-label">Credential ID</span>
             <span class="cert-meta-val" id="certModalCredId">—</span>
           </div>
           <div class="cert-modal-meta-item cert-modal-actions-col">
-            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="certModalVerifyBtn">
-              Verify Credential ↗
+            <a target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="certModalVerifyBtn"
+              style="display:none;">
+              Verify Online ↗
             </a>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="certModalDownloadBtn">
+            <a target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" id="certModalDownloadBtn"
+              style="display:none;">
               Open Full Resolution ↗
             </a>
           </div>
@@ -7274,51 +7351,45 @@
     </div>
   </div>
 
-  <!-- 20. Floating Contact Button & Quick Actions Menu -->
+  <!-- Floating Quick Contact Menu (Consolidated: Email, Resume, LinkedIn, Contact Form) -->
   <div class="floating-contact-wrap" id="floatingContactWrap">
     <div class="floating-contact-menu" id="floatingContactMenu" aria-hidden="true" inert>
       <div class="floating-menu-header">
-        <span>Connect &bull; Quick Actions</span>
+        <span>Quick Actions</span>
       </div>
-      <a href="mailto:sarthakchoudhary1778@gmail.com" class="floating-menu-item">
+      <a href="mailto:sarthakchoudhary1778@gmail.com?subject=Engineering%20Portfolio%20Inquiry"
+        class="floating-menu-item">
         <span class="floating-menu-item-icon">✉️</span>
         <div>
           <div style="font-weight: 600;">Email Directly</div>
           <div style="font-size: 11px; color: var(--text-faint);">sarthakchoudhary1778@gmail.com</div>
         </div>
       </a>
-      <a href="tel:+919341664156" class="floating-menu-item">
-        <span class="floating-menu-item-icon">📞</span>
+      <a href="/Sarthak_Choudhary_Resume.pdf" download="Sarthak_Choudhary_Resume.pdf" class="floating-menu-item">
+        <span class="floating-menu-item-icon">📄</span>
         <div>
-          <div style="font-weight: 600;">Phone / WhatsApp</div>
-          <div style="font-size: 11px; color: var(--text-faint);">+91 93416 64156</div>
+          <div style="font-weight: 600;">Download Resume</div>
+          <div style="font-size: 11px; color: var(--text-faint);">PDF Document</div>
         </div>
       </a>
       <a href="https://www.linkedin.com/in/sarthak-choudhary-455098293/" target="_blank" rel="noopener noreferrer"
         class="floating-menu-item">
         <span class="floating-menu-item-icon">💼</span>
         <div>
-          <div style="font-weight: 600;">LinkedIn Message</div>
+          <div style="font-weight: 600;">LinkedIn</div>
           <div style="font-size: 11px; color: var(--text-faint);">@sarthak-choudhary</div>
         </div>
       </a>
-      <button type="button" class="floating-menu-item" id="floatingCopyEmailBtn">
-        <span class="floating-menu-item-icon">📋</span>
-        <div>
-          <div style="font-weight: 600;">Copy Email</div>
-          <div style="font-size: 11px; color: var(--text-faint);">Copy to clipboard</div>
-        </div>
-      </button>
       <a href="#contact" class="floating-menu-item" id="floatingJumpForm">
-        <span class="floating-menu-item-icon">🚀</span>
+        <span class="floating-menu-item-icon">📝</span>
         <div>
-          <div style="font-weight: 600;">Inquiry Form</div>
-          <div style="font-size: 11px; color: var(--text-faint);">Jump to form</div>
+          <div style="font-weight: 600;">Contact Form</div>
+          <div style="font-size: 11px; color: var(--text-faint);">Jump to inquiry form</div>
         </div>
       </a>
     </div>
-    <button type="button" class="floating-contact-btn" id="floatingContactBtn" aria-label="Open contact quick menu"
-      aria-expanded="false" title="Quick Contact Menu">
+    <button type="button" class="floating-contact-btn" id="floatingContactBtn" aria-label="Open quick actions menu"
+      aria-expanded="false" aria-controls="floatingContactMenu" title="Quick Contact Menu">
       <span class="floating-contact-pulse"></span>
       <svg class="icon-chat" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -7332,50 +7403,34 @@
     </button>
   </div>
 
-  <!-- 02. Simple Cookie & Storage Preferences Banner -->
-  <aside class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie and Storage Preferences">
-    <div class="cookie-banner-head">
-      <span class="cookie-banner-icon">🍪</span>
-      <h4 class="cookie-banner-title">Storage &amp; Privacy Preferences</h4>
-    </div>
-    <p class="cookie-banner-body">
-      This portfolio uses local storage to remember your theme preference (Dark/Light), search filters, and anonymous
-      performance analytics. No ad trackers or invasive cookies.
-    </p>
-    <div class="cookie-banner-actions">
-      <button type="button" class="btn btn-ghost" id="cookiePreferencesBtn">Customise</button>
-      <button type="button" class="btn btn-secondary" id="cookieDeclineBtn">Essential Only</button>
-      <button type="button" class="btn btn-primary" id="cookieAcceptBtn">Accept All</button>
-    </div>
-  </aside>
-
-  <!-- 03. Site Search & Command Palette Modal Dialog -->
+  <!-- Site Search & Command Palette Modal Dialog -->
   <div class="search-modal-overlay" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle"
     aria-hidden="true" inert>
     <div class="search-modal-container">
+      <h2 id="searchModalTitle" class="sr-only">Search Portfolio</h2>
       <div class="search-input-wrap">
         <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           stroke-width="2.5">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input type="search" class="search-input" id="siteSearchInput"
-          placeholder="Search projects, skills, certificates, experience, research..." aria-label="Search portfolio"
+        <input type="text" class="search-input" id="siteSearchInput"
+          placeholder="Search projects, skills, certificates, experience..." aria-label="Search portfolio"
           autocomplete="off" />
-        <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Clear search input">✕</button>
-        <span class="search-kbd-hint">ESC</span>
+        <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Clear search input">Clear</button>
+        <button type="button" class="search-close-btn" id="searchCloseBtn" aria-label="Close search">✕</button>
       </div>
 
-      <div class="search-filter-bar">
-        <button type="button" class="search-chip active" data-filter="all">All</button>
-        <button type="button" class="search-chip" data-filter="projects">Projects</button>
-        <button type="button" class="search-chip" data-filter="skills">Skills</button>
-        <button type="button" class="search-chip" data-filter="certificates">Certificates</button>
-        <button type="button" class="search-chip" data-filter="experience">Experience</button>
-        <button type="button" class="search-chip" data-filter="sections">Sections</button>
+      <div class="search-filter-bar" role="group" aria-label="Search Categories">
+        <button type="button" class="search-chip active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="search-chip" data-filter="projects" aria-pressed="false">Projects</button>
+        <button type="button" class="search-chip" data-filter="skills" aria-pressed="false">Skills</button>
+        <button type="button" class="search-chip" data-filter="certificates" aria-pressed="false">Certificates</button>
+        <button type="button" class="search-chip" data-filter="experience" aria-pressed="false">Experience</button>
+        <button type="button" class="search-chip" data-filter="sections" aria-pressed="false">Sections</button>
       </div>
 
-      <div class="search-results-list" id="searchResultsList" role="listbox">
+      <div class="search-results-list" id="searchResultsList" role="listbox" aria-label="Search Results">
         <!-- Injected dynamically by js/features.js -->
       </div>
 
@@ -7389,29 +7444,12 @@
     </div>
   </div>
 
-  <!-- 17. Reusable Confirmation Modal Dialog -->
-  <div class="confirm-modal-overlay" id="confirmModal" role="alertdialog" aria-modal="true"
-    aria-labelledby="confirmModalTitle" aria-describedby="confirmModalDesc" aria-hidden="true" inert>
-    <div class="confirm-modal-dialog">
-      <div class="confirm-modal-icon" id="confirmModalIcon">⚠️</div>
-      <h3 class="confirm-modal-title" id="confirmModalTitle">Are you sure?</h3>
-      <p class="confirm-modal-desc" id="confirmModalDesc">Please confirm your action to proceed.</p>
-      <div class="confirm-modal-actions">
-        <button type="button" class="btn btn-ghost" id="confirmModalCancelBtn">Cancel</button>
-        <button type="button" class="btn btn-primary" id="confirmModalConfirmBtn">Confirm</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast Element -->
-  <div class="toast" id="toast" aria-live="polite"></div>
-
-  <!-- Hidden Container for Dynamic ATS Resume Compilation -->
-  <div id="resume-sheet" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Master Profile Data -->
-  <script src="data/profile-data.js?v=20261014b"></script>
-  <script src="js/features.js"></script>
+  <script src="data/profile-data.js?v=20261202"></script>
+  <script src="js/features.js?v=20261202"></script>
 
   <!-- Interactive Client Controller Script -->
   <script>
@@ -7462,6 +7500,8 @@
         if (navBackdrop) navBackdrop.classList.remove('active');
         document.body.style.overflow = '';
       }
+
+      window.closeMobileNav = closeNav;
 
       function openNav() {
         if (!primaryNav) return;
@@ -7525,21 +7565,21 @@
         });
       }
 
-      // Section-to-Nav-Target Mapping
+      // Section-to-Nav-Target Mapping (aligned with 8 primary nav items in DOM order)
       const sectionNavMap = {
         'hero': '#hero',
         'overview': '#about',
         'about': '#about',
         'projects': '#projects',
         'pmsm-major': '#projects',
-        'skills': '#projects',
-        'github': '#projects',
+        'skills': '#skills',
+        'github': '#skills',
         'experience': '#experience',
         'education': '#certificates',
         'certificates': '#certificates',
         'certifications': '#certificates',
         'recognition': '#certificates',
-        'creative-photography': '#certificates',
+        'creative-photography': '#creative-photography',
         'work-with-me': '#contact',
         'faq': '#contact',
         'contact': '#contact'
@@ -7650,9 +7690,63 @@
         }
       }, { passive: true });
 
-      // Initial check on load
+      // Initial check on load, hash navigation, and full page restore
       handleScroll();
+      window.addEventListener('load', () => {
+        if (window.location.hash && window.location.hash.length > 1) {
+          const hashTarget = document.getElementById(window.location.hash.slice(1));
+          if (hashTarget) {
+            hashTarget.scrollIntoView({ behavior: 'auto' });
+          }
+        }
+        setTimeout(handleScroll, 60);
+      });
+      window.addEventListener('hashchange', () => setTimeout(handleScroll, 60));
     }
+
+    // ---------- Shared Clipboard Helper ----------
+    window.copyTextWithFallback = async function (text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {
+          // Fall through to execCommand fallback
+        }
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return Boolean(ok);
+      } catch (_) {
+        return false;
+      }
+    };
+
+    // ---------- Shared Modal Focus Trap Helper ----------
+    window.__trapModalFocus = function (modalEl, e) {
+      if (e.key !== 'Tab' || !modalEl) return;
+      const focusables = Array.from(
+        modalEl.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter(el => el.offsetParent !== null && !el.closest('[inert]'));
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
 
     // ---------- Toast Controller ----------
     function showToast(msg, type = 'info') {
@@ -7678,95 +7772,25 @@
     function initCopyEmail() {
       const copyBtn = document.getElementById('copyEmailBtn');
       if (copyBtn) {
-        copyBtn.addEventListener('click', () => {
-          navigator.clipboard.writeText('sarthakchoudhary1778@gmail.com').then(() => {
+        copyBtn.addEventListener('click', async () => {
+          const copied = await window.copyTextWithFallback('sarthakchoudhary1778@gmail.com');
+          if (copied) {
             copyBtn.textContent = 'Copied!';
+            copyBtn.classList.add('copied');
             showToast('Email address copied to clipboard!', 'success');
-            setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2200);
-          }).catch(() => {
+            setTimeout(() => {
+              copyBtn.textContent = 'Copy';
+              copyBtn.classList.remove('copied');
+            }, 2200);
+          } else {
             showToast('Could not copy automatically. Email: sarthakchoudhary1778@gmail.com', 'error');
-          });
+          }
         });
       }
     }
 
     // ---------- Direct Contact Message Controller ----------
-    // Handled by Formspree integration in js/features.js (initEnhancedForm)
-
-    // ---------- ATS Resume Export Buttons ----------
-    function exportResumePdf() {
-      if (typeof renderResumeSheet === 'function') {
-        renderResumeSheet();
-      }
-      const sheet = document.getElementById('resume-sheet');
-      if (!sheet) return;
-
-      const resumeButtons = document.querySelectorAll('.resume-export-btn, #topbarResumeBtn, #heroResumeBtn, #contactResumeBtn, .resume-btn');
-      resumeButtons.forEach(b => {
-        b.dataset.originalText = b.textContent;
-        b.textContent = 'Generating PDF...';
-        b.style.pointerEvents = 'none';
-        b.style.opacity = '0.7';
-      });
-
-      showToast('Generating ATS Resume PDF...', 'info');
-
-      if (window.html2pdf) {
-        const opt = {
-          margin: [10, 12, 10, 12],
-          filename: 'Sarthak_Choudhary_Resume.pdf',
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', letterRendering: true, logging: false },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        };
-
-        window.html2pdf().set(opt).from(sheet).save().then(() => {
-          resumeButtons.forEach(b => {
-            b.textContent = b.dataset.originalText || 'Resume PDF';
-            b.style.pointerEvents = 'auto';
-            b.style.opacity = '1';
-          });
-          showToast('ATS Resume PDF generated successfully!', 'success');
-        }).catch(err => {
-          console.error('html2pdf export error:', err);
-          showToast('Could not compile PDF directly. Opening printable view instead.', 'error');
-          if (typeof window.generateATSResume === 'function') {
-            window.generateATSResume();
-          } else {
-            window.print();
-          }
-          resumeButtons.forEach(b => {
-            b.textContent = b.dataset.originalText || 'Resume PDF';
-            b.style.pointerEvents = 'auto';
-            b.style.opacity = '1';
-          });
-        });
-      } else if (typeof window.generateATSResume === 'function') {
-        window.generateATSResume();
-        resumeButtons.forEach(b => {
-          b.textContent = b.dataset.originalText || 'Resume PDF';
-          b.style.pointerEvents = 'auto';
-          b.style.opacity = '1';
-        });
-      } else {
-        window.print();
-        resumeButtons.forEach(b => {
-          b.textContent = b.dataset.originalText || 'Resume PDF';
-          b.style.pointerEvents = 'auto';
-          b.style.opacity = '1';
-        });
-      }
-    }
-
-    function initResumeButtons() {
-      const resumeButtons = document.querySelectorAll('.resume-btn:not([download])');
-      resumeButtons.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          exportResumePdf();
-        });
-      });
-    }
+    // Handled by email-client handoff in js/features.js (initEnhancedForm)
 
     // ---------- Render Static Master Profile Sections ----------
     function renderProfileContent() {
@@ -7946,11 +7970,14 @@
           return;
         }
 
-        certEl.innerHTML = activeFilterCertificates.map(c => `
+        certEl.innerHTML = activeFilterCertificates.map(c => {
+          const hasRemoteVerify = Boolean(c.credentialUrl && /^https?:\/\//i.test(c.credentialUrl));
+          const safeImg = c.image ? encodeURI(c.image) : '';
+          return `
           <article class="cert-card" data-category="${escapeHtml(c.categoryFilter || 'all')}" data-cert-id="${escapeHtml(c.id)}">
-            ${c.image ? `
-              <div class="cert-thumb-container" onclick="openCertLightbox('${escapeHtml(c.id)}')" role="button" tabindex="0" aria-label="Inspect certificate ${escapeHtml(c.title)}" onkeydown="if(event.key==='Enter'||event.key===' ')openCertLightbox('${escapeHtml(c.id)}')">
-                <img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.title)}" class="cert-thumb-img" loading="lazy" />
+            ${safeImg ? `
+              <button type="button" class="cert-thumb-container" onclick="openCertLightbox('${escapeHtml(c.id)}')" aria-label="Inspect certificate ${escapeHtml(c.title)}">
+                <img src="${escapeHtml(safeImg)}" alt="${escapeHtml(c.title)}" class="cert-thumb-img" loading="lazy" />
                 <div class="cert-thumb-overlay">
                   <span class="cert-zoom-btn">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
@@ -7958,7 +7985,7 @@
                   </span>
                 </div>
                 <div class="cert-category-badge">${escapeHtml(c.category || 'Credential')}</div>
-              </div>
+              </button>
             ` : `
               <div class="cert-text-thumb-banner">
                 <span class="badge badge-teal">${escapeHtml(c.source || 'Verified Credential')}</span>
@@ -7986,17 +8013,18 @@
               <div class="cert-actions">
                 <button type="button" class="cert-view-btn" onclick="openCertLightbox('${escapeHtml(c.id)}')">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                  ${c.image ? 'Inspect Photo' : 'View Credential'}
+                  ${safeImg ? 'Inspect Photo' : 'View Credential'}
                 </button>
-                ${c.credentialUrl ? `
+                ${hasRemoteVerify ? `
                   <a href="${escapeHtml(c.credentialUrl)}" target="_blank" rel="noopener noreferrer" class="cert-link">
-                    <span>${c.credentialUrl.startsWith('http') ? 'Verify Online' : 'Open Photo'}</span> ↗
+                    <span>Verify Online</span> ↗
                   </a>
                 ` : ''}
               </div>
             </div>
           </article>
-        `).join('');
+        `;
+        }).join('');
       }
 
       // Filter Bar Handlers
@@ -8023,6 +8051,32 @@
       // Lightbox Modal Functions
       let lastCertFocusEl = null;
 
+      function setCertZoom(zoomed) {
+        const imgEl = document.getElementById('certModalImage');
+        const stageEl = document.querySelector('.cert-modal-stage');
+        const zoomBtn = document.getElementById('certZoomToggleBtn');
+        if (imgEl) imgEl.classList.toggle('zoomed', Boolean(zoomed));
+        if (stageEl) stageEl.classList.toggle('is-zoomed', Boolean(zoomed));
+        if (zoomBtn) {
+          zoomBtn.setAttribute('aria-pressed', zoomed ? 'true' : 'false');
+          zoomBtn.textContent = zoomed ? 'Reset Zoom' : 'Zoom 1.35×';
+        }
+      }
+
+      const certZoomToggleBtn = document.getElementById('certZoomToggleBtn');
+      const certModalImgEl = document.getElementById('certModalImage');
+      if (certZoomToggleBtn) {
+        certZoomToggleBtn.addEventListener('click', () => {
+          const isZoomed = certModalImgEl ? certModalImgEl.classList.contains('zoomed') : false;
+          setCertZoom(!isZoomed);
+        });
+      }
+      if (certModalImgEl) {
+        certModalImgEl.addEventListener('click', () => {
+          setCertZoom(!certModalImgEl.classList.contains('zoomed'));
+        });
+      }
+
       window.openCertLightbox = function (id) {
         const index = activeFilterCertificates.findIndex(c => c.id === id);
         if (index !== -1) {
@@ -8036,9 +8090,11 @@
             currentCertIndex = 0;
           }
         }
-        lastCertFocusEl = document.activeElement;
-        updateModalDisplay();
         const modal = document.getElementById('certLightboxModal');
+        if (modal && !modal.classList.contains('open')) {
+          lastCertFocusEl = document.activeElement;
+        }
+        updateModalDisplay();
         if (modal) {
           modal.classList.add('open');
           modal.removeAttribute('inert');
@@ -8051,10 +8107,11 @@
 
       window.closeCertLightbox = function () {
         const modal = document.getElementById('certLightboxModal');
-        if (modal) {
+        if (modal && modal.classList.contains('open')) {
           if (document.activeElement && modal.contains(document.activeElement)) {
             document.activeElement.blur();
           }
+          setCertZoom(false);
           modal.classList.remove('open');
           modal.setAttribute('inert', '');
           modal.setAttribute('aria-hidden', 'true');
@@ -8062,6 +8119,7 @@
           if (lastCertFocusEl && typeof lastCertFocusEl.focus === 'function') {
             lastCertFocusEl.focus();
           }
+          lastCertFocusEl = null;
         }
       };
 
@@ -8075,10 +8133,13 @@
         const cert = activeFilterCertificates[currentCertIndex];
         if (!cert) return;
 
+        setCertZoom(false);
+
         const titleEl = document.getElementById('certModalTitle');
         const catEl = document.getElementById('certModalCategory');
         const counterEl = document.getElementById('certModalCounter');
         const imgEl = document.getElementById('certModalImage');
+        const zoomBtn = document.getElementById('certZoomToggleBtn');
         const placeholderEl = document.getElementById('certModalPlaceholder');
         const issuerEl = document.getElementById('certModalIssuer');
         const dateEl = document.getElementById('certModalDate');
@@ -8100,23 +8161,26 @@
           skillsEl.innerHTML = (cert.skills || []).map(s => `<span class="tech-pill">${escapeHtml(s)}</span>`).join('');
         }
 
-        if (cert.image) {
+        const safeImg = cert.image ? encodeURI(cert.image) : '';
+        if (safeImg) {
           if (imgEl) {
-            imgEl.src = cert.image;
+            imgEl.src = safeImg;
             imgEl.alt = cert.title;
             imgEl.style.display = 'block';
           }
+          if (zoomBtn) zoomBtn.style.display = 'inline-flex';
           if (placeholderEl) placeholderEl.style.display = 'none';
           if (downloadBtn) {
-            downloadBtn.href = cert.image;
+            downloadBtn.href = safeImg;
             downloadBtn.style.display = 'inline-flex';
-            downloadBtn.textContent = 'View Original Photo ↗';
+            downloadBtn.textContent = 'Open Full Resolution ↗';
           }
         } else {
           if (imgEl) {
             imgEl.style.display = 'none';
             imgEl.removeAttribute('src');
           }
+          if (zoomBtn) zoomBtn.style.display = 'none';
           if (placeholderEl) {
             placeholderEl.style.display = 'block';
             placeholderEl.innerHTML = `
@@ -8125,16 +8189,21 @@
               <div style="color: var(--teal); font-family: var(--font-mono); font-size: 13px; margin-top: 6px;">${escapeHtml(cert.issuer)}</div>
             `;
           }
-          if (downloadBtn) downloadBtn.style.display = 'none';
+          if (downloadBtn) {
+            downloadBtn.style.display = 'none';
+            downloadBtn.removeAttribute('href');
+          }
         }
 
+        const hasRemoteVerify = Boolean(cert.credentialUrl && /^https?:\/\//i.test(cert.credentialUrl));
         if (verifyBtn) {
-          if (cert.credentialUrl) {
+          if (hasRemoteVerify) {
             verifyBtn.href = cert.credentialUrl;
             verifyBtn.style.display = 'inline-flex';
-            verifyBtn.textContent = cert.credentialUrl.startsWith('http') ? 'Verify Online ↗' : 'Open Document ↗';
+            verifyBtn.textContent = 'Verify Online ↗';
           } else {
             verifyBtn.style.display = 'none';
+            verifyBtn.removeAttribute('href');
           }
         }
       }
@@ -8148,6 +8217,8 @@
             navigateCert(-1);
           } else if (e.key === 'ArrowRight') {
             navigateCert(1);
+          } else if (e.key === 'Tab' && window.__trapModalFocus) {
+            window.__trapModalFocus(modal, e);
           }
         }
       });
@@ -8210,11 +8281,11 @@
           </div>
 
           <div class="project-actions">
-            <button class="btn btn-primary case-study-trigger" data-project-id="${escapeHtml(p.id)}" style="padding: 8px 14px; font-size: 11px;">
+            <button type="button" class="btn btn-primary btn-sm case-study-trigger" data-project-id="${escapeHtml(p.id)}">
               View Case Study ↗
             </button>
-            ${p.liveUrl ? `<a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding: 8px 12px; font-size: 11px;">Live Demo ↗</a>` : ''}
-            ${p.githubUrl ? `<a href="${escapeHtml(p.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding: 8px 12px; font-size: 11px;">GitHub ↗</a>` : ''}
+            ${p.liveUrl ? `<a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Live Demo ↗</a>` : ''}
+            ${p.githubUrl ? `<a href="${escapeHtml(p.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">GitHub ↗</a>` : ''}
           </div>
         </article>
       `;
@@ -8229,13 +8300,22 @@
       });
     }
 
-    // Filter Buttons Listener
+    // Filter Buttons Listener & Helper
+    function setProjectFilter(filter = 'all') {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        const isActive = b.getAttribute('data-filter') === filter;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+      renderProjects(filter);
+    }
+
+    window.setProjectFilter = setProjectFilter;
+
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.getAttribute('data-filter');
-        renderProjects(filter);
+        const filter = btn.getAttribute('data-filter') || 'all';
+        setProjectFilter(filter);
       });
     });
 
@@ -8246,8 +8326,11 @@
       const data = window.PROFILE_DATA;
       if (!data || !Array.isArray(data.projects)) return;
 
-      const project = data.projects.find(p => p.id === projectId);
-      if (!project) return;
+      const projectIdx = data.projects.findIndex(p => p.id === projectId);
+      if (projectIdx === -1) return;
+      const project = data.projects[projectIdx];
+      const prevProject = data.projects[(projectIdx - 1 + data.projects.length) % data.projects.length];
+      const nextProject = data.projects[(projectIdx + 1) % data.projects.length];
 
       const modal = document.getElementById('caseStudyModal');
       const titleEl = document.getElementById('modalTitle');
@@ -8258,7 +8341,9 @@
 
       if (!modal || !titleEl || !bodyEl) return;
 
-      lastFocusedElement = document.activeElement;
+      if (!modal.classList.contains('open')) {
+        lastFocusedElement = document.activeElement;
+      }
 
       titleEl.textContent = project.title;
       if (subtitleEl) subtitleEl.textContent = project.subtitle || project.scope;
@@ -8365,12 +8450,22 @@
 
       if (footerEl) {
         footerEl.innerHTML = `
-          <div>
-            ${project.githubUrl ? `<a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="font-size: 11px;">Inspect on GitHub ↗</a>` : ''}
-            ${project.liveUrl ? `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size: 11px; margin-left: 8px;">View Live Demo ↗</a>` : ''}
+          <div class="modal-footer-links">
+            ${project.githubUrl ? `<a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub ↗</a>` : ''}
+            ${project.liveUrl ? `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Live Demo ↗</a>` : ''}
           </div>
-          <button class="btn btn-ghost" onclick="closeCaseStudyModal()" style="font-size: 11px;">Close ✕</button>
+          <div class="modal-footer-nav">
+            <button type="button" class="btn btn-ghost btn-sm" id="modalPrevProjectBtn" aria-label="Previous case study: ${escapeHtml(prevProject.title)}">← Prev</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="modalNextProjectBtn" aria-label="Next case study: ${escapeHtml(nextProject.title)}">Next →</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="modalFooterCloseBtn">Close ✕</button>
+          </div>
         `;
+        const prevBtn = document.getElementById('modalPrevProjectBtn');
+        const nextBtn = document.getElementById('modalNextProjectBtn');
+        const footClose = document.getElementById('modalFooterCloseBtn');
+        if (prevBtn) prevBtn.addEventListener('click', () => openCaseStudyModal(prevProject.id));
+        if (nextBtn) nextBtn.addEventListener('click', () => openCaseStudyModal(nextProject.id));
+        if (footClose) footClose.addEventListener('click', closeCaseStudyModal);
       }
 
       modal.removeAttribute('inert');
@@ -8378,14 +8473,18 @@
       modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
 
+      const dialog = modal.querySelector('.modal-dialog');
+      if (dialog) dialog.scrollTop = 0;
+
       const closeBtn = document.getElementById('modalCloseBtn');
       if (closeBtn) closeBtn.focus();
     }
 
+    window.openCaseStudyModal = openCaseStudyModal;
+
     function closeCaseStudyModal() {
       const modal = document.getElementById('caseStudyModal');
-      if (modal) {
-        // Shift or remove focus inside the modal before setting aria-hidden="true" to prevent browser warnings
+      if (modal && modal.classList.contains('open')) {
         if (document.activeElement && modal.contains(document.activeElement)) {
           document.activeElement.blur();
         }
@@ -8397,6 +8496,7 @@
         if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
           lastFocusedElement.focus();
         }
+        lastFocusedElement = null;
       }
     }
 
@@ -8411,7 +8511,13 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeCaseStudyModal();
+      if (modalOverlay && modalOverlay.classList.contains('open')) {
+        if (e.key === 'Escape') {
+          closeCaseStudyModal();
+        } else if (e.key === 'Tab' && window.__trapModalFocus) {
+          window.__trapModalFocus(modalOverlay, e);
+        }
+      }
     });
 
     // ---------- Live Telemetry Synchronizer (GitHub & LinkedIn) ----------
@@ -8524,146 +8630,11 @@
       if (tickerMsg) tickerMsg.textContent = 'Completed capstone: Hybrid ANN-PID PMSM motor speed regulation in MATLAB/Simulink.';
     }
 
-    // ---------- Dynamic ATS Resume Sheet Generator (Compiled entirely from PROFILE_DATA) ----------
-    function renderResumeSheet() {
-      const sheet = document.getElementById('resume-sheet');
-      const data = window.PROFILE_DATA;
-      if (!sheet || !data) return;
-
-      const { personal, education, projects, skillsGrouped, certifications, achievements } = data;
-      if (!personal) return;
-
-      // Contact items
-      const contactParts = [
-        personal.email,
-        personal.phone,
-        personal.githubUrl ? personal.githubUrl.replace(/^https?:\/\//, '') : '',
-        personal.linkedinUrl ? personal.linkedinUrl.replace(/^https?:\/\//, '') : '',
-        personal.location
-      ].filter(Boolean);
-
-      // Objective fallback chain: resumeObjective -> positioning -> bio
-      const objectiveText = personal.resumeObjective || personal.positioning || personal.bio || '';
-
-      // Education table rows
-      const eduRows = Array.isArray(education)
-        ? education.map(e => `
-          <tr>
-            <td>${escapeHtml(e.level)}</td>
-            <td>${escapeHtml(e.institution)}</td>
-            <td>${escapeHtml(e.score)}</td>
-            <td>${escapeHtml(e.year)}</td>
-          </tr>
-        `).join('')
-        : '';
-
-      // Project blocks from projects.filter(p => p.featured)
-      const featuredProjects = Array.isArray(projects)
-        ? projects.filter(p => p.featured === true)
-        : [];
-
-      const projMarkup = featuredProjects.map(p => {
-        const techStr = Array.isArray(p.technologies) ? p.technologies.join(', ') : '';
-        const linkSnippet = p.liveUrl
-          ? ` (${escapeHtml(p.liveUrl.replace(/^https?:\/\//, ''))})`
-          : (p.githubUrl ? ` (${escapeHtml(p.githubUrl.replace(/^https?:\/\//, ''))})` : '');
-        const detail = p.solution || p.problem || p.keyResult || '';
-        return `
-          <div class="r-proj">
-            <div class="r-proj-title">${escapeHtml(p.title)} — ${escapeHtml(p.category || '')}</div>
-            <div class="r-proj-meta">${escapeHtml(techStr)}${linkSnippet}</div>
-            <p>${escapeHtml(detail)}</p>
-          </div>
-        `;
-      }).join('');
-
-      // Skills list from skillsGrouped (category + joined skill list per group)
-      const skillsMarkup = skillsGrouped ? Object.values(skillsGrouped).map(g => `
-        <li><strong>${escapeHtml(g.category)}:</strong> ${escapeHtml(Array.isArray(g.skills) ? g.skills.join(', ') : '')}</li>
-      `).join('') : '';
-
-      // Certifications list from certifications (title, issuer, credentialId, description)
-      const certsMarkup = Array.isArray(certifications) ? certifications.map(c => `
-        <li><strong>${escapeHtml(c.title)}:</strong> ${escapeHtml(c.issuer || '')}${c.credentialId ? ` (Credential ID: ${escapeHtml(c.credentialId)})` : ''} — ${escapeHtml(c.description || '')}</li>
-      `).join('') : '';
-
-      // Leadership/honors list from achievements
-      const achMarkup = Array.isArray(achievements) ? achievements.map(a => {
-        if (typeof a === 'string') return `<li>${escapeHtml(a)}</li>`;
-        const metric = a.metric ? ` (${escapeHtml(a.metric)})` : '';
-        const label = a.label ? `<strong>${escapeHtml(a.label)}</strong>${metric}: ` : '';
-        return `<li>${label}${escapeHtml(a.detail || '')}</li>`;
-      }).join('') : '';
-
-      sheet.innerHTML = `
-        <div class="r-name">${escapeHtml(personal.name)}</div>
-        <p class="r-contact">
-          ${contactParts.map(escapeHtml).join(' &nbsp;|&nbsp; ')}
-        </p>
-
-        <div class="r-sec">
-          <h2>Professional Objective</h2>
-          <p>${escapeHtml(objectiveText)}</p>
-        </div>
-
-        <div class="r-sec">
-          <h2>Education</h2>
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr>
-                  <th>Degree / Qualification</th>
-                  <th>Institution</th>
-                  <th>Score</th>
-                  <th>Period</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${eduRows}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="r-sec">
-          <h2>Key Engineering Projects</h2>
-          ${projMarkup}
-        </div>
-
-        <div class="r-sec">
-          <h2>Technical Skills</h2>
-          <ul>
-            ${skillsMarkup}
-          </ul>
-        </div>
-
-        <div class="r-sec">
-          <h2>Licenses &amp; Certifications</h2>
-          <ul>
-            ${certsMarkup}
-          </ul>
-        </div>
-
-        <div class="r-sec">
-          <h2>Leadership &amp; Key Honors</h2>
-          <ul>
-            ${achMarkup}
-          </ul>
-        </div>
-
-        <p style="font-size: 10px; color: #666; margin-top: 20px; border-top: 1px solid #ddd; padding-top: 8px;">
-          I hereby declare that the particulars provided above are authentic and verified from real academic and project records.
-        </p>
-      `;
-    }
-
     // ---------- Master Static Sections Renderer ----------
     function renderStaticSections() {
       renderProfileContent();
-      renderResumeSheet();
     }
 
-    window.renderResumeSheet = renderResumeSheet;
     window.renderStaticSections = renderStaticSections;
 
     // Helper: Escape HTML string
@@ -8726,27 +8697,6 @@
       });
     }
 
-    // 3. Circular SVG Animated Stats Rings Observer
-    function initStatsRings() {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const rings = entry.target.querySelectorAll('.stat-ring-progress');
-            rings.forEach(ring => {
-              const targetOffset = ring.getAttribute('data-offset') || '30';
-              ring.style.strokeDashoffset = targetOffset;
-            });
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.2 });
-
-      const metricsGrid = document.getElementById('impactMetricsGrid');
-      if (metricsGrid) {
-        observer.observe(metricsGrid);
-      }
-    }
-
     // ---------- 2-Second Warm Builder Intro Controller ----------
     function initBuilderIntro() {
       const introEl = document.getElementById('builderIntro');
@@ -8762,6 +8712,8 @@
       if ((hasSeen && !isReplay) || prefersReduced) {
         introEl.style.display = 'none';
         introEl.classList.add('dismissed');
+        introEl.setAttribute('aria-hidden', 'true');
+        introEl.setAttribute('inert', '');
         return;
       }
 
@@ -8771,7 +8723,12 @@
         if (isDismissed) return;
         isDismissed = true;
         sessionStorage.setItem('portfolioIntroSeen', 'true');
+        if (document.activeElement && introEl.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
         introEl.classList.add('dismissed');
+        introEl.setAttribute('aria-hidden', 'true');
+        introEl.setAttribute('inert', '');
 
         window.removeEventListener('keydown', handleKey);
 
@@ -8819,12 +8776,10 @@
       initCopyEmail();
       const yrEl = document.getElementById('copyrightYear');
       if (yrEl) yrEl.textContent = new Date().getFullYear();
-      initResumeButtons();
       renderStaticSections();
       fetchLiveTelemetry();
       initSpotlightCards();
       init3DCardTilt();
-      initStatsRings();
       initBuilderIntro();
       setInterval(fetchLiveTelemetry, 5 * 60 * 1000);
     });
